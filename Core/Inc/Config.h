@@ -31,8 +31,8 @@
 #define V_REF       2500
 #define ADC_MAX     4095
 // Пороги страбатывания токовых защит
-#define COMP_CURR1  2500/1 // TODO Перевести цифру в ток 
-#define COMP_CURR2  2500/1  // 
+#define COMP_CURR1  2500/3 // TODO Перевести цифру в ток 
+#define COMP_CURR2  2500/3  // 
 // 2500 - 60 A
 // 
 

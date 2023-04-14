@@ -456,7 +456,7 @@ void CompCurr2StateIrq( void )
   StopPWM( ); // todo плавно выключать
   pReg->pwm_max = mbRegSet.Pwm1;
   //pReg->pwm /= 2;
-  mbRegSet.Pwm1 *=  0.8;
+  mbRegSet.Pwm1 /=  2;
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;
@@ -502,7 +502,7 @@ void CompCurr1StateIrq( void )
   StopPWM( );  
   //pReg->pwm /=  2;
   pReg->pwm_max = mbRegSet.Pwm1;
-  mbRegSet.Pwm1 *= 0.8;
+  mbRegSet.Pwm1 /= 2;
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;   

@@ -1,0 +1,157 @@
+/*******************************************************************************
+*
+* Copyright (C) 2022 Sharopin Yuri
+*
+* File              : SlopeCntrl.c
+* Compiler          : IAR EWA 8.32
+* Version           : 0.0
+* Created File      : .2022
+* Last modified     : .2022
+*
+* Support mail      : yshar@ngs.ru
+*
+* Target MCU        : MCU:  @ (Xtal = MHz | CPUclk = MHz)
+* Description       : 
+*                   : 
+* Hardware          : .sch .pcb
+*
+********************************************************************************/
+/**
+  * @verbatim Описание
+  *
+  * @endverbatim
+*/
+/** @addtogroup ....
+  * @{
+  */
+/** @defgroup Name 
+  * @brief bla-bla-bla
+  * @{
+  */ 
+  
+/*===============================[ SPECIAL ]===================================*/ 
+                      //  Условная компиляция
+ 
+/*===============================[ IMPORT DECLARATIONS ]=======================*/ 
+                      // Все системные, библиотечные и заголовочные файлы 
+/* ----------------------------- [ System includes   ]-------------------------*/
+//#include   <> //  MCS 
+/*-------------------------------[ Platform level    ]-------------------------*/
+//#include   <> //  IDE, OS
+/*-------------------------------[ Standart libs     ]-------------------------*/
+//#include   <> // 
+/*-------------------------------[ Application Level ]-------------------------*/
+#include    "main.h"    // 
+#include    "SlopeCntrl.h"          //
+#include    "Regulator.h"
+
+void vMBTimerISR( void );  
+
+/*===============================[ PRIVATE CONSTANTS ]=========================*/ 
+// Все частные #defines и constants должны быть объявлены в данном разделе. 
+/*===============================[ PRIVATE TYPES ]=============================*/ 
+// Все частные типы, которые используются в данном исходном файле, должны быть объявлены в данном разделе.  
+/*===============================[ PRIVATE VARIABLES ]=========================*/ 
+// В этом разделе объявляются все частные переменные.  
+
+
+static uint32_t    gTime_ms = 0;
+
+float  fCom = 0; 
+static StSlope_t   gStateSlope;
+ 
+/*===============================[ PUBLIC  VARIABLES ]=========================*/ 
+// Все глобальные переменные должны быть заданы в этом разделе.  
+/*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
+// Все макросы должны быть объявлены в этом разделе.  
+/*===============================[ PRIVATE FUNCTIONS ]=========================*/ 
+// Все частные функции, используемые в данном исходном файле.
+/** @defgroup 
+  * @{
+  */ 
+/**
+  * @}
+  */
+/*===============================[ PUBLIC FUNCTIONS ]==========================*/
+// Все экспортируемые фукнции.
+
+/**
+  * @brief
+  * @param  
+  * @retval 
+  */
+void SlopeStart( void )
+{
+  if ( SLOPE_IDLE != gStateSlope) return;  // 
+  
+  pReg->dCom = pReg->Com - pReg->Pos;
+  pReg->step = pReg->dCom / (float)SLOPE_TIME;
+  fCom = pReg->Com = pReg->Pos;
+  gTime_ms = 0;
+  
+  gStateSlope = SLOPE_START;
+  
+  if ( HAL_TIM_Base_Start_IT(&htim3) != HAL_OK )
+  {
+    Error_Handler();
+  }   
+}// SlopeStart()
+
+void SlopeEnd( void )
+{
+  if (HAL_TIM_Base_Stop_IT(&htim3) != HAL_OK )
+  {
+    Error_Handler();
+  }  
+  gStateSlope = SLOPE_IDLE;
+}
+/**
+  * @brief
+  * @param  
+  * @retval 
+  */
+void SlopeInc( void )
+{  
+  if ( ++gTime_ms > SLOPE_TIME )  
+  {
+    gStateSlope = SLOPE_END;
+    SlopeEnd( );   
+  }
+  else
+  { 
+    fCom += pReg->step;
+    gStateSlope = SLOPE_RUN;
+    if ( fCom < 0 ) 
+      fCom = 0;
+    if ( fCom < 2*ADC_MAX )
+    {
+      pReg->Com  = (int)floor(fCom);
+    }else
+    {
+      fCom = 2*ADC_MAX;
+    }
+
+  }  
+}//SlopeInc()
+
+/**
+  * @brief
+  * @param  
+  * @retval 
+  */
+void HAL_TIM_PeriodElapsedCallback( TIM_HandleTypeDef *htim )
+{
+  if ( htim == pSlopeTim )  SlopeInc( );
+  if ( htim == pMBTim    )  vMBTimerISR( );
+  
+}//HAL_TIM_PeriodElapsedCallback()
+
+
+/**
+  * @}
+  */
+/**
+  * @}
+  */ 
+/** (END OF FILE  : SlopeCntrl.c) 
+*******************************/ 

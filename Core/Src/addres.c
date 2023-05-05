@@ -85,21 +85,21 @@ uint8_t ReadAddres( void )
   
   static uint16_t cntManAvto = 0;
   
-  if ( 0 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) 
-  {
-    while( 0 ==  HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) );
-    HAL_Delay( 100 );
-    if ( 1 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) cntManAvto++;
-    if ( 1 == cntManAvto ){
-      gManAvt = eAuto;
-      SetStReg( BIT_ST_UNIT_AUTO_MANUAL );      
-    }
-    if ( 2 == cntManAvto ){
-      cntManAvto = 0;
-      gManAvt = eManual;      
-      ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
-    }
-  }else;
+//  if ( 0 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) 
+//  {
+//    while( 0 ==  HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) );
+//    HAL_Delay( 100 );
+//    if ( 1 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) cntManAvto++;
+//    if ( 1 == cntManAvto ){
+//      gManAvt = eAuto;
+//      SetStReg( BIT_ST_UNIT_AUTO_MANUAL );      
+//    }
+//    if ( 2 == cntManAvto ){
+//      cntManAvto = 0;
+//      gManAvt = eManual;      
+//      ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
+//    }
+//  }else;
   
   if ( 0 == bst ) 
   {

@@ -157,6 +157,7 @@ void SetCurr( float cur )
   */
 void  SetPhase( int16_t phase )
 {
+  if ( NULL == pReg ) return;
   float   data;
   
   static  int16_t pre_data = 0; 
@@ -231,6 +232,8 @@ void GetPhase( void )
   */
 void RegOnOff( uint16_t Enable )
 {  
+  if ( NULL == pReg ) return;
+  
   pReg->bEnDis = Enable;  
   gState.bit.RegBlock  = 0;
   if ( 0 == Enable )
@@ -259,6 +262,8 @@ void RegOnOff( uint16_t Enable )
   */
 void Regulator( void )
 {  
+  if ( NULL == pReg ) return;
+  
   if ( 0 == pReg->bEnDis || 0 == mbRegStatus.status.on_off ) return;
   
   int32_t static tmpf1 = 0;
@@ -336,6 +341,8 @@ void Regulator( void )
 */
 bool IsRegStable( void )
 {
+  if ( NULL == pReg ) return 0;
+  
   uint16_t min_Err;
   
   min_Err = MIN_REGULATOR_ERROR;

@@ -840,11 +840,11 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   HAL_GPIO_Init(DIR_RS_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : KYE_MAN_AVT_Pin */
+  /*Configure GPIO pin : KYE_MAN_AVT_Pin 
   GPIO_InitStruct.Pin = KYE_MAN_AVT_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(KYE_MAN_AVT_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(KYE_MAN_AVT_GPIO_Port, &GPIO_InitStruct);    */
 
   /*Configure GPIO pin : LED1_Pin */
   GPIO_InitStruct.Pin = LED1_Pin;

@@ -135,6 +135,9 @@ typedef  enum
   EV_CURR_PROTECT_1 ,       // 8
   EV_CURR_PROTECT_2 ,       // 9
   
+  EV_OVER_CURR_1 ,       // 9
+  EV_OVER_CURR_2 ,       // 10 
+  
   EV_COUNTS  
 }eEvent_t;
 
@@ -145,6 +148,9 @@ typedef struct
   eEvent_t  Events;  
   uint32_t  tick[ EV_COUNTS ];
   uint16_t cntError;
+  
+  uint16_t cntExtIrq0;
+  uint16_t cntExtIrq1;  
   
 }State_t;
 

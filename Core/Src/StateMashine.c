@@ -390,6 +390,7 @@ void InitPhase( void )
 */
 void StartPWM( void )
 {
+  gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
   mbRegStatus.status.on_off = 1;
   HAL_COMP_Init(pCompCur1);
@@ -667,6 +668,28 @@ void HAL_HRTIM_Compare7EventCallback(HRTIM_HandleTypeDef *hhrtim, uint32_t Timer
   SetStReg(BIT_ST_EV7_THERMO);  
 }
 
+#define CNT_EVENT_STOP  10000
+/**
+  * @brief  EXTI line detection callback.
+  * @param  GPIO_Pin Specifies the port pin connected to corresponding EXTI line.
+  * @retval None
+  */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{  
+    switch(GPIO_Pin)
+    {
+      case EXTI_EV4_Pin:  gState.cntExtIrq0++;
+        SaveSysTickCntEvent( EV_OVER_CURR_1 );  
+        break;
+      case EXTI_EV6_Pin:  gState.cntExtIrq1++;
+        SaveSysTickCntEvent( EV_OVER_CURR_1 ); 
+        break;
+      default:;
+    }
+    
+    if ( gState.cntExtIrq0 + gState.cntExtIrq1 > CNT_EVENT_STOP )
+      StopPWM();
+}  // HAL_GPIO_EXTI_Callback()
 /**
   * @}
   */

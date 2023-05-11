@@ -443,7 +443,13 @@ void  RegErrorProcess( void )
       ////SetPhase( pReg->pwm/2 );
       if (0 == mbRegStatus.status.on_off) StartPWM();
     }
-  }  
+  } 
+  
+  if ( ProcessSysTickCntEvent( COM_EVENT_TIME_OUT,  EV_OVER_CURR_1, _OFF) || 
+       ProcessSysTickCntEvent( COM_EVENT_TIME_OUT,  EV_OVER_CURR_2, _OFF) )
+  {
+    gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
+  }else;
 } // RegErrorProcess()
 
 

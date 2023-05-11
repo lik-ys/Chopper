@@ -531,7 +531,6 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pEventCfg.Source = HRTIM_EVENTSRC_1;
-  pEventCfg.Polarity = HRTIM_EVENTPOLARITY_LOW;
   if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_4, &pEventCfg) != HAL_OK)
   {
     Error_Handler();
@@ -971,6 +970,16 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(InPhaseFailure_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : EXTI_EV6_Pin EXTI_EV4_Pin */
+  GPIO_InitStruct.Pin = EXTI_EV6_Pin|EXTI_EV4_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 3, 0);
+  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 
 }
 

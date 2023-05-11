@@ -74,7 +74,7 @@ LineFloat_t      DefLineCoefMes[ CntLineFloat ] = {
   { 2.5/4095,    0.0  },                  // Resistor Voltage 
   { 1.3990E-1,  -31.0 },                  // current 1
   { 1.3990E-1,  -31.0 },                  // current 2
-  { 2.12E-1 ,   -72   }                   // Voltage
+  { 1.1169*2.12E-1 ,   -72   }                   // Voltage
 };                                     
                                        
 static

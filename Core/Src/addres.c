@@ -55,7 +55,7 @@
 // В этом разделе объявляются все частные переменные.  
 /*===============================[ PUBLIC  VARIABLES ]=========================*/ 
 // Все глобальные переменные должны быть заданы в этом разделе.  
-uint16_t gAddr  = 0;
+uint16_t gAddr  = 0; // Адресс модбас-модуля
 
 extern uint16_t gPhase;
 extern Mode_t   gManAvt;
@@ -83,7 +83,8 @@ uint8_t ReadAddres( void )
   static uint8_t bst = 0;
   uint32_t time0, time1;
   
-  static uint16_t cntManAvto = 0;
+  static uint16_t  cntManAvto = 0;
+  static uint16_t  stAddr = 0;
   
 //  if ( 0 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) 
 //  {
@@ -115,13 +116,22 @@ uint8_t ReadAddres( void )
     gAddr |= HAL_GPIO_ReadPin( Addr_1_GPIO_Port, Addr_1_Pin ) << 1;
     gAddr |= HAL_GPIO_ReadPin( Addr_2_GPIO_Port, Addr_2_Pin ) << 2;
     
+    if ( stAddr != gAddr ) 
+    {
+      gState.bit.bChangeAddr = 1;
+      stAddr = gAddr;
+    }else;
+    
     time0 = HAL_GetTick( );
     
-    gPhase = 360 / gAddr;
+    if ( 0 != gAddr )
+      gPhase = 360 / gAddr;
+    else gPhase = 0;
+    
   }else return 0;
   
   return 1;  
-}
+}// ReadAddres();
 
 /**
   * @}

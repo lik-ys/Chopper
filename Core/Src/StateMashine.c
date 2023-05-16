@@ -163,8 +163,7 @@ void TechProcess( void )
     break;
   default:;
   }
-
-} //
+} //TechProcess()
 
 /**
   * @brief
@@ -193,9 +192,13 @@ void GetState ( void )
   {
     gState.st = ST_SLOW_PROCESS; 
     gState.bit.bSysTic1000 = 0;
-  }
+  }  
   
-}
+  if ( 1 == gState.bit.bChangeAddr ) // todo
+  {
+  }else;  
+} //GetState();
+
 /**
   * @brief
   * @param  
@@ -213,7 +216,7 @@ void StateMashine( void )
   switch( gState.st )    // 
   {
     case ST_IDLE:  
-      if ( MB_ENOERR != eMBInit( MB_RTU, MB_SLAVE_ADDR, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
+      if ( MB_ENOERR != eMBInit( MB_RTU, gAddr, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
       {
         MB_DEBUG("Ошибка инициализации протокола МБ_");   // ошибка инициализации протокола МБ
       }
@@ -287,6 +290,8 @@ void StateMashine( void )
       break;  
     case ST_SLOW_PROCESS:
       PhaseFailure();//GetPhase( ); 
+      InitPhase();
+      ReadAddres( );
       gState.st = ST_INPUT;
       break;
       
@@ -373,15 +378,10 @@ void InitPhase( void )
       gPh.ph2 = (gAddr  )* grad30;      
       hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
+      ClrStReg( BIT_ST_ERROR_JMP_CFG );    
   }else 
-  {
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_SET );
-      HAL_Delay(500);
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_RESET );    
-      HAL_Delay(500);
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_SET );
-      HAL_Delay(500);
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_RESET );          
+  {   // Error Configuration JMP- input
+      SetStReg( BIT_ST_ERROR_JMP_CFG );    
   }  
 }//InitPhase()
 
@@ -396,6 +396,17 @@ void StartPWM( void )
   HAL_COMP_Init(pCompCur1);
   HAL_COMP_Init(pCompCur2);
   ClrInputFault();
+  
+  volatile uint16_t data =  TstStReg( BIT_ST_ERROR_JMP_CFG);
+  
+  if ( data ) {
+    StopPWM();
+    InitPhase();
+    return;
+  }
+  
+  data = 2*data;
+  
   if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {

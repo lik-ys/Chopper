@@ -111,7 +111,7 @@ void ClrStReg( eMBcntrlStatus_t bit )
   * @param  
   * @retval 
   */
-uint8_t TstStReg( eMBcntrlStatus_t bit )
+uint16_t TstStReg( eMBcntrlStatus_t bit )
 {  
   return (mbRegStatus.rg & (1<<bit));  
 }

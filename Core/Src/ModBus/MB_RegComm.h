@@ -92,19 +92,19 @@ typedef enum _MB_REG
 */
 typedef enum __STATE_UNIT
 {  
-  BIT_ST_UNIT_ON_OFF        ,   // 1- ON генерация ШИМ
-  BIT_ST_UNIT_PHASE_FAILURE ,   // 1 - phase break 
-  BIT_ST_UNIT_OVERHEAT      ,   // 1 - overheat
-  BIT_ST_UNIT_AUTO_MANUAL   ,   // 1 - auto  0- manual
-  BIT_ST_COM_CUR1   ,       // статус комаратора 1   OverCur1
-  BIT_ST_COM_CUR2   ,       // статус комаратора 2   OverCur2
-  BIT_ST_DRV1_FAULT         , // driver protection status 1
-  BIT_ST_DRV2_FAULT         , // driver protection status 2
-  
-  BIT_ST_EV2_           ,
-  BIT_ST_EV3_           ,
-  BIT_ST_EV4_           , //(PB6)EEV4 - KN_ON
-  BIT_ST_EV7_THERMO     ,  
+  BIT_ST_UNIT_ON_OFF        ,   // 0: 1- ON генерация ШИМ
+  BIT_ST_UNIT_PHASE_FAILURE ,   // 1: 1 - phase break 
+  BIT_ST_UNIT_OVERHEAT      ,   // 2: 1 - overheat
+  BIT_ST_UNIT_AUTO_MANUAL   ,   // 3: 1 - auto  0- manual
+  BIT_ST_COM_CUR1           ,   // 4: статус комаратора 1   OverCur1
+  BIT_ST_COM_CUR2           ,   // 5: статус комаратора 2   OverCur2
+  BIT_ST_DRV1_FAULT         ,   // 6: driver protection status 1
+  BIT_ST_DRV2_FAULT         ,   // 7: driver protection status 2
+  BIT_ST_EV2_               ,   // 8:
+  BIT_ST_EV3_               ,   // 9:
+  BIT_ST_EV4_               ,   // 10: (PB6)EEV4 - KN_ON
+  BIT_ST_EV7_THERMO         ,   // 11: 
+  BIT_ST_ERROR_JMP_CFG      ,   // 12: Error of JMP configuration
   
   BIT_ST_UNIT_LAST  
 } eMBcntrlStatus_t;
@@ -114,18 +114,21 @@ typedef union
   uint16_t rg;
   struct
   {
-    uint16_t    on_off       : 1;
-    uint16_t    phaseFailure : 1;
-    uint16_t    overHeat     : 1;
-    uint16_t    autoManual   : 1;
-    uint16_t    overCurrent1 : 1;
-    uint16_t    overCurrent2 : 1;
-    uint16_t    DRV1_Fault   : 1;
-    uint16_t    DRV2_Fault   : 1;
-    uint16_t    event4       : 1;
-    uint16_t    event7       : 1;
-  }status;
-}RegStatus_t;
+    uint16_t    on_off       : 1; //0:
+    uint16_t    phaseFailure : 1; //1:
+    uint16_t    overHeat     : 1; //2:
+    uint16_t    autoManual   : 1; //3:
+    uint16_t    overCurrent1 : 1; //4:
+    uint16_t    overCurrent2 : 1; //5:
+    uint16_t    DRV1_Fault   : 1; //6:
+    uint16_t    DRV2_Fault   : 1; //7:
+    uint16_t    event2       : 1; //8
+    uint16_t    event3       : 1; //9
+    uint16_t    event4       : 1; //10:
+    uint16_t    event7       : 1; //11:    
+    uint16_t    error_jmp_cfg: 1; //12:
+  }status;                           
+}RegStatus_t;                        
 
 /*
 * REG_W_CONTROL
@@ -257,9 +260,9 @@ extern    RegCmdPwm_t            mbRegSet;
 void     SetMBRg( eMBReg_t numMBReg, uint16_t data );
 uint16_t GetMBRg( eMBReg_t numMBReg );
 
-void    SetStReg( eMBcntrlStatus_t bit_mask );
-void    ClrStReg( eMBcntrlStatus_t bit_mask );
-uint8_t TstStReg( eMBcntrlStatus_t bit_mask );
+void     SetStReg( eMBcntrlStatus_t bit_mask );
+void     ClrStReg( eMBcntrlStatus_t bit_mask );
+uint16_t TstStReg( eMBcntrlStatus_t bit_mask );
 
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла

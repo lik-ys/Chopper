@@ -116,6 +116,8 @@ typedef struct
   uint16_t bSetProcess       : 1;
   uint16_t bSetPwm1          : 1;
   uint16_t bSetPwm2          : 1;
+ 
+  uint16_t bChangeAddr       : 1;
   
   uint16_t bHardError        : 1;
                              

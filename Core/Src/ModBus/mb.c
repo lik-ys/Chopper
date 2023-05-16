@@ -64,6 +64,7 @@
 #include "mb_slave.h"
 #include "modbus.h"
 #include "..\SysTikc.h"
+#include "addres.h"
 
 #if MB_RTU_ENABLED == 1
   #include "rtu\mbrtu.h"
@@ -385,7 +386,7 @@ eMBPoll( void )
         break;
       case STATE_NOT_INITIALIZED:
 
-        if ( MB_ENOERR != eMBInit( MB_RTU, MB_SLAVE_ADDR, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
+        if ( MB_ENOERR != eMBInit( MB_RTU, gAddr, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
         {
           WR_DEBUG("Ошибка инициализации протокола МБ_");   // ошибка инициализации протокола МБ
         }        

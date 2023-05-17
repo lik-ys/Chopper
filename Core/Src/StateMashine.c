@@ -370,7 +370,7 @@ void  getADC( void )
   */
 void InitPhase( void )
 {  
-  float grad30 = TIM_PERIOD_B*(30/360.0);
+  float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
   
   if ( gAddr > 0 && gAddr < 7 )
   {

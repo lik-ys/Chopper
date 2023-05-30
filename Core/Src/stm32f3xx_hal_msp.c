@@ -211,7 +211,7 @@ void HAL_COMP_MspInit(COMP_HandleTypeDef* hcomp)
 
     /* COMP2 interrupt Init */
     HAL_NVIC_SetPriority(COMP2_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(COMP2_IRQn);
+    //HAL_NVIC_EnableIRQ(COMP2_IRQn);
   /* USER CODE BEGIN COMP2_MspInit 1 */
 
   /* USER CODE END COMP2_MspInit 1 */

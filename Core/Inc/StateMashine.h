@@ -151,8 +151,8 @@ typedef struct
   uint32_t  tick[ EV_COUNTS ];
   uint16_t cntError;
   
-  uint16_t cntExtIrq0;
-  uint16_t cntExtIrq1;  
+  uint32_t cntExtIrq0;
+  uint32_t cntExtIrq1;  
   
 }State_t;
 

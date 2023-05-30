@@ -468,7 +468,7 @@ void CompCurr2StateIrq( void )
   StopPWM( ); // todo плавно выключать
   pReg->pwm_max = mbRegSet.Pwm1;
   //pReg->pwm /= 2;
-  mbRegSet.Pwm1 /=  2;
+  //// mbRegSet.Pwm1 /=  2;
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;
@@ -514,7 +514,7 @@ void CompCurr1StateIrq( void )
   StopPWM( );  
   //pReg->pwm /=  2;
   pReg->pwm_max = mbRegSet.Pwm1;
-  mbRegSet.Pwm1 /= 2;
+  //// mbRegSet.Pwm1 /= 2;
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;   
@@ -679,11 +679,13 @@ void HAL_HRTIM_Compare7EventCallback(HRTIM_HandleTypeDef *hhrtim, uint32_t Timer
   SetStReg(BIT_ST_EV7_THERMO);  
 }
 
-#define CNT_EVENT_STOP  10000
+
 /**
   * @brief  EXTI line detection callback.
   * @param  GPIO_Pin Specifies the port pin connected to corresponding EXTI line.
   * @retval None
+    
+    два внешних комапаратора по перегрузке тока пл двум каналам
   */
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {  

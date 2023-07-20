@@ -28,6 +28,8 @@
 #include "ee.h"
 
 
+// https://github.com/antmicro/ecos-openrisc/blob/master/packages/devs/eth/arm/ks32c5000/current/src/rtl8201.c
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -152,10 +154,14 @@ int main(void)
   {
     Error_Handler();
   }
-  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata, eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+//  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata, eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+//  {
+//    Error_Handler();
+//  }   
+  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
   {
     Error_Handler();
-  }
+  }  
      
   if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
   {
@@ -261,7 +267,7 @@ static void MX_ADC1_Init(void)
   /** Common config
   */
   hadc1.Instance = ADC1;
-  hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV1;
+  hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
   hadc1.Init.Resolution = ADC_RESOLUTION_12B;
   hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
   hadc1.Init.ContinuousConvMode = DISABLE;
@@ -293,7 +299,7 @@ static void MX_ADC1_Init(void)
   sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
-  sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
+  sConfig.SamplingTime = ADC_SAMPLETIME_601CYCLES_5;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)

@@ -25,6 +25,7 @@
 #include "StateMashine.h"
 #include "rtu/mbrtu.h"
 #include "MB_RegComm.h"
+#include "Analog.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -237,9 +238,9 @@ void SysTick_Handler(void)
 void DMA1_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
-  cntAdcDma++;    gState.bit.Adc = 1;
-  if (cntAdcDma % 2 ) HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );//led_togle
-  else HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
+//  cntAdcDma++;    gState.bit.Adc = 1;
+//  if (cntAdcDma % 2 ) HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );//led_togle
+//  else HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
   /* USER CODE END DMA1_Channel1_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_adc1);
   /* USER CODE BEGIN DMA1_Channel1_IRQn 1 */
@@ -250,12 +251,36 @@ void DMA1_Channel1_IRQHandler(void)
 /**
   * @brief This function handles ADC1 and ADC2 interrupts.
   */
-void ADC1_2_IRQHandler(void)
-{
+void ADC1_2_IRQHandler( void )
+{  
   /* USER CODE BEGIN ADC1_2_IRQn 0 */
-
+  if (cntAdcDma % 2 ) HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );//led_togle
+  else HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
+  
+  static uint16_t ch = 0;
+  
+  switch( ch )
+  {
+  case 0:
+      ADCdata[ cntAdcDma ].Current1 = HAL_ADC_GetValue( &hadc1 );   
+      break;
+  case 1:
+      ADCdata[ cntAdcDma ].Current2 = HAL_ADC_GetValue( &hadc1 );   
+      break;
+  case 2:                                                
+      ADCdata[ cntAdcDma ].VManual = HAL_ADC_GetValue( &hadc1 );    
+      break;
+  case 3:                                                      
+      ADCdata[ cntAdcDma ].Voltage = HAL_ADC_GetValue( &hadc1 );    
+      ch = 0;
+      cntAdcDma++;   
+      break;
+  }
+  ch++;    
+  if ( cntAdcDma > ADC_BUF_LENGHT )  cntAdcDma = 0;
+  
   /* USER CODE END ADC1_2_IRQn 0 */
-  HAL_ADC_IRQHandler(&hadc1);
+  HAL_ADC_IRQHandler( &hadc1 );
   /* USER CODE BEGIN ADC1_2_IRQn 1 */
 
   /* USER CODE END ADC1_2_IRQn 1 */
@@ -269,8 +294,8 @@ void EXTI9_5_IRQHandler(void)
   /* USER CODE BEGIN EXTI9_5_IRQn 0 */
 
   /* USER CODE END EXTI9_5_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(EXTI_EV6_Pin);
-  HAL_GPIO_EXTI_IRQHandler(EXTI_EV4_Pin);
+  HAL_GPIO_EXTI_IRQHandler( EXTI_EV6_Pin );
+  HAL_GPIO_EXTI_IRQHandler( EXTI_EV4_Pin );
   /* USER CODE BEGIN EXTI9_5_IRQn 1 */
 
   /* USER CODE END EXTI9_5_IRQn 1 */

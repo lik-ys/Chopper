@@ -154,15 +154,14 @@ int main(void)
   {
     Error_Handler();
   }
-//  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata, eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
-//  {
-//    Error_Handler();
-//  }   
-  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata, eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
   {
     Error_Handler();
-  }  
-     
+  }   
+//  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+//  {
+//    Error_Handler();
+//  }       
   if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
   {
     Error_Handler();
@@ -235,8 +234,7 @@ void SystemClock_Config(void)
   }
   PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_HRTIM1|RCC_PERIPHCLK_TIM1
                               |RCC_PERIPHCLK_ADC12;
-  PeriphClkInit.Adc12ClockSelection = RCC_ADC12PLLCLK_DIV4;  
-  
+  PeriphClkInit.Adc12ClockSelection = RCC_ADC12PLLCLK_DIV4;
   PeriphClkInit.Tim1ClockSelection = RCC_TIM1CLK_HCLK;
   PeriphClkInit.Hrtim1ClockSelection = RCC_HRTIM1CLK_PLLCLK;
   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
@@ -267,13 +265,13 @@ static void MX_ADC1_Init(void)
   /** Common config
   */
   hadc1.Instance = ADC1;
-  hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
+  hadc1.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV1;
   hadc1.Init.Resolution = ADC_RESOLUTION_12B;
   hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
   hadc1.Init.ContinuousConvMode = DISABLE;
   hadc1.Init.DiscontinuousConvMode = ENABLE;
   hadc1.Init.NbrOfDiscConversion = 4;
-  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_FALLING;
+  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING;
   hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIGCONVHRTIM_TRG1;
   hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc1.Init.NbrOfConversion = 4;
@@ -299,7 +297,7 @@ static void MX_ADC1_Init(void)
   sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
-  sConfig.SamplingTime = ADC_SAMPLETIME_601CYCLES_5;
+  sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)

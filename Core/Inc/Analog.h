@@ -35,7 +35,7 @@
 #define ADC_MAX         4095
 #define DAC_MAX         4095
 
-#define ADC_BUF_LENGHT  16 
+#define ADC_BUF_LENGHT  128 
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 // ф-я линии для перехода от бит АЦП-ЦАП к физическим числам
 typedef struct

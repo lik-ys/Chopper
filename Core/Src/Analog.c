@@ -187,6 +187,7 @@ void ADC_Process( void )
     
     SumAdc.Current1 = SumAdc.Current2 = SumAdc.VManual = SumAdc.Voltage =  0;
   }  
+  DBG_ITM_Event(ITM_CH1, SumAdc.Current1 );
 } // ADC_Process()
 /**
   * @}

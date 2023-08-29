@@ -34,6 +34,7 @@ extern "C" {
 #include "Debug.h"
 #include "arm_itm.h"    
 #include    <math.h>
+#include "arm_math.h"
   
 #define  DEBUG_ITM  
   

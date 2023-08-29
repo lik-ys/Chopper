@@ -72,7 +72,7 @@ float    AverageN_DeleteX_f( float* adc_sample, uint16_t N , uint16_t X );
 void     Sort_tab( uint16_t tab[], uint8_t lenght );
 
 void     Sort_tab_f( float tab[ ], uint8_t lenght );
-uint32_t abs_i ( int32_t value );
+int32_t abs_i ( int32_t value );
 
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла                     

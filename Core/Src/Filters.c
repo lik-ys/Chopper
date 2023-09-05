@@ -209,9 +209,6 @@ return: указатель на масив результата. –азмер выходной последовательности равен 
 */
 Signal_t* Convolution( Signal_t* result, Signal_t* x, uint16_t N, const float* h, uint16_t M )
 {
-
-
-
   // double * result = new double[N + M - 1];
   //Signal_t* result = 0;
   //if ( result = (Signal_t*)malloc( sizeof(Signal_t) * (N + M - 1) ))
@@ -510,7 +507,7 @@ void Sort_tab_f( float tab[ ], uint8_t lenght )
 /*
 *
 */
-uint32_t abs_i ( int32_t value )
+int32_t abs_i ( int32_t value )
 {
   if ( value < 0 ) value *= -1;
 

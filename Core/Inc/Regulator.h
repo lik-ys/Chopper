@@ -38,7 +38,9 @@
 #define PID_P   10
 #define PID_I   1
 #define PID_D   0
-#define PID_KOEFF   (float)10000.0
+#define PID_KOEFF_P   (float)1000.0
+#define PID_KOEFF_I   (float)10000.0
+#define PID_KOEFF_D   (float)1000.0
 
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 //typedef   int   new_type_t 

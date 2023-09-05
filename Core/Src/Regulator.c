@@ -110,15 +110,15 @@ void InitReg( void )
   
   if ( 0 == ReadPIDCoef( ) ) // default coefficient
   {
-    pReg->pGain = PID_P / PID_KOEFF; // 0.4;
-    pReg->iGain = PID_I / PID_KOEFF; // 0.001;
-    pReg->dGain = PID_D / PID_KOEFF; // 0;
+    pReg->pGain = PID_P / PID_KOEFF_P; // 0.4;
+    pReg->iGain = PID_I / PID_KOEFF_I; // 0.001;
+    pReg->dGain = PID_D / PID_KOEFF_D; // 0;
   }
   else
   {
-    SetMBRg( REG_W_PID_P, (int)floor( pReg->pGain * PID_KOEFF ));
-    SetMBRg( REG_W_PID_I, (int)floor( pReg->iGain * PID_KOEFF ));
-    SetMBRg( REG_W_PID_D, (int)floor( pReg->dGain * PID_KOEFF ));
+    SetMBRg( REG_W_PID_P, (int)floor( pReg->pGain * PID_KOEFF_P ));
+    SetMBRg( REG_W_PID_I, (int)floor( pReg->iGain * PID_KOEFF_I ));
+    SetMBRg( REG_W_PID_D, (int)floor( pReg->dGain * PID_KOEFF_D ));
   }
   pReg->Com = 0;  
 }// InitReg( )
@@ -265,7 +265,8 @@ void Regulator( void )
 {  
   if ( NULL == pReg ) return;
   
-  if ( 0 == pReg->bEnDis || 0 == mbRegStatus.status.on_off ) return;
+  if //( 0 == pReg->bEnDis ||
+      (0 == mbRegStatus.status.on_off ) return;
   
   int32_t static tmpf1 = 0;
   int32_t data;
@@ -410,14 +411,14 @@ void  RegErrorProcess( void )
     SetMode( eAuto );    
   }else{}
   
-  if ( 1 == gState.bit.RegError && pReg->bEnDis )  // Ошибка регуляторв - выключаем
+  if ( (1 == gState.bit.RegError) && (1== pReg->bEnDis) )  // Ошибка регуляторв - выключаем
   {
-    if (fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_ERROR ) ) >  REG_ERROR_TIME_OUT )
-    {
-      SaveSysTickCntEvent( EV_REGULATOR_OFF );
-      SetPhase( pReg->pwm/2 );
-      RegOnOff( _OFF );    
-    }
+//    if (fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_ERROR ) ) >  REG_ERROR_TIME_OUT )
+//    {
+//      SaveSysTickCntEvent( EV_REGULATOR_OFF );
+//      SetPhase( pReg->pwm/2 );
+//      RegOnOff( _OFF );    
+//    }
   }
   if ( pReg->bSetTimeOut ) // Повторное включение регулятора
   {

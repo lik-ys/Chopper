@@ -106,15 +106,15 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;
       
     case REG_W_PID_P:
-      pReg->pGain = (float)(GetMBRg( REG_W_PID_P )/PID_KOEFF);
+      pReg->pGain = (float)(GetMBRg( REG_W_PID_P )/PID_KOEFF_P);
       gState.bit.bUpdatePID_P = 1;
       break;
     case REG_W_PID_I:
-      pReg->iGain = (float)(GetMBRg( REG_W_PID_I )/PID_KOEFF);
+      pReg->iGain = (float)(GetMBRg( REG_W_PID_I )/PID_KOEFF_I);
       gState.bit.bUpdatePID_I = 1;
       break;
     case REG_W_PID_D:
-      pReg->dGain = (float)(GetMBRg( REG_W_PID_D )/PID_KOEFF);
+      pReg->dGain = (float)(GetMBRg( REG_W_PID_D )/PID_KOEFF_D);
       gState.bit.bUpdatePID_D = 1;
       break;
       

@@ -250,22 +250,16 @@ void StateMashine( void )
       if ( eManual == gManAvt )  
       { 
         gState.st =  ST_SET_PHASE;  RegOnOff( 0 );  
+        break;
       }
       else if ( eAuto == gManAvt )
       { 
         if ( 0 == gState.bit.RegBlock ) gState.st =  ST_REGULATOR;  
       }
-      break;
-      
-    case ST_SET_PHASE:
-      gState.st =  ST_INPUT;
-      if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
-        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
-      break;
-    
     case ST_REGULATOR:
     case ST_REGULATOR_ERROR:     
-      if ( CNTRL_START == gCntrl.Cntrl ) Regulator( );
+      //if ( CNTRL_START == gCntrl.Cntrl ) 
+        Regulator( );
       if ( ( 0 == pReg->Com ) &&  ( 0 == mbRegSet.Current ) )
       {
         gManAvt = eManual;
@@ -280,6 +274,12 @@ void StateMashine( void )
       gState.st = ST_INPUT;
       break;      
   
+    case ST_SET_PHASE:
+      gState.st =  ST_INPUT;
+      if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
+        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+      break;      
+      
     case ST_HIGHT_PROCESS:
       gState.st = ST_INPUT;
       break;

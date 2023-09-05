@@ -271,7 +271,7 @@ void Regulator( void )
   int32_t static tmpf1 = 0;
   int32_t data;
   
-  data = pReg->Pos = (int)floor( fVal[ eCurrent1 ] + fVal[ eCurrent2 ] ); //AvAdc.Current1+ AvAdc.Current2;
+  data = pReg->Pos = (int)floor( fVal[ eCurrent2 ]);// + fVal[ eCurrent2 ] ); //AvAdc.Current1+ AvAdc.Current2;
   
   data = (uint32_t) (((1/N_FILTERS_)  * data ) + ((N_FILTERS_ - 1) * (tmpf1 / N_FILTERS_)));
   

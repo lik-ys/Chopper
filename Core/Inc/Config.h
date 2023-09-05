@@ -46,7 +46,7 @@
 
 #define REG_ERROR_THRESHOLD 120 // 
 
-#define MIN_REGULATOR_ERROR 200 // 
+#define MIN_REGULATOR_ERROR 50 // 
 #define REG_COM_DIFF        10
 
 #define PH_SHIFT        3

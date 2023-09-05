@@ -142,7 +142,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
   */
 uint16_t  GetAdc( ADC_Channels_t adc_channel )
 {
-  if ( adc_channel > eVManual ) 
+  if ( adc_channel > eChanMax ) 
   {
     gState.st = ST_ERROR;
     gState.bit.Error = 1;
@@ -165,10 +165,11 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
   return data;
 } // ConvADCtoFloat()
 
-  static ADC_data_t min = {10000, 10000, 10000, 10000};
-  static ADC_data_t max = {0,0,   };
-  static uint16_t cur1[ADC_BUF_LENGHT] = {0,0, }; 
-  static uint16_t cur2[ADC_BUF_LENGHT] = {0,0, };
+
+static ADC_data_t min = {10000, 10000, 10000};
+static ADC_data_t max = {0,0,   };
+static uint16_t cur1[ ADC_BUF_LENGHT ] = {0,0, }; 
+static uint16_t cur2[ ADC_BUF_LENGHT ] = {0,0, };
 /**
   * @brief   BUG: Измерение синхронно ШИМу. Без него измерение не стартует.
   * @param
@@ -183,7 +184,7 @@ void ADC_Process( void )
     {
       //SumAdc.Current1 += ADCdata[ i ].Current1;
       //SumAdc.Current2 += ADCdata[ i ].Current2;
-      SumAdc.VManual  += ADCdata[ i ].VManual;
+      //SumAdc.VManual  += ADCdata[ i ].VManual;
       SumAdc.Voltage  += ADCdata[ i ].Voltage;
       
       cur1[i] = ADCdata[ i ].Current1;
@@ -192,10 +193,10 @@ void ADC_Process( void )
     
     //AvAdc.Current1 = SumAdc.Current1 / ADC_BUF_LENGHT;
     //AvAdc.Current2 = SumAdc.Current2 / ADC_BUF_LENGHT;
-    AvAdc.VManual  = SumAdc.VManual  / ADC_BUF_LENGHT;   
+    //AvAdc.VManual  = SumAdc.VManual  / ADC_BUF_LENGHT;   
     AvAdc.Voltage  = SumAdc.Voltage  / ADC_BUF_LENGHT;   
     
-    SumAdc.Current1 = SumAdc.Current2 = SumAdc.VManual = SumAdc.Voltage =  0;
+    SumAdc.Current1 = SumAdc.Current2 /*= SumAdc.VManual*/ = SumAdc.Voltage =  0;
     
     AvAdc.Current1 = AverageN_DeleteX( cur1, ADC_BUF_LENGHT, ADC_BUF_LENGHT/4 );
     AvAdc.Current2 = AverageN_DeleteX( cur2, ADC_BUF_LENGHT, ADC_BUF_LENGHT/4 );
@@ -206,8 +207,13 @@ void ADC_Process( void )
       if ( AvAdc.Current2 < min.Current2 ) min.Current2 =  AvAdc.Current2;
       if ( AvAdc.Current1 > max.Current1 ) max.Current1 =  AvAdc.Current1;
       if ( AvAdc.Current2 > max.Current2 ) max.Current2 =  AvAdc.Current2; 
-    }   
+    }else;   
   }  
+  
+//  arm_rms_f32(cur1, ADC_BUF_LENGHT, &Cur1rms );
+//  arm_rms_f32(cur2, ADC_BUF_LENGHT, &Cur2rms );
+//  arm_std_f32(cur1, ADC_BUF_LENGHT, &Cur1Std );
+//  arm_std_f32(cur2, ADC_BUF_LENGHT, &Cur2Std );  
   
   DBG_ITM_Event(ITM_CH1, SumAdc.Current1 );
 } // ADC_Process()

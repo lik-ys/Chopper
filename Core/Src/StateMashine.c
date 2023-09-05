@@ -334,8 +334,8 @@ void  getADC1( void )
   
   HAL_ADC_Start(&hadc1);
   HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );   
-  DataADC[ eVManual ] = HAL_ADC_GetValue(&hadc1);    
-  fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual, V_MANUAL);
+  //DataADC[ eVManual ] = HAL_ADC_GetValue(&hadc1);    
+  //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual, V_MANUAL);
 
   HAL_GPIO_WritePin( LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET );
   
@@ -357,7 +357,7 @@ void  getADC( void )
   fVal[ eVoltage  ]  = 10*ConvADCtoFloat( AvAdc.Voltage,  VOLT  );
   fVal[ eCurrent1 ]  = 10*ConvADCtoFloat( AvAdc.Current1, CURR_1);
   fVal[ eCurrent2 ]  = 10*ConvADCtoFloat( AvAdc.Current2, CURR_2);  
-  fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual,  V_MANUAL);
+  //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual,  V_MANUAL);
 
 } // getADC()
 

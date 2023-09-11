@@ -115,7 +115,7 @@ typedef struct
   
   uint16_t bSetProcess       : 1;
   uint16_t bSetPwm1          : 1;
-  uint16_t bSetPwm2          : 1;
+  uint16_t bUpdateSet        : 1; // Изменение с ВУ уставки тока или ШИМ
  
   uint16_t bChangeAddr       : 1;
   

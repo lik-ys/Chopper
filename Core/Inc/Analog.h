@@ -35,7 +35,7 @@
 #define ADC_MAX         4095
 #define DAC_MAX         4095
 
-#define ADC_BUF_LENGHT  32 
+#define ADC_BUF_LENGHT  16
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 // ф-я линии для перехода от бит АЦП-ЦАП к физическим числам
 typedef struct
@@ -73,9 +73,9 @@ typedef struct
 typedef enum
 {
   //V_MANUAL  = 0,
-  CURR_1    = 1,     // -  
-  CURR_2 	= 2,     // -  
-  VOLT   	= 3,      // -  
+  CURR_1    = 0,     // -  
+  CURR_2 	= 1,     // -  
+  VOLT   	= 2,      // -  
   CntLineFloat
 } NumParams_t;
 

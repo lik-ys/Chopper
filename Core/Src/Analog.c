@@ -74,7 +74,7 @@ ADC_data_t AdcData;  // todo
 
 static
 LineFloat_t      DefLineCoefMes[ CntLineFloat ] = {
-  { 2.5/4095,    0.0  },                  // Resistor Voltage 
+ 
   { 1.3990E-1,  -31.0 },                  // current 1
   { 1.3990E-1,  -31.0 },                  // current 2
   { 1.1169*2.12E-1 ,   -72   }                   // Voltage
@@ -82,7 +82,7 @@ LineFloat_t      DefLineCoefMes[ CntLineFloat ] = {
                                        
 static
 LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
-  { 1,  0.0 },                   //  Resistor Voltage 
+
   { 1,  0.0 },                   //  current 1
   { 1,  0.0 },                   //  current 2
   { 1,  0.0 }                    //  Voltage
@@ -166,10 +166,20 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 } // ConvADCtoFloat()
 
 
-static ADC_data_t min = {10000, 10000, 10000};
-static ADC_data_t max = {0,0,   };
-static uint16_t cur1[ ADC_BUF_LENGHT ] = {0,0, }; 
-static uint16_t cur2[ ADC_BUF_LENGHT ] = {0,0, };
+static ADC_data_t min = { 10000, 10000, 10000 };
+static ADC_data_t max = { 0,0,   };
+
+#define     SIZE_CUR_BUF    16
+float32_t        Cur1Buf[ SIZE_CUR_BUF ] = { 0,0, };
+float32_t        Cur2Buf[ SIZE_CUR_BUF ] = { 0,0, };
+FifoBuf_t        Cur1_Fifo = { FIFO_EMPTY, 0, sizeof(Cur1Buf), 0,0, sizeof(float32_t), Cur1Buf, SIZE_CUR_BUF - 1 };
+FifoBuf_t        Cur2_Fifo = { FIFO_EMPTY, 0, sizeof(Cur2Buf), 0,0, sizeof(float32_t), Cur2Buf, SIZE_CUR_BUF - 1 };
+
+float Cur1rms = 0;
+float Cur1Std = 0;
+float Cur2rms = 0;
+float Cur2Std = 0;
+
 /**
   * @brief   BUG: Измерение синхронно ШИМу. Без него измерение не стартует.
   * @param
@@ -182,38 +192,50 @@ void ADC_Process( void )
     gState.bit.Adc = 0;
     for ( uint16_t i = 0; i < ADC_BUF_LENGHT; i++ )
     {
-      //SumAdc.Current1 += ADCdata[ i ].Current1;
-      //SumAdc.Current2 += ADCdata[ i ].Current2;
-      //SumAdc.VManual  += ADCdata[ i ].VManual;
-      SumAdc.Voltage  += ADCdata[ i ].Voltage;
-      
-      cur1[i] = ADCdata[ i ].Current1;
-      cur2[i] = ADCdata[ i ].Current2;
-    }
+      SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  
+      SumAdc.Current1  += ADCdata[ i ].Current1>>2;
+      SumAdc.Current2  += ADCdata[ i ].Current2>>2;      
+    }   
+    AvAdc.Voltage   = SumAdc.Voltage  / ADC_BUF_LENGHT >>2;  //возращаем 2 бита
+    AvAdc.Current1  = SumAdc.Current1 / ADC_BUF_LENGHT >>2;  
+    AvAdc.Current2  = SumAdc.Current2 / ADC_BUF_LENGHT >>2;  
     
-    //AvAdc.Current1 = SumAdc.Current1 / ADC_BUF_LENGHT;
-    //AvAdc.Current2 = SumAdc.Current2 / ADC_BUF_LENGHT;
-    //AvAdc.VManual  = SumAdc.VManual  / ADC_BUF_LENGHT;   
-    AvAdc.Voltage  = SumAdc.Voltage  / ADC_BUF_LENGHT;   
+    SumAdc.Current1 = SumAdc.Current2 = SumAdc.Voltage =  0;        
     
-    SumAdc.Current1 = SumAdc.Current2 /*= SumAdc.VManual*/ = SumAdc.Voltage =  0;
+    // если изменена устава ШИМА или тока инициализировать значения, ищем экстремумы заново 
+    if ( gState.bit.bUpdateSet )
+    {    
+      max.Current1 = 0;    max.Current2 = 0;    max.Voltage  = 0;      
+      min.Current1 = 10000;min.Current2 = 10000;min.Voltage  = 10000;
+      gState.bit.bUpdateSet = 0;      
+    }else{}    
     
-    AvAdc.Current1 = AverageN_DeleteX( cur1, ADC_BUF_LENGHT, ADC_BUF_LENGHT/4 );
-    AvAdc.Current2 = AverageN_DeleteX( cur2, ADC_BUF_LENGHT, ADC_BUF_LENGHT/4 );
-    
-    if (pReg->bEnDis || mbRegStatus.status.on_off)
+    if ( pReg->bEnDis || mbRegStatus.status.on_off )
     {
       if ( AvAdc.Current1 < min.Current1 ) min.Current1 =  AvAdc.Current1;
       if ( AvAdc.Current2 < min.Current2 ) min.Current2 =  AvAdc.Current2;
       if ( AvAdc.Current1 > max.Current1 ) max.Current1 =  AvAdc.Current1;
       if ( AvAdc.Current2 > max.Current2 ) max.Current2 =  AvAdc.Current2; 
     }else;   
-  }  
-  
-//  arm_rms_f32(cur1, ADC_BUF_LENGHT, &Cur1rms );
-//  arm_rms_f32(cur2, ADC_BUF_LENGHT, &Cur2rms );
-//  arm_std_f32(cur1, ADC_BUF_LENGHT, &Cur1Std );
-//  arm_std_f32(cur2, ADC_BUF_LENGHT, &Cur2Std );  
+  }else;  
+
+  float32_t  fCur1 = AvAdc.Current1;
+  float32_t  fCur2 = AvAdc.Current2;
+    
+  if ( FIFO_FREE != PushFIFO( &Cur1_Fifo, &fCur1 ))
+  {
+    AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));        
+    arm_rms_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1rms );
+    arm_std_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1Std );
+    FlushFIFO( &Cur1_Fifo );
+  }else{} 
+  if ( FIFO_FREE != PushFIFO( &Cur2_Fifo, &fCur2 ))
+  {
+    AvAdc.Current2 = (uint32_t)floor(AverageN_DeleteX_f( (float32_t*)Cur2_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));
+    arm_rms_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));
+    arm_std_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
+    FlushFIFO( &Cur2_Fifo );
+  }else{}   
   
   DBG_ITM_Event(ITM_CH1, SumAdc.Current1 );
 } // ADC_Process()

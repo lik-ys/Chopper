@@ -31,10 +31,11 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "Debug.h"
-#include "arm_itm.h"    
-#include    <math.h>
-#include "arm_math.h"
+#include  "Debug.h"
+#include  "arm_itm.h"    
+#include  <math.h>
+#include  "arm_math.h"
+#include  "FifoBuf.h"    //
   
 #define  DEBUG_ITM  
   

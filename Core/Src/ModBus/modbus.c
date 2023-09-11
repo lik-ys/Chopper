@@ -123,12 +123,14 @@ void UpDateWriteRg( eMBReg_t numRg )
       //pReg->pwm = mbRegSet.Pwm1;
       if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm1)  mbRegSet.Pwm1 = pReg->pwm_max;
       gState.bit.bSetPwm1 = 1;
+      gState.bit.bUpdateSet = 1;
       break;
     
     case REG_W_SET_OUT_CURRENT: 
-      mbRegSet.Current = CURR_SET_COEFF * GetMBRg( REG_W_SET_OUT_CURRENT );
+      mbRegSet.Current = (uint32_t)floor( CURR_SET_COEFF * GetMBRg( REG_W_SET_OUT_CURRENT ) );
       UpDateCom( mbRegSet.Current ); 
       SetMode( eAuto ); 
+      gState.bit.bUpdateSet = 1;
       break;
       
     case REG_W_CURRENT0       : ProcessTable[ 0 ] = GetMBRg( REG_W_CURRENT0    ); break;

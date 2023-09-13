@@ -180,6 +180,8 @@ float Cur1Std = 0;
 float Cur2rms = 0;
 float Cur2Std = 0;
 
+static int add_ch1 = 30;
+static int add_ch2 = 0;
 /**
   * @brief   BUG: Измерение синхронно ШИМу. Без него измерение не стартует.
   * @param
@@ -194,7 +196,10 @@ void ADC_Process( void )
     {
       SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  
       SumAdc.Current1  += ADCdata[ i ].Current1>>2;
-      SumAdc.Current2  += ADCdata[ i ].Current2>>2;      
+      SumAdc.Current2  += ADCdata[ i ].Current2>>2; 
+      ADCdata[ i ].Voltage  = 0;
+      ADCdata[ i ].Current1 = 0;      
+      ADCdata[ i ].Current2 = 0;
     }   
     AvAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
     AvAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
@@ -217,15 +222,17 @@ void ADC_Process( void )
     }else;   
   }else;  
 
-  float32_t  fCur1 = SumAdc.Current1;
-  float32_t  fCur2 = SumAdc.Current2;
-  /*  БАГ: буфер почти пустой - измерения == 0
+  float32_t  fCur1 = AvAdc.Voltage + add_ch1;
+  float32_t  fCur2 = AvAdc.Current2 + add_ch2++;
+  
+  //*  БАГ: буфер Cur1Buf, Cur2Buf почти пустой - измерения == 0
   if ( FIFO_FREE != PushFIFO( &Cur1_Fifo, &fCur1 ))
   {
     AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));        
     arm_rms_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1rms );
     arm_std_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1Std );
     FlushFIFO( &Cur1_Fifo );
+    DBG_ITM_Event(ITM_CH1, AvAdc.Current1 );    
   }else{} 
   if ( FIFO_FREE != PushFIFO( &Cur2_Fifo, &fCur2 ))
   {
@@ -233,10 +240,10 @@ void ADC_Process( void )
     arm_rms_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));
     arm_std_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
     FlushFIFO( &Cur2_Fifo );
+    DBG_ITM_Event(ITM_CH2, AvAdc.Current2 );
   }else{}   
-  */
+  //*/
   SumAdc.Current1 = SumAdc.Current2 = SumAdc.Voltage =  0;
-  DBG_ITM_Event(ITM_CH1, SumAdc.Current1 );
 } // ADC_Process()
 /**
   * @}

@@ -129,22 +129,22 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_ADC1_Init();
-  MX_HRTIM1_Init();
+  //-MX_HRTIM1_Init();
   MX_COMP6_Init();
-  MX_TIM3_Init();
-  MX_USART3_UART_Init();
+  //MX_TIM3_Init();
+  //MX_USART3_UART_Init();
   MX_TIM6_Init();
   MX_COMP2_Init();
-  MX_DAC1_Init();
-  MX_DAC2_Init();
-  MX_TIM1_Init();
+  //MX_DAC1_Init();
+  //MX_DAC2_Init();
+  //MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
   
-  HAL_DAC_Start(&hdac1,  DAC_CHANNEL_1 );
-  HAL_DAC_SetValue(&hdac1 , DAC_CHANNEL_1, DAC_ALIGN_12B_R,  COMP_CURR1 );
-  
-  HAL_DAC_Start(&hdac2,  DAC_CHANNEL_1 );
-  HAL_DAC_SetValue(&hdac2 , DAC_CHANNEL_1, DAC_ALIGN_12B_R,  COMP_CURR2 );
+//  HAL_DAC_Start(&hdac1,  DAC_CHANNEL_1 );
+//  HAL_DAC_SetValue(&hdac1 , DAC_CHANNEL_1, DAC_ALIGN_12B_R,  COMP_CURR1 );
+//  
+//  HAL_DAC_Start(&hdac2,  DAC_CHANNEL_1 );
+//  HAL_DAC_SetValue(&hdac2 , DAC_CHANNEL_1, DAC_ALIGN_12B_R,  COMP_CURR2 );
   
   if ( HAL_OK != HAL_ADC_Stop( &hadc1 ) )
   {
@@ -162,18 +162,18 @@ int main(void)
 //  {
 //    Error_Handler();
 //  }       
-  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
-  {
-    Error_Handler();
-  }
-  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur2 ))
-  {
-    Error_Handler();
-  }
-  
-  ee_init( );
-  
-  InitReg();
+//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur2 ))
+//  {
+//    Error_Handler();
+//  }
+//  
+//  ee_init( );
+//  
+//  InitReg();
   
   //HAL_TIM_PWM_Start( &htim1,TIM_CHANNEL_2  );
   //HAL_TIM_Base_Start( &htim1 );
@@ -268,11 +268,11 @@ static void MX_ADC1_Init(void)
   hadc1.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV4;
   hadc1.Init.Resolution = ADC_RESOLUTION_12B;
   hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
-  hadc1.Init.ContinuousConvMode = DISABLE;
+  hadc1.Init.ContinuousConvMode = ENABLE;//DISABLE;
   hadc1.Init.DiscontinuousConvMode = DISABLE;
   hadc1.Init.NbrOfDiscConversion = 3;
-  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_FALLING;
-  hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIGCONVHRTIM_TRG1;
+  hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;//ADC_EXTERNALTRIGCONVEDGE_FALLING;
+  hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;//-ADC_EXTERNALTRIGCONVHRTIM_TRG1;
   hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc1.Init.NbrOfConversion = 3;
   hadc1.Init.DMAContinuousRequests = ENABLE;

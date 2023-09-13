@@ -75,9 +75,9 @@ ADC_data_t AdcData;  // todo
 static
 LineFloat_t      DefLineCoefMes[ CntLineFloat ] = {
  
-  { 1.3990E-1,  -31.0 },                  // current 1
-  { 1.3990E-1,  -31.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -72   }                   // Voltage
+  { 1.3990E-1,  -0.0 },                  // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }                   // Voltage
 };                                     
                                        
 static
@@ -196,13 +196,11 @@ void ADC_Process( void )
       SumAdc.Current1  += ADCdata[ i ].Current1>>2;
       SumAdc.Current2  += ADCdata[ i ].Current2>>2;      
     }   
-    AvAdc.Voltage   = SumAdc.Voltage  / ADC_BUF_LENGHT >>2;  //возращаем 2 бита
-    AvAdc.Current1  = SumAdc.Current1 / ADC_BUF_LENGHT >>2;  
-    AvAdc.Current2  = SumAdc.Current2 / ADC_BUF_LENGHT >>2;  
+    AvAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
+    AvAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
+    AvAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
     
-    SumAdc.Current1 = SumAdc.Current2 = SumAdc.Voltage =  0;        
-    
-    // если изменена устава ШИМА или тока инициализировать значения, ищем экстремумы заново 
+    // если изменена уставка ШИМА или тока инициализировать значения, ищем экстремумы заново 
     if ( gState.bit.bUpdateSet )
     {    
       max.Current1 = 0;    max.Current2 = 0;    max.Voltage  = 0;      
@@ -212,16 +210,16 @@ void ADC_Process( void )
     
     if ( pReg->bEnDis || mbRegStatus.status.on_off )
     {
-      if ( AvAdc.Current1 < min.Current1 ) min.Current1 =  AvAdc.Current1;
-      if ( AvAdc.Current2 < min.Current2 ) min.Current2 =  AvAdc.Current2;
-      if ( AvAdc.Current1 > max.Current1 ) max.Current1 =  AvAdc.Current1;
-      if ( AvAdc.Current2 > max.Current2 ) max.Current2 =  AvAdc.Current2; 
+      if ( SumAdc.Current1 < min.Current1 ) min.Current1 =  SumAdc.Current1;
+      if ( SumAdc.Current2 < min.Current2 ) min.Current2 =  SumAdc.Current2;
+      if ( SumAdc.Current1 > max.Current1 ) max.Current1 =  SumAdc.Current1;
+      if ( SumAdc.Current2 > max.Current2 ) max.Current2 =  SumAdc.Current2; 
     }else;   
   }else;  
 
-  float32_t  fCur1 = AvAdc.Current1;
-  float32_t  fCur2 = AvAdc.Current2;
-    
+  float32_t  fCur1 = SumAdc.Current1;
+  float32_t  fCur2 = SumAdc.Current2;
+  /*  БАГ: буфер почти пустой - измерения == 0
   if ( FIFO_FREE != PushFIFO( &Cur1_Fifo, &fCur1 ))
   {
     AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));        
@@ -236,7 +234,8 @@ void ADC_Process( void )
     arm_std_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
     FlushFIFO( &Cur2_Fifo );
   }else{}   
-  
+  */
+  SumAdc.Current1 = SumAdc.Current2 = SumAdc.Voltage =  0;
   DBG_ITM_Event(ITM_CH1, SumAdc.Current1 );
 } // ADC_Process()
 /**

@@ -363,7 +363,7 @@ void  getADC( void )
 
 /**
   * @brief  Установка начальной фазы
-  *         TIM_PERIOD_B == 360 гр
+  *         TIM_PERIOD_B == 360 гр  (360/12  = 30)      12 ключей
   *         X            == 30 гр
   * @param   
   * @retval	  

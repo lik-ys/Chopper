@@ -223,7 +223,7 @@ void StateMashine( void )
       else {
         eMBEnable( );
       } 
-      InitReg( );  ReadAddres( );//- InitPhase( ); 
+      InitReg( );  ReadAddres( ); InitPhase( ); 
       ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       break;
@@ -277,20 +277,20 @@ void StateMashine( void )
     case ST_SET_PHASE:
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
-        ;//-SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
       break;      
       
     case ST_HIGHT_PROCESS:
       gState.st = ST_INPUT;
       break;
     case ST_MEDIUM_PROCESS:
-      //-FaultDrv( );
+      FaultDrv( );
       ThermoFault( );
       gState.st = ST_INPUT;
       break;  
     case ST_SLOW_PROCESS:
       PhaseFailure();//GetPhase( ); 
-      //-InitPhase();
+      InitPhase();
       ReadAddres( );
       gState.st = ST_INPUT;
       break;

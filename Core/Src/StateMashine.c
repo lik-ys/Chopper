@@ -284,7 +284,7 @@ void StateMashine( void )
       gState.st = ST_INPUT;
       break;
     case ST_MEDIUM_PROCESS:
-      FaultDrv( );
+      //-FaultDrv( );
       ThermoFault( );
       gState.st = ST_INPUT;
       break;  

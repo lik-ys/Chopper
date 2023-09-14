@@ -180,7 +180,7 @@ float Cur1Std = 0;
 float Cur2rms = 0;
 float Cur2Std = 0;
 
-static int add_ch1 = 30;
+static int add_ch1 = 0;
 static int add_ch2 = 0;
 /**
   * @brief   BUG: Измерение синхронно ШИМу. Без него измерение не стартует.
@@ -197,13 +197,12 @@ void ADC_Process( void )
       SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  
       SumAdc.Current1  += ADCdata[ i ].Current1>>2;
       SumAdc.Current2  += ADCdata[ i ].Current2>>2; 
-      ADCdata[ i ].Voltage  = 0;
-      ADCdata[ i ].Current1 = 0;      
-      ADCdata[ i ].Current2 = 0;
     }   
-    AvAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
-    AvAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
-    AvAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
+    SumAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
+    SumAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
+    SumAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
+    
+    AvAdc.Voltage = SumAdc.Voltage;
     
     // если изменена уставка ШИМА или тока инициализировать значения, ищем экстремумы заново 
     if ( gState.bit.bUpdateSet )
@@ -222,8 +221,8 @@ void ADC_Process( void )
     }else;   
   }else;  
 
-  float32_t  fCur1 = AvAdc.Voltage + add_ch1;
-  float32_t  fCur2 = AvAdc.Current2 + add_ch2++;
+  float32_t  fCur1 = SumAdc.Current1 + add_ch1;
+  float32_t  fCur2 = SumAdc.Current2 + add_ch2;
   
   //*  БАГ: буфер Cur1Buf, Cur2Buf почти пустой - измерения == 0
   if ( FIFO_FREE != PushFIFO( &Cur1_Fifo, &fCur1 ))

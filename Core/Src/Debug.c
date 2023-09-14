@@ -73,7 +73,7 @@ void DBG_ITM_Event( ITM_Channels_t itm_ch, uint32_t data )
 {
 //#if ( 1 == DEBUG_ITM )
   if ( ( itm_ch < 1 ) || ( itm_ch > 4 ) ) return; // todo "debug error"
-  ITM_EVENT32( itm_ch, data );
+  ITM_EVENT32_WITH_PC( itm_ch, data );
 //#endif
 }// DBG_ITM_Event()
 /**

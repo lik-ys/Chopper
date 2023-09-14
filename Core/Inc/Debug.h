@@ -54,6 +54,11 @@
   #define   MB_DEBUG(...)   {}
   #define   CAN_DEBUG(...)  {}
 #endif
+
+#define ITM_UNLOCK   0xC5ACCE55
+
+#define __ITM_UNLOCK( unlock )     *((volatile unsigned long *)0xE0000FB0) = unlock;
+
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 typedef enum
 {

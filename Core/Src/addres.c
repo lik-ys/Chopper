@@ -122,6 +122,10 @@ uint8_t ReadAddres( void )
       stAddr = gAddr;
     }else;
     
+#if ( TEST_PHASE == 1  )  
+    if ( gAddr > 3 ) gAddr -=3;
+#endif
+    
     time0 = HAL_GetTick( );
     
     if ( 0 != gAddr )

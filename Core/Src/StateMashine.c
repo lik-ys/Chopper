@@ -277,7 +277,7 @@ void StateMashine( void )
     case ST_SET_PHASE:
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
-        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+        SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
       break;      
       
     case ST_HIGHT_PROCESS:
@@ -373,10 +373,11 @@ void InitPhase( void )
   float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
   
   int addr = gAddr;
-  if (addr > 3) addr -= 3;
+  /// if (addr > 3) addr -= 3;
   
   if ( addr > 0 && addr < 7 )
   {
+      ///gPh.ph1 = grad30 + 2; // проверка измененния фазы по адресу - работает
       gPh.ph1 = (addr-1)* grad30 + 2;
       gPh.ph2 = (addr  )* grad30;      
       hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
@@ -472,7 +473,7 @@ void CompCurr2StateIrq( void )
   pReg->pwm_max = mbRegSet.Pwm1;
   //pReg->pwm /= 2;
   //// mbRegSet.Pwm1 /=  2;
-  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
+  SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) {
@@ -518,7 +519,7 @@ void CompCurr1StateIrq( void )
   //pReg->pwm /=  2;
   pReg->pwm_max = mbRegSet.Pwm1;
   //// mbRegSet.Pwm1 /= 2;
-  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
+  SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );
   //SetPhase( mbRegSet.Pwm1 );
   //pReg->Com -= 5;   
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State )   {

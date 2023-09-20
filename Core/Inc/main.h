@@ -79,7 +79,7 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define MB_TIM_PERIOD_ARR 50
 #define MB_BUAD_RATE 57600
-#define TIM_PERIOD_B 3000
+#define TIM_PERIOD_B 30000
 #define Addr_0_Pin GPIO_PIN_13
 #define Addr_0_GPIO_Port GPIOC
 #define Addr_1_Pin GPIO_PIN_14

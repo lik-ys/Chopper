@@ -372,10 +372,13 @@ void InitPhase( void )
 {  
   float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
   
-  if ( gAddr > 0 && gAddr < 7 )
+  int addr = gAddr;
+  if (addr > 3) addr -= 3;
+  
+  if ( addr > 0 && addr < 7 )
   {
-      gPh.ph1 = (gAddr-1)* grad30 + 2;
-      gPh.ph2 = (gAddr  )* grad30;      
+      gPh.ph1 = (addr-1)* grad30 + 2;
+      gPh.ph2 = (addr  )* grad30;      
       hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG );    

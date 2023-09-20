@@ -63,7 +63,6 @@ uint16_t DataADC[ eChanMax ] = {0,0,};
 
 ADC_data_t ADCdata[ ADC_BUF_LENGHT ] = {0,0,};
 
-SumAdc_t SumAdc = {0,0,};
 SumAdc_t AvAdc = {0,0,};
 
 float fVal[eChanMax ] = {0.0, 0.0,};
@@ -189,6 +188,10 @@ static int add_ch2 = 0;
   */
 void ADC_Process( void ) 
 {
+  static float Cur_1 = 0.0;
+  static float Cur_2 = 0.0;
+  SumAdc_t SumAdc = {0,0,};
+  
   if ( gState.bit.Adc )
   {  
     gState.bit.Adc = 0;
@@ -201,6 +204,8 @@ void ADC_Process( void )
     SumAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
     SumAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
     SumAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
+    Cur_1 =  SumAdc.Current1;
+    Cur_2 =  SumAdc.Current2;
     
     AvAdc.Voltage = SumAdc.Voltage;
     
@@ -221,19 +226,24 @@ void ADC_Process( void )
     }else;   
   }else;  
 
-  float32_t  fCur1 = SumAdc.Current1 + add_ch1;
-  float32_t  fCur2 = SumAdc.Current2 + add_ch2;
+  float32_t  fCur1 = Cur_1 + add_ch1;
+  float32_t  fCur2 = Cur_2 + add_ch2;
   
-  //*  БАГ: буфер Cur1Buf, Cur2Buf почти пустой - измерения == 0
-  if ( FIFO_FREE != PushFIFO( &Cur1_Fifo, &fCur1 ))
+  //*  Fix БАГ: буфер Cur1Buf, Cur2Buf почти пустой - измерения == 0
+  if ( fCur1 > 0.0 ) PushFIFO( &Cur1_Fifo, &fCur1 );
+  else AvAdc.Current1 = Cur_1;
+  if ( fCur2 > 0.0 ) PushFIFO( &Cur2_Fifo, &fCur2 );
+  else AvAdc.Current2 = Cur_2;
+  
+  if ( FIFO_FREE != Cur1_Fifo.state )
   {
     AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));        
     arm_rms_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1rms );
     arm_std_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1Std );
     FlushFIFO( &Cur1_Fifo );
-    DBG_ITM_Event(ITM_CH1, AvAdc.Current1 );    
+    DBG_ITM_Event(ITM_CH1, AvAdc.Current1 ); // не смог запустить графики    
   }else{} 
-  if ( FIFO_FREE != PushFIFO( &Cur2_Fifo, &fCur2 ))
+  if ( FIFO_FREE != Cur2_Fifo.state )
   {
     AvAdc.Current2 = (uint32_t)floor(AverageN_DeleteX_f( (float32_t*)Cur2_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));
     arm_rms_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));

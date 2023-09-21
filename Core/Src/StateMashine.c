@@ -277,7 +277,7 @@ void StateMashine( void )
     case ST_SET_PHASE:
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
-        SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+        SetPhase( ( TIME_SLOTE/100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
       break;      
       
     case ST_HIGHT_PROCESS:
@@ -370,7 +370,7 @@ void  getADC( void )
   */
 void InitPhase( void )
 {  
-  float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
+  float grad30 = TIME_SLOTE;//TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
   
   int addr = gAddr;
   /// if (addr > 3) addr -= 3;
@@ -466,16 +466,13 @@ void CompCurr2StateIrq( void )
   gState.bit.bEv3Comp6 = 1;
   
   SetStReg( BIT_ST_COM_CUR2 ); 
-  SaveSysTickCntEvent( EV_CURR_PROTECT_2 ); SaveSysTickCntEvent( EV_CURR_PROTECT_1 );   
-  //gState.bit.RegBlock = 1;  
+  SaveSysTickCntEvent( EV_CURR_PROTECT_2 ); SaveSysTickCntEvent( EV_CURR_PROTECT_1 );    
 
   StopPWM( ); // todo плавно выключать
   pReg->pwm_max = mbRegSet.Pwm1;
-  //pReg->pwm /= 2;
-  //// mbRegSet.Pwm1 /=  2;
-  SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );
-  //SetPhase( mbRegSet.Pwm1 );
-  //pReg->Com -= 5;
+
+  SetPhase( (TIME_SLOTE / 100 ) * mbRegSet.Pwm1 );
+
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))
 //    {
@@ -513,15 +510,11 @@ void CompCurr1StateIrq( void )
   gState.bit.bEv1Comp2 = 1;
   SetStReg( BIT_ST_COM_CUR1 ); 
   SaveSysTickCntEvent( EV_CURR_PROTECT_1 );  SaveSysTickCntEvent( EV_CURR_PROTECT_2 );  
-  //gState.bit.RegBlock = 1;   
-  
+  //gState.bit.RegBlock = 1;     
   StopPWM( );  
-  //pReg->pwm /=  2;
   pReg->pwm_max = mbRegSet.Pwm1;
-  //// mbRegSet.Pwm1 /= 2;
-  SetPhase( (TIM_PERIOD_B / (12*100) ) * mbRegSet.Pwm1 );
-  //SetPhase( mbRegSet.Pwm1 );
-  //pReg->Com -= 5;   
+  SetPhase( (TIME_SLOTE / 100 ) * mbRegSet.Pwm1 );
+  
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State )   {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))
 //    {

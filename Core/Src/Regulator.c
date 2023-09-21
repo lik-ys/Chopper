@@ -171,9 +171,9 @@ void  SetPhase( int16_t phase )
     phase = PH_SHIFT;
     WR_DEBUG("error");
   }
-  if ( phase > TIM_PERIOD_B)  {
+  if ( phase > TIME_SLOTE)  {
     WR_DEBUG("error");
-    phase = TIM_PERIOD_B - 5;
+    phase = TIME_SLOTE - 5;
   }
   
   data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;

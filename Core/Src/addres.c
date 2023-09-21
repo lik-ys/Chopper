@@ -124,17 +124,15 @@ uint8_t ReadAddres( void )
     
 //#if ( TEST_PHASE == 1  )  
    // if ( gAddr > 3 ) gAddr -=3;
-//#endif
-    
-    time0 = HAL_GetTick( );
-    
+//#endif    
+    time0 = HAL_GetTick( );    
     if ( 0 != gAddr )
     {
-      if ( gAddr > 3 ) gPhase = 360 / (gAddr - 3);
-      else  gPhase = 360 / gAddr;
+//      if ( gAddr > 3 ) gPhase = 360 / (gAddr - 3);
+//      else  
+        gPhase = 360 / gAddr;
     }
-    else gPhase = 0;
-    
+    else gPhase = 0;    
   }else return 0;
   
   return 1;  

@@ -176,22 +176,22 @@ void  SetPhase( int16_t phase )
     phase = TIME_SLOTE - 5;
   }
   
-  data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;
+  data = (TIM_PERIOD_B ) * phase / TIM_PERIOD_B;
   
   if ( ( 0 == pReg->bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
   {
-    if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + PH_SHIFT )
+    if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + 0 )
     {
       hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data );  
       
-    }else  if ( TIM_PERIOD_B < ( gPh.ph1 + data ) - PH_SHIFT)
+    }else  if ( TIM_PERIOD_B < ( gPh.ph1 + data ) + 0)
     {
       hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
     }  
-    if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + PH_SHIFT )
+    if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + 0 )
     { 
-      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2  + data);
-    }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) - PH_SHIFT)
+      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + 0/2  + data);
+    }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) + 0)
     {
       hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2 + data) - TIM_PERIOD_B;      
     }      

@@ -381,7 +381,7 @@ void InitPhase( void )
       gPh.ph1 = (2*addr-1)* grad30 + PH_SHIFT/3;
       gPh.ph2 = (2*addr  )* grad30 - PH_SHIFT/3;      
       hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
-      hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
+      hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG );    
   }else 
   {   // Error Configuration JMP- input

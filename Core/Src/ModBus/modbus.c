@@ -97,7 +97,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       }
       if ( CNTRL_START == gCntrl.Cntrl )
       { 
-        SetPhase( ( TIME_SLOTE/100 ) * mbRegSet.Pwm1 );         
+        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm1 );         
         StartPWM( );
       }      
       break;

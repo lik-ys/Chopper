@@ -271,7 +271,8 @@ void StateMashine( void )
       {
         gManAvt = eAuto;
         mbRegStatus.status.autoManual = 1;  // set Auto mode
-        RegOnOff( _ON );
+        RegOnOff( pReg1,_ON );
+        RegOnOff( pReg2,_ON );
       }        
       gState.st = ST_INPUT;
       break;      
@@ -426,8 +427,12 @@ void StartPWM( void )
   
   if ( eAuto == gManAvt )
   { 
-    RegOnOff( _ON );    
-  }else RegOnOff( _OFF );
+    RegOnOff( pReg1,_ON );
+    RegOnOff( pReg2,_ON );    
+  }else { 
+    RegOnOff(pReg1, _OFF );
+    RegOnOff(pReg2, _OFF );
+  }
   //HAL_ADC_Start(&hadc1);
 }
 /*
@@ -448,7 +453,9 @@ void StopPWM( void )
       ClrStReg( BIT_ST_UNIT_ON_OFF );
     }                 
   
-  RegOnOff(0);
+  RegOnOff( pReg,  0 );
+  RegOnOff( pReg1, 0 );
+  RegOnOff( pReg2, 0 );
   //HAL_ADC_Stop(&hadc1);
 }
 

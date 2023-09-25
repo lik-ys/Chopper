@@ -587,7 +587,7 @@ void  RegErrorProcess( void )
   {
     if ( ProcessSysTickCntEvent( REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_1, _OFF) || ProcessSysTickCntEvent(REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_2, _OFF) )
     {
-      if (mbRegStatus.status.autoManual == 1)RegOnOff( _ON );
+      if (mbRegStatus.status.autoManual == 1)RegOnOff(pReg, _ON );
       gState.bit.bEv3Comp6 = 0;
       gState.bit.bEv1Comp2 = 0;
       gState.bit.RegBlock = 0;

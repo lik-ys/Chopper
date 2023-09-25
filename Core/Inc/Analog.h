@@ -56,7 +56,6 @@ typedef   enum
 
 typedef struct
 {
-  //uint16_t VManual   ;
   uint16_t Current1  ; /// Voltage
   uint16_t Current2  ;
   uint16_t Voltage   ;
@@ -64,7 +63,6 @@ typedef struct
 
 typedef struct
 {
-  //uint32_t VManual   ;
   uint32_t Current1  ; /// Voltage
   uint32_t Current2  ;  
   uint32_t Voltage   ;
@@ -72,7 +70,6 @@ typedef struct
 
 typedef enum
 {
-  //V_MANUAL  = 0,
   CURR_1    = 0,     // -  
   CURR_2 	= 1,     // -  
   VOLT   	= 2,      // -  

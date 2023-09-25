@@ -47,16 +47,19 @@
 /*===============================[ EXTERN VAR ]================================*/ 
 
 extern  SPid_t*                 pReg;                // структура регулятора ПИД
+extern  SPid_t*                 pReg1;                // структура регулятора ПИД
+extern  SPid_t*                 pReg2;                // структура регулятора ПИД
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 //inline                 // Inline функции (методы класса)
                        
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 void Regulator( void );
+void Regulator2ch( void );
 void SetPhase( int16_t phase );
 void GetPhase( void );
 void InitReg( void );
-void RegOnOff( uint16_t Enable );
+void RegOnOff( SPid_t* preg, uint16_t Enable );
 void UpDateCom( uint32_t );
 void RegErrorProcess( void );
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 

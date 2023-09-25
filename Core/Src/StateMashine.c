@@ -249,7 +249,8 @@ void StateMashine( void )
     case ST_ADC:
       if ( eManual == gManAvt )  
       { 
-        gState.st =  ST_SET_PHASE;  RegOnOff( 0 );  
+        gState.st =  ST_SET_PHASE;  // RegOnOff( pReg, 0 );  
+        RegOnOff( pReg1, 0 );  RegOnOff( pReg2, 0 );
         break;
       }
       else if ( eAuto == gManAvt )
@@ -259,12 +260,13 @@ void StateMashine( void )
     case ST_REGULATOR:
     case ST_REGULATOR_ERROR:     
       //if ( CNTRL_START == gCntrl.Cntrl ) 
-        Regulator( );
+        //Regulator( );
+      Regulator2ch( );
       if ( ( 0 == pReg->Com ) &&  ( 0 == mbRegSet.Current ) )
       {
         gManAvt = eManual;
         mbRegStatus.status.autoManual = 0;
-        RegOnOff( _OFF );
+        RegOnOff(pReg, _OFF );
       }else 
       {
         gManAvt = eAuto;

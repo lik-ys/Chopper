@@ -19,6 +19,9 @@
 /*===============================[ REDEFINITION DEFENCE ]======================*/ 
 #ifndef __CONFIG_H__ 
 #define __CONFIG_H__
+
+#include "main.h"
+
 /*===============================[ SPECIAL ]===================================*/ 
 /*===============================[ IMPORT DECLARATIONS ]=======================*/
 /* ----------------------------- [ System includes   ]-------------------------*/
@@ -35,6 +38,8 @@
 #define COMP_CURR2  2500/3  // 
 // 2500 - 60 A
 // 
+#define NUMBERS_SWITCH  12  // число силовых ключей (€чеек)
+#define TIME_SLOTE      (TIM_PERIOD_B / NUMBERS_SWITCH) // времнной интервал дл€ одной €чейки
 
 #define CURR_SET_COEFF  100.0
 

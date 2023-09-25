@@ -80,13 +80,13 @@ static StSlope_t   gStateSlope;
   * @param  
   * @retval 
   */
-void SlopeStart( void )
+void SlopeStart( SPid_t*   p_reg )
 {
   if ( SLOPE_IDLE != gStateSlope) return;  // 
   
-  pReg->dCom = pReg->Com - pReg->Pos;
-  pReg->step = pReg->dCom / (float)SLOPE_TIME;
-  fCom = pReg->Com = pReg->Pos;
+  p_reg->dCom = p_reg->Com - p_reg->Pos;
+  p_reg->step = p_reg->dCom / (float)SLOPE_TIME;
+  fCom = p_reg->Com = p_reg->Pos;
   gTime_ms = 0;
   
   gStateSlope = SLOPE_START;

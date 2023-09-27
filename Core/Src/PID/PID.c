@@ -22,6 +22,7 @@
 #include    "main.h"    //
 #include    "PID.h"
 
+ConfigReg_t CoefPID = {100,10,0};
 
 float CalcPID( SPid_t * pid )
 {

@@ -248,6 +248,11 @@ void  SetPhase( int16_t phase )
   }  
 } // SetPhase()
 
+/**
+  * @brief  
+  * @param  
+  * @retval	  
+  */
 void SetChPhase( int16_t phase, NumParams_t ch )
 {  
   if ( NULL == pReg ) return;
@@ -314,13 +319,13 @@ void GetPhase( void )
   * @param  
   * @retval 
   */
-void RegOnOff(SPid_t* preg, uint16_t Enable )
+void RegOnOff( SPid_t* preg, uint16_t Enable )
 {  
   if ( NULL == pReg ) return;
   
   preg->bEnDis = Enable;  
   gState.bit.RegBlock  = 0;
-  if ( 0 == Enable )
+  if ( _OFF == Enable )
   {
     preg->bIdSaturation = 0;
     preg->bUpdateCom  = 0;

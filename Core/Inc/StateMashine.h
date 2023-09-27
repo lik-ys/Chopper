@@ -64,6 +64,8 @@ typedef  enum
   ST_MEDIUM_PROCESS,
   ST_SLOW_PROCESS,
   
+  ST_PID_WRITE  ,
+  
   ST_FAULT_DRV1 ,
   ST_FAULT_DRV2 ,
   
@@ -120,6 +122,8 @@ typedef struct
   uint16_t bChangeAddr       : 1;
   
   uint16_t bHardError        : 1;
+  
+  uint16_t bEepromFormat     : 1; // 1- formating OK
                              
   uint16_t Error             : 1;
 }StBit_t;

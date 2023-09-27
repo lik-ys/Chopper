@@ -171,14 +171,10 @@ int main(void)
     Error_Handler();
   }
   
-  ee_init( );
+  ee_init( ); 
+  //gState.bit.bEepromFormat = ee_format(0);  // работает
   
   InitReg();
-  
-  //HAL_TIM_PWM_Start( &htim1,TIM_CHANNEL_2  );
-  //HAL_TIM_Base_Start( &htim1 );
-  //SetPhase( 2200 );
-  //StartPWM();
 
   /* USER CODE END 2 */
 

@@ -67,6 +67,7 @@
 #include    "SysTikc.h"
 #include    "MB_RegComm.h"
 #include    "ee.h"
+#include    "PID\pid.h"
     
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
@@ -197,6 +198,12 @@ void GetState ( void )
   if ( 1 == gState.bit.bChangeAddr ) // todo
   {
   }else;  
+  
+  if ( ( 1 == gState.bit.bUpdatePID_P )|| ( 1 == gState.bit.bUpdatePID_I ) || ( 1 == gState.bit.bUpdatePID_D ) )
+  {
+    gState.st = ST_PID_WRITE;
+  }else;
+  
 } //GetState();
 
 /**
@@ -205,8 +212,7 @@ void GetState ( void )
   * @retval 
   */
 void StateMashine( void )
-{ 
-  
+{   
   ADC_Process( );
     
   GetState( );
@@ -224,6 +230,7 @@ void StateMashine( void )
         eMBEnable( );
       } 
       InitReg( );  ReadAddres( ); InitPhase( ); 
+      ee_read( EEA_START, sizeof(CoefPID), (uint8_t*)&CoefPID );
       ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       break;
@@ -231,6 +238,14 @@ void StateMashine( void )
       gState.st = ST_INPUT;break;
     case ST_OFF:
       gState.st = ST_INPUT;break;
+      
+    case ST_PID_WRITE:
+      ee_write( EEA_START+sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+      gState.st = ST_INPUT;
+      gState.bit.bUpdatePID_P = 0;
+      gState.bit.bUpdatePID_I = 0;
+      gState.bit.bUpdatePID_D = 0;
+      break;
       
     case ST_INPUT:
       ReadAddres( );
@@ -453,9 +468,9 @@ void StopPWM( void )
       ClrStReg( BIT_ST_UNIT_ON_OFF );
     }                 
   
-  RegOnOff( pReg,  0 );
-  RegOnOff( pReg1, 0 );
-  RegOnOff( pReg2, 0 );
+  RegOnOff( pReg,  _OFF);
+  RegOnOff( pReg1, _OFF);
+  RegOnOff( pReg2, _OFF);
   //HAL_ADC_Stop(&hadc1);
 }
 

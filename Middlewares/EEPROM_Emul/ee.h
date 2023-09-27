@@ -29,6 +29,7 @@
 #endif
 
 #include <stdbool.h>
+#include "eeConfig.h"   
 #include "main.h"
 
 //################################################################################################################
@@ -40,6 +41,7 @@ bool      ee_writeToRam(uint32_t startVirtualAddress, uint32_t len, uint8_t* dat
 bool      ee_commit(void);  //  only use when _EE_USE_RAM_BYTE is enabled
 uint32_t  ee_maxVirtualAddress(void);
 
+#define     EEPROM_START_ADDRESS    _EE_ADDR_INUSE
 
 #define     INIT_ADDR_CFG        EEPROM_START_ADDRESS 
 
@@ -53,6 +55,12 @@ typedef enum _EEPROM_ADDRESS
   EEA_PID_P ,
   EEA_PID_I ,
   EEA_PID_D ,  
+  EEA_PID1_P ,
+  EEA_PID1_I ,
+  EEA_PID1_D ,
+  EEA_PID2_P ,
+  EEA_PID2_I ,
+  EEA_PID2_D ,
  
   EEA_LAST     
 } EEpromMap_t;

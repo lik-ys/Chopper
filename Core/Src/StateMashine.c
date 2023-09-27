@@ -201,9 +201,10 @@ void GetState ( void )
   
   if ( ( 1 == gState.bit.bUpdatePID_P )|| ( 1 == gState.bit.bUpdatePID_I ) || ( 1 == gState.bit.bUpdatePID_D ) )
   {
-    gState.st = ST_PID_WRITE;
-  }else;
-  
+    gState.st = ST_PID_WRITE;  
+    // TODO записывать после достижения уставки ИЛИ стабильного выхода на режим
+    // ++ функционал качества регулирования (достижение уставки за заданное время )
+  }else;  
 } //GetState();
 
 /**
@@ -229,8 +230,15 @@ void StateMashine( void )
       else {
         eMBEnable( );
       } 
-      InitReg( );  ReadAddres( ); InitPhase( ); 
-      ee_read( EEA_START, sizeof(CoefPID), (uint8_t*)&CoefPID );
+      InitReg( );  ReadAddres( ); InitPhase( );
+      if ( EE_LastAddr > 2 + sizeof( CoefPID) )
+      {
+        gState.bit.bEepromFormat = ee_read( EE_LastAddr - 2 - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+        if ( false == gState.bit.bEepromFormat )
+        {
+          InitReg( ); // оставим по-умолчанию 
+        }else;
+      }else;
       ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       break;
@@ -239,8 +247,8 @@ void StateMashine( void )
     case ST_OFF:
       gState.st = ST_INPUT;break;
       
-    case ST_PID_WRITE:
-      ee_write( EEA_START+sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+    case ST_PID_WRITE: // TODO
+      gState.bit.bEepromFormat = ee_write( EEA_START + sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
       gState.st = ST_INPUT;
       gState.bit.bUpdatePID_P = 0;
       gState.bit.bUpdatePID_I = 0;

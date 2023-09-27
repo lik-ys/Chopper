@@ -171,8 +171,10 @@ int main(void)
     Error_Handler();
   }
   
-  ee_init( ); 
-  //gState.bit.bEepromFormat = ee_format(0);  // работает
+  if  ( ee_init( ) == false )
+  {
+    gState.bit.bEepromFormat = ee_format( 0 );
+  }
   
   InitReg();
 

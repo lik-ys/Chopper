@@ -1,7 +1,7 @@
 #ifndef __EECONFIG_H
 #define __EECONFIG_H
 
-#define   _EE_USE_FLASH_PAGE_OR_SECTOR              (30)
+#define   _EE_USE_FLASH_PAGE_OR_SECTOR              (31)
 #define   _EE_USE_RAM_BYTE                          (0)
 #define   _EE_VOLTAGE                               FLASH_VOLTAGE_RANGE_3 //  use in some devices
 
@@ -12,10 +12,11 @@
 #define   PAGE_NUM              2
 
 #if defined(STM32F334x8)
-#define   _EE_SIZE              2048
-#define   _EE_ADDR_INUSE        (((uint32_t)0x08000000) | (_EE_SIZE * _EE_USE_FLASH_PAGE_OR_SECTOR))
+#define   _EE_SIZE              2048 //  0x800
+#define   _EE_ADDR_INUSE        (((uint32_t)0x08000000) | (_EE_SIZE * _EE_USE_FLASH_PAGE_OR_SECTOR)) // = 0x0800f000
 //#define   _EE_FLASH_BANK        FLASH_BANK_1
 #define   _EE_PAGE_OR_SECTOR    PAGE
+#define   _EE_LAST_ADDR         0x0800FFFF
 #if (_EE_USE_FLASH_PAGE_OR_SECTOR > 127)
 #error  "Please Enter correct address, maximum is (127)"
 #endif

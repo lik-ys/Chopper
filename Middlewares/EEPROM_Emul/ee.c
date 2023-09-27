@@ -7,12 +7,35 @@
 uint8_t ee_ram[_EE_USE_RAM_BYTE];
 #endif
 
+uint32_t EE_LastAddr = 0;
+uint32_t EE_CurrentAddr = 0;
+
 //##########################################################################################################
-bool ee_init(void)
+bool ee_init( void )
 {
+  EE_CurrentAddr = EEA_START;
+  uint16_t data;
+  bool bRead = 0;
 #if (_EE_USE_RAM_BYTE > 0)
-  return ee_read(0, _EE_USE_RAM_BYTE, NULL);
+  return ee_read( 0, _EE_USE_RAM_BYTE, NULL );
 #else
+  for ( int addr = EEA_START; addr <= _EE_SIZE; addr += sizeof(data) )
+  {
+    bRead = ee_read( addr, sizeof(data), (uint8_t*)&data);
+    if ( bRead == false )
+    {
+      return false;
+    }else
+    if ( data == 0xffff )
+    {
+      EE_LastAddr = addr; return true;
+    }else;
+  }
+  if ( EE_LastAddr == _EE_ADDR_INUSE + _EE_SIZE )
+  {
+    // память заполнена - прочитать одну запись, стереть, и записать ее повторно
+    return false;     
+  }else;  
   return true;
 #endif
 }
@@ -52,6 +75,7 @@ bool ee_format(bool keepRamData)
       if (keepRamData == false)
         memset(ee_ram, 0xFF, _EE_USE_RAM_BYTE);
 #endif
+      EE_CurrentAddr = 0;
       return true;
     }
   }
@@ -96,11 +120,11 @@ bool ee_write(uint32_t startVirtualAddress, uint32_t len, uint8_t *data)
   }	
 #endif
 #ifdef FLASH_TYPEPROGRAM_HALFWORD
-  for (uint32_t i = 0; i < len ; i+=2)
+  for ( uint32_t i = 0; i < len ; i += 2 )
   {		
-    if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD, ((i + startVirtualAddress)) + _EE_ADDR_INUSE, (uint64_t)(data[i] | (data[i+1] << 8))) != HAL_OK)
+    if ( HAL_FLASH_Program(FLASH_TYPEPROGRAM_HALFWORD, ((i + startVirtualAddress)) + _EE_ADDR_INUSE, (uint64_t)(data[i] | (data[i+1] << 8))) != HAL_OK )
     {
-      HAL_FLASH_Lock();
+      HAL_FLASH_Lock( );
       return false;
     }
   }	
@@ -124,6 +148,12 @@ bool ee_write(uint32_t startVirtualAddress, uint32_t len, uint8_t *data)
   }
 #endif
   HAL_FLASH_Lock();
+  EE_CurrentAddr = startVirtualAddress;
+  if ( EE_CurrentAddr > _EE_ADDR_INUSE + _EE_SIZE )
+  {
+    // Память переполнена
+    return false;
+  }
   return true;
 }
 //##########################################################################################################
@@ -157,3 +187,7 @@ uint32_t  ee_maxVirtualAddress(void)
   return (_EE_SIZE);  
 }
 //##########################################################################################################
+
+
+
+// -------- End of File --------------------------------------------------------

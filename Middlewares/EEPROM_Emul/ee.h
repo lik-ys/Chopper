@@ -51,7 +51,7 @@ uint32_t  ee_maxVirtualAddress(void);
 typedef enum _EEPROM_ADDRESS
 {
   EEA_START = INIT_VIRT_ADDR_CFG ,
-  EEA_CONFUG = EEA_START   ,
+  EEA_CONFIG = EEA_START   ,
   EEA_PID_P ,
   EEA_PID_I ,
   EEA_PID_D ,  
@@ -65,6 +65,9 @@ typedef enum _EEPROM_ADDRESS
   EEA_LAST     
 } EEpromMap_t;
 //################################################################################################################
+
+extern uint32_t EE_LastAddr;
+extern uint32_t EE_CurrentAddr;
 
 #ifdef __cplusplus
 }

@@ -256,7 +256,6 @@ void EXTI9_5_IRQHandler(void)
 
   /* USER CODE END EXTI9_5_IRQn 0 */
   HAL_GPIO_EXTI_IRQHandler(EXTI_EV6_Pin);
-  HAL_GPIO_EXTI_IRQHandler(EXTI_EV4_Pin);
   /* USER CODE BEGIN EXTI9_5_IRQn 1 */
 
   /* USER CODE END EXTI9_5_IRQn 1 */
@@ -313,10 +312,7 @@ void TIM6_DAC1_IRQHandler(void)
 void COMP2_IRQHandler(void)
 {
   /* USER CODE BEGIN COMP2_IRQn 0 */
-  if ( COMP_OUTPUTLEVEL_HIGH == HAL_COMP_GetOutputLevel(pCompCur1) )
-  {    
-    CompCurr1StateIrq();
-  }else;                                    
+
   /* USER CODE END COMP2_IRQn 0 */
   HAL_COMP_IRQHandler(&hcomp2);
   /* USER CODE BEGIN COMP2_IRQn 1 */
@@ -330,11 +326,7 @@ void COMP2_IRQHandler(void)
 void COMP4_6_IRQHandler(void)
 {
   /* USER CODE BEGIN COMP4_6_IRQn 0 */
-  if ( COMP_OUTPUTLEVEL_HIGH == HAL_COMP_GetOutputLevel(pCompCur2 ) )
-  {    
-      CompCurr2StateIrq();
-  }else;  
-  
+
   /* USER CODE END COMP4_6_IRQn 0 */
   HAL_COMP_IRQHandler(&hcomp6);
   /* USER CODE BEGIN COMP4_6_IRQn 1 */

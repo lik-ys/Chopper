@@ -117,9 +117,6 @@ void Error_Handler(void);
 #define EXTI_EV6_EXTI_IRQn EXTI9_5_IRQn
 #define Input_Tst_Pin GPIO_PIN_8
 #define Input_Tst_GPIO_Port GPIOB
-#define EXTI_EV4_Pin GPIO_PIN_9
-#define EXTI_EV4_GPIO_Port GPIOB
-#define EXTI_EV4_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

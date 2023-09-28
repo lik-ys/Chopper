@@ -195,18 +195,10 @@ void HAL_COMP_MspInit(COMP_HandleTypeDef* hcomp)
     __HAL_RCC_GPIOA_CLK_ENABLE();
     /**COMP2 GPIO Configuration
     PA7     ------> COMP2_INP
-    PA12     ------> COMP2_OUT
     */
     GPIO_InitStruct.Pin = GPIO_PIN_7;
     GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-    GPIO_InitStruct.Pin = GPIO_PIN_12;
-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    GPIO_InitStruct.Alternate = GPIO_AF8_GPCOMP2;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
     /* COMP2 interrupt Init */
@@ -223,22 +215,13 @@ void HAL_COMP_MspInit(COMP_HandleTypeDef* hcomp)
   /* USER CODE END COMP6_MspInit 0 */
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
-    __HAL_RCC_GPIOC_CLK_ENABLE();
     /**COMP6 GPIO Configuration
     PB11     ------> COMP6_INP
-    PC6     ------> COMP6_OUT
     */
     GPIO_InitStruct.Pin = U_SENS_COMP_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     HAL_GPIO_Init(U_SENS_COMP_GPIO_Port, &GPIO_InitStruct);
-
-    GPIO_InitStruct.Pin = GPIO_PIN_6;
-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    GPIO_InitStruct.Alternate = GPIO_AF7_GPCOMP6;
-    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
     /* COMP6 interrupt Init */
     HAL_NVIC_SetPriority(COMP4_6_IRQn, 0, 0);
@@ -266,9 +249,8 @@ void HAL_COMP_MspDeInit(COMP_HandleTypeDef* hcomp)
 
     /**COMP2 GPIO Configuration
     PA7     ------> COMP2_INP
-    PA12     ------> COMP2_OUT
     */
-    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_7|GPIO_PIN_12);
+    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_7);
 
     /* COMP2 interrupt DeInit */
     HAL_NVIC_DisableIRQ(COMP2_IRQn);
@@ -284,11 +266,8 @@ void HAL_COMP_MspDeInit(COMP_HandleTypeDef* hcomp)
 
     /**COMP6 GPIO Configuration
     PB11     ------> COMP6_INP
-    PC6     ------> COMP6_OUT
     */
     HAL_GPIO_DeInit(U_SENS_COMP_GPIO_Port, U_SENS_COMP_Pin);
-
-    HAL_GPIO_DeInit(GPIOC, GPIO_PIN_6);
 
     /* COMP6 interrupt DeInit */
     HAL_NVIC_DisableIRQ(COMP4_6_IRQn);

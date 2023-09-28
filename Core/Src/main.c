@@ -452,7 +452,7 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pFaultCfg.Source = HRTIM_FAULTSOURCE_DIGITALINPUT;
-  pFaultCfg.Polarity = HRTIM_FAULTPOLARITY_LOW;
+  pFaultCfg.Polarity = HRTIM_FAULTPOLARITY_HIGH;
   pFaultCfg.Filter = HRTIM_FAULTFILTER_1;
   pFaultCfg.Lock = HRTIM_FAULTLOCK_READWRITE;
   if (HAL_HRTIM_FaultConfig(&hhrtim1, HRTIM_FAULT_2, &pFaultCfg) != HAL_OK)
@@ -848,12 +848,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : U_SENS_COMP_Pin */
-  GPIO_InitStruct.Pin = U_SENS_COMP_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(U_SENS_COMP_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : Test_Toggle_Pin */
   GPIO_InitStruct.Pin = Test_Toggle_Pin;

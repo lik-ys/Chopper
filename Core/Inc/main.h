@@ -100,8 +100,6 @@ void Error_Handler(void);
 #define KYE_OFF_GPIO_Port GPIOB
 #define DRV2_FLT3_Pin GPIO_PIN_10
 #define DRV2_FLT3_GPIO_Port GPIOB
-#define U_SENS_COMP_Pin GPIO_PIN_11
-#define U_SENS_COMP_GPIO_Port GPIOB
 #define Test_Toggle_Pin GPIO_PIN_15
 #define Test_Toggle_GPIO_Port GPIOB
 #define DRV1_FLT2_Pin GPIO_PIN_15

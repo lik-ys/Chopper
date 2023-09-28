@@ -115,6 +115,8 @@ typedef struct
   uint16_t bUpdatePID_I      : 1;
   uint16_t bUpdatePID_D      : 1;
   
+  uint16_t bUpdatePID        : 1;
+  
   uint16_t bSetProcess       : 1;
   uint16_t bSetPwm1          : 1;
   uint16_t bUpdateSet        : 1; // Изменение с ВУ уставки тока или ШИМ
@@ -124,6 +126,8 @@ typedef struct
   uint16_t bHardError        : 1;
   
   uint16_t bEepromFormat     : 1; // 1- formating OK
+  uint16_t bEepromRead       : 1;
+  uint16_t bEepromWrite      : 1;
                              
   uint16_t Error             : 1;
 }StBit_t;

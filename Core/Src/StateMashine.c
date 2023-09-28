@@ -105,7 +105,7 @@
 // Все частные функции, используемые в данном исходном файле.
   void  getADC( void );
   void  InitPhase( void );
-  
+  void TestWritePid( void );  
 /** @defgroup 
   * @{
   */ 
@@ -201,9 +201,7 @@ void GetState ( void )
   
   if ( ( 1 == gState.bit.bUpdatePID_P )|| ( 1 == gState.bit.bUpdatePID_I ) || ( 1 == gState.bit.bUpdatePID_D ) )
   {
-    gState.st = ST_PID_WRITE;  
-    // TODO записывать после достижения уставки ИЛИ стабильного выхода на режим
-    // ++ функционал качества регулирования (достижение уставки за заданное время )
+    gState.bit.bUpdatePID = 1;
   }else;  
 } //GetState();
 
@@ -231,10 +229,10 @@ void StateMashine( void )
         eMBEnable( );
       } 
       InitReg( );  ReadAddres( ); InitPhase( );
-      if ( EE_LastAddr > 2 + sizeof( CoefPID) )
+      if ( EE_LastAddr >  sizeof( CoefPID) )
       {
-        gState.bit.bEepromFormat = ee_read( EE_LastAddr - 2 - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
-        if ( false == gState.bit.bEepromFormat )
+        gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+        if ( false == gState.bit.bEepromRead )
         {
           InitReg( ); // оставим по-умолчанию 
         }else;
@@ -247,12 +245,14 @@ void StateMashine( void )
     case ST_OFF:
       gState.st = ST_INPUT;break;
       
-    case ST_PID_WRITE: // TODO
-      gState.bit.bEepromFormat = ee_write( EEA_START + sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+    case ST_PID_WRITE: // TODO TESTING
+      gState.bit.bEepromWrite = ee_write( EE_LastAddr, sizeof(CoefPID), (uint8_t*)&CoefPID );
+      if ( gState.bit.bEepromWrite )
+      {
+        gState.bit.bUpdatePID = 0;
+        EE_LastAddr += sizeof( CoefPID );        
+      }else;
       gState.st = ST_INPUT;
-      gState.bit.bUpdatePID_P = 0;
-      gState.bit.bUpdatePID_I = 0;
-      gState.bit.bUpdatePID_D = 0;
       break;
       
     case ST_INPUT:
@@ -318,6 +318,7 @@ void StateMashine( void )
       PhaseFailure();//GetPhase( );       
       ReadAddres( ); 
       InitPhase();
+      TestWritePid();
       gState.st = ST_INPUT;
       break;
       
@@ -594,6 +595,15 @@ void PhaseFailure( void )
   }    
 } // PhaseFailure();
 
+/*
+    // TODO записывать после достижения уставки ИЛИ стабильного выхода на режим
+    // ++ функционал качества регулирования (достижение уставки за заданное время )
+*/
+void TestWritePid( void )
+{
+  if ( gState.bit.bUpdatePID && (pReg->bSetReached || pReg1->bSetReached || pReg->bSetReached )) 
+    gState.st = ST_PID_WRITE; 
+} // TestWritePid()
 
 /*
 *  OverHeat (PB4 - TERMO_DIN_EEV7)

@@ -101,13 +101,13 @@ bool ReadPIDCoef( void )
 void InitReg( void )  
 {
   pReg  = &PID; pReg1  = &PID1; pReg2  = &PID2;
-  pReg->dState = 0;  pReg->iState = 0;  pReg->bSetReached = 0;
+  pReg->dState  = 0;  pReg->iState  = 0;  pReg->bSetReached  = 0;
   pReg1->dState = 0;  pReg1->iState = 0;  pReg1->bSetReached = 0;
   pReg2->dState = 0;  pReg2->iState = 0;  pReg2->bSetReached = 0;
   
   pReg->pwm_max = 0; pReg1->pwm_max = 0; pReg2->pwm_max = 0;
 
-  pReg->bSaturation = 0; pReg->bSaturOut = 0;  pReg->bSaturIntegral = 0;  pReg->bUpdateCom = 0;  
+  pReg->bSaturation  = 0; pReg->bSaturOut  = 0;  pReg->bSaturIntegral  = 0;  pReg->bUpdateCom  = 0;  
   pReg1->bSaturation = 0; pReg1->bSaturOut = 0;  pReg1->bSaturIntegral = 0;  pReg1->bUpdateCom = 0;  
   pReg2->bSaturation = 0; pReg2->bSaturOut = 0;  pReg2->bSaturIntegral = 0;  pReg2->bUpdateCom = 0;
   

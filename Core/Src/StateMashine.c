@@ -422,8 +422,8 @@ void StartPWM( void )
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
   mbRegStatus.status.on_off = 1;
-  HAL_COMP_Init(pCompCur1);
-  HAL_COMP_Init(pCompCur2);
+  ///HAL_COMP_Init(pCompCur1);  от внутреннего компаратора перешли на внешний
+  ///HAL_COMP_Init(pCompCur2);
   ClrInputFault();
   
   volatile uint16_t data =  TstStReg( BIT_ST_ERROR_JMP_CFG);
@@ -464,8 +464,8 @@ void StartPWM( void )
 void StopPWM( void )
 {
   //mbRegStatus.status.on_off = 0;
-  HAL_COMP_Init(pCompCur1);
-  HAL_COMP_Init(pCompCur2);  
+//  HAL_COMP_Init(pCompCur1);
+//  HAL_COMP_Init(pCompCur2);  
   //ClrInputFault();
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) 
     if ( HAL_OK  != HAL_HRTIM_WaveformOutputStop( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ))
@@ -482,7 +482,7 @@ void StopPWM( void )
   //HAL_ADC_Stop(&hadc1);
 }
 
-#define COUNT_COMPARE_ON  2 // число совпадений компаратора, после которого буем выключать ШИМ
+#define COUNT_COMPARE_ON  2 // число совпадений компаратора, после которого будем выключать ШИМ
 // 30.03.2023 - при 20 выключил защиту - убили 3ф мост
 /*
 ** Indicate Event 3 COMP6 state OverCurr2
@@ -502,11 +502,9 @@ void CompCurr2StateIrq( void )
 
   StopPWM( ); // todo плавно выключать
   pReg->pwm_max = mbRegSet.Pwm1;
-  //pReg->pwm /= 2;
-  //// mbRegSet.Pwm1 /=  2;
+
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
-  //SetPhase( mbRegSet.Pwm1 );
-  //pReg->Com -= 5;
+
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))
 //    {
@@ -518,16 +516,16 @@ void CompCurr2StateIrq( void )
       gState.bit.RegBlock = 1;        
 //    }
   }
-  if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_RISING )
-  {
-    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET );
-    //pCompCur1->Init.TriggerMode = COMP_TRIGGERMODE_IT_FALLING;
-  }
-  else if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_FALLING ) 
-  {
-    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
-    //pCompCur1->Init.TriggerMode = COMP_TRIGGERMODE_IT_RISING;
-  }
+//  if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_RISING )
+//  {
+//    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET );
+//    //pCompCur1->Init.TriggerMode = COMP_TRIGGERMODE_IT_FALLING;
+//  }
+//  else if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_FALLING ) 
+//  {
+//    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
+//    //pCompCur1->Init.TriggerMode = COMP_TRIGGERMODE_IT_RISING;
+//  }
 
 }// CompCurr2StateIrq()
 
@@ -547,12 +545,11 @@ void CompCurr1StateIrq( void )
   //gState.bit.RegBlock = 1;   
   
   StopPWM( );  
-  //pReg->pwm /=  2;
+
   pReg->pwm_max = mbRegSet.Pwm1;
-  //// mbRegSet.Pwm1 /= 2;
+
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
-  //SetPhase( mbRegSet.Pwm1 );
-  //pReg->Com -= 5;   
+  
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State )   {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))
 //    {
@@ -564,14 +561,14 @@ void CompCurr1StateIrq( void )
       gState.bit.RegBlock = 1;  
 //    }
   }
-  if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_RISING )
-  {
-    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET );
-  }
-  else if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_FALLING ) 
-  {
-    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
-  }
+//  if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_RISING )
+//  {
+//    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET );
+//  }
+//  else if ( pCompCur1->Init.TriggerMode == COMP_TRIGGERMODE_IT_FALLING ) 
+//  {
+//    HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
+//  }
 }// CompCurr1StateIrq()
 
 /*
@@ -604,7 +601,7 @@ void PhaseFailure( void )
 void ThermoFault( void )
 {
   static uint16_t cntF = 0;
-  if ( GPIO_PIN_SET == HAL_GPIO_ReadPin( OverHeatInput_GPIO_Port, OverHeatInput_Pin ) )
+  if ( GPIO_PIN_SET == HAL_GPIO_ReadPin( OverHeatEEV7_GPIO_Port, OverHeatEEV7_Pin ) )
   {
       if ( ++cntF > 10 && ( 0 == TstStReg(BIT_ST_UNIT_OVERHEAT) ) ) 
       {
@@ -726,11 +723,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {  
     switch(GPIO_Pin)
     {
-      case EXTI_EV4_Pin:  gState.cntExtIrq0++;
+      case OUTCOMP_CHB1_Pin:  gState.cntExtIrq0++;
         SaveSysTickCntEvent( EV_OVER_CURR_1 );  
         break;
-      case EXTI_EV6_Pin:  gState.cntExtIrq1++;
-        SaveSysTickCntEvent( EV_OVER_CURR_1 ); 
+      case OUTCOMP_CHB2_Pin:  gState.cntExtIrq1++;
+        SaveSysTickCntEvent( EV_OVER_CURR_2 ); 
         break;
       default:;
     }

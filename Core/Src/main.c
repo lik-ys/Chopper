@@ -51,9 +51,6 @@
 ADC_HandleTypeDef hadc1;
 DMA_HandleTypeDef hdma_adc1;
 
-COMP_HandleTypeDef hcomp2;
-COMP_HandleTypeDef hcomp6;
-
 DAC_HandleTypeDef hdac1;
 DAC_HandleTypeDef hdac2;
 
@@ -69,8 +66,8 @@ UART_HandleTypeDef huart3;
 UART_HandleTypeDef * pMBuart   =  &huart3;
 TIM_HandleTypeDef  * pMBTim    =  &htim6;
 TIM_HandleTypeDef  * pSlopeTim =  &htim3;
-COMP_HandleTypeDef * pCompCur1     =  &hcomp2;
-COMP_HandleTypeDef * pCompCur2     =  &hcomp6;
+//COMP_HandleTypeDef * pCompCur1     =  &hcomp2;
+//COMP_HandleTypeDef * pCompCur2     =  &hcomp6;
 HRTIM_HandleTypeDef* pHrtim        =  &hhrtim1;
 
 extern uint16_t DataADC[ 4 ];
@@ -82,11 +79,9 @@ static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_ADC1_Init(void);
 static void MX_HRTIM1_Init(void);
-static void MX_COMP6_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_TIM6_Init(void);
-static void MX_COMP2_Init(void);
 static void MX_DAC1_Init(void);
 static void MX_DAC2_Init(void);
 static void MX_TIM1_Init(void);
@@ -130,11 +125,9 @@ int main(void)
   MX_DMA_Init();
   MX_ADC1_Init();
   MX_HRTIM1_Init();
-  MX_COMP6_Init();
   MX_TIM3_Init();
   MX_USART3_UART_Init();
   MX_TIM6_Init();
-  MX_COMP2_Init();
   MX_DAC1_Init();
   MX_DAC2_Init();
   MX_TIM1_Init();
@@ -162,14 +155,14 @@ int main(void)
 //  {
 //    Error_Handler();
 //  }       
-  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
-  {
-    Error_Handler();
-  }
-  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur2 ))
-  {
-    Error_Handler();
-  }
+//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur2 ))
+//  {
+//    Error_Handler();
+//  }
   
   if  ( ee_init( ) == false )
   {
@@ -324,70 +317,6 @@ static void MX_ADC1_Init(void)
 }
 
 /**
-  * @brief COMP2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_COMP2_Init(void)
-{
-
-  /* USER CODE BEGIN COMP2_Init 0 */
-
-  /* USER CODE END COMP2_Init 0 */
-
-  /* USER CODE BEGIN COMP2_Init 1 */
-
-  /* USER CODE END COMP2_Init 1 */
-  hcomp2.Instance = COMP2;
-  hcomp2.Init.InvertingInput = COMP_INVERTINGINPUT_DAC1_CH1;
-  hcomp2.Init.NonInvertingInput = COMP_NONINVERTINGINPUT_IO1;
-  hcomp2.Init.Output = COMP_OUTPUT_NONE;
-  hcomp2.Init.OutputPol = COMP_OUTPUTPOL_NONINVERTED;
-  hcomp2.Init.BlankingSrce = COMP_BLANKINGSRCE_NONE;
-  hcomp2.Init.TriggerMode = COMP_TRIGGERMODE_IT_RISING;
-  if (HAL_COMP_Init(&hcomp2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN COMP2_Init 2 */
-
-  /* USER CODE END COMP2_Init 2 */
-
-}
-
-/**
-  * @brief COMP6 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_COMP6_Init(void)
-{
-
-  /* USER CODE BEGIN COMP6_Init 0 */
-
-  /* USER CODE END COMP6_Init 0 */
-
-  /* USER CODE BEGIN COMP6_Init 1 */
-
-  /* USER CODE END COMP6_Init 1 */
-  hcomp6.Instance = COMP6;
-  hcomp6.Init.InvertingInput = COMP_INVERTINGINPUT_DAC2_CH1;
-  hcomp6.Init.NonInvertingInput = COMP_NONINVERTINGINPUT_IO1;
-  hcomp6.Init.Output = COMP_OUTPUT_NONE;
-  hcomp6.Init.OutputPol = COMP_OUTPUTPOL_NONINVERTED;
-  hcomp6.Init.BlankingSrce = COMP_BLANKINGSRCE_NONE;
-  hcomp6.Init.TriggerMode = COMP_TRIGGERMODE_IT_RISING;
-  if (HAL_COMP_Init(&hcomp6) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN COMP6_Init 2 */
-
-  /* USER CODE END COMP6_Init 2 */
-
-}
-
-/**
   * @brief DAC1 Initialization Function
   * @param None
   * @retval None
@@ -485,14 +414,13 @@ static void MX_HRTIM1_Init(void)
   HRTIM_TimeBaseCfgTypeDef pTimeBaseCfg = {0};
   HRTIM_TimerCfgTypeDef pTimerCfg = {0};
   HRTIM_CompareCfgTypeDef pCompareCfg = {0};
-  HRTIM_TimerEventFilteringCfgTypeDef pTimerEventFilteringCfg = {0};
   HRTIM_OutputCfgTypeDef pOutputCfg = {0};
 
   /* USER CODE BEGIN HRTIM1_Init 1 */
 
   /* USER CODE END HRTIM1_Init 1 */
   hhrtim1.Instance = HRTIM1;
-  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_FLT5;
+  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_NONE;
   hhrtim1.Init.SyncOptions = HRTIM_SYNCOPTION_SLAVE;
   hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_EXTERNALEVENT;
   if (HAL_HRTIM_Init(&hhrtim1) != HAL_OK)
@@ -511,28 +439,10 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pEventCfg.Source = HRTIM_EVENTSRC_2;
+  pEventCfg.Source = HRTIM_EVENTSRC_1;
   pEventCfg.Polarity = HRTIM_EVENTPOLARITY_HIGH;
   pEventCfg.Sensitivity = HRTIM_EVENTSENSITIVITY_LEVEL;
-  pEventCfg.FastMode = HRTIM_EVENTFASTMODE_DISABLE;
-  if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_1, &pEventCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_3, &pEventCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  pEventCfg.Source = HRTIM_EVENTSRC_1;
-  if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_4, &pEventCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
   pEventCfg.Filter = HRTIM_EVENTFILTER_15;
-  if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_6, &pEventCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
   if (HAL_HRTIM_EventConfig(&hhrtim1, HRTIM_EVENT_7, &pEventCfg) != HAL_OK)
   {
     Error_Handler();
@@ -541,15 +451,20 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pFaultCfg.Source = HRTIM_FAULTSOURCE_INTERNAL;
-  pFaultCfg.Polarity = HRTIM_FAULTPOLARITY_HIGH;
-  pFaultCfg.Filter = HRTIM_FAULTFILTER_NONE;
+  pFaultCfg.Source = HRTIM_FAULTSOURCE_DIGITALINPUT;
+  pFaultCfg.Polarity = HRTIM_FAULTPOLARITY_LOW;
+  pFaultCfg.Filter = HRTIM_FAULTFILTER_1;
   pFaultCfg.Lock = HRTIM_FAULTLOCK_READWRITE;
-  if (HAL_HRTIM_FaultConfig(&hhrtim1, HRTIM_FAULT_5, &pFaultCfg) != HAL_OK)
+  if (HAL_HRTIM_FaultConfig(&hhrtim1, HRTIM_FAULT_2, &pFaultCfg) != HAL_OK)
   {
     Error_Handler();
   }
-  HAL_HRTIM_FaultModeCtl(&hhrtim1, HRTIM_FAULT_5, HRTIM_FAULTMODECTL_ENABLED);
+  HAL_HRTIM_FaultModeCtl(&hhrtim1, HRTIM_FAULT_2, HRTIM_FAULTMODECTL_ENABLED);
+  if (HAL_HRTIM_FaultConfig(&hhrtim1, HRTIM_FAULT_3, &pFaultCfg) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  HAL_HRTIM_FaultModeCtl(&hhrtim1, HRTIM_FAULT_3, HRTIM_FAULTMODECTL_ENABLED);
   pADCTriggerCfg.UpdateSource = HRTIM_ADCTRIGGERUPDATE_TIMER_B;
   pADCTriggerCfg.Trigger = HRTIM_ADCTRIGGEREVENT13_TIMERB_CMP2;
   if (HAL_HRTIM_ADCTriggerConfig(&hhrtim1, HRTIM_ADCTRIGGER_1, &pADCTriggerCfg) != HAL_OK)
@@ -624,20 +539,9 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerEventFilteringCfg.Filter = HRTIM_TIMEVENTFILTER_WINDOWINGCMP2;
-  pTimerEventFilteringCfg.Latch = HRTIM_TIMEVENTLATCH_DISABLED;
-  if (HAL_HRTIM_TimerEventFilteringConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_EVENT_1, &pTimerEventFilteringCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_HRTIM_TimerEventFilteringConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_EVENT_3, &pTimerEventFilteringCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
   pOutputCfg.Polarity = HRTIM_OUTPUTPOLARITY_HIGH;
   pOutputCfg.SetSource = HRTIM_OUTPUTSET_MASTERCMP1;
-  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP1|HRTIM_OUTPUTRESET_EEV_4
-                              |HRTIM_OUTPUTRESET_EEV_7;
+  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP1|HRTIM_OUTPUTRESET_EEV_7;
   pOutputCfg.IdleMode = HRTIM_OUTPUTIDLEMODE_NONE;
   pOutputCfg.IdleLevel = HRTIM_OUTPUTIDLELEVEL_INACTIVE;
   pOutputCfg.FaultLevel = HRTIM_OUTPUTFAULTLEVEL_INACTIVE;
@@ -648,8 +552,7 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pOutputCfg.SetSource = HRTIM_OUTPUTSET_MASTERCMP2;
-  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP2|HRTIM_OUTPUTRESET_EEV_7
-                              |HRTIM_OUTPUTRESET_EEV_6;
+  pOutputCfg.ResetSource = HRTIM_OUTPUTRESET_TIMCMP2|HRTIM_OUTPUTRESET_EEV_7;
   if (HAL_HRTIM_WaveformOutputConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB2, &pOutputCfg) != HAL_OK)
   {
     Error_Handler();
@@ -946,6 +849,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : U_SENS_COMP_Pin */
+  GPIO_InitStruct.Pin = U_SENS_COMP_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(U_SENS_COMP_GPIO_Port, &GPIO_InitStruct);
+
   /*Configure GPIO pin : Test_Toggle_Pin */
   GPIO_InitStruct.Pin = Test_Toggle_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -966,11 +875,11 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(InPhaseFailure_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : EXTI_EV6_Pin */
-  GPIO_InitStruct.Pin = EXTI_EV6_Pin;
+  /*Configure GPIO pins : OUTCOMP_CHB2_Pin OUTCOMP_CHB1_Pin */
+  GPIO_InitStruct.Pin = OUTCOMP_CHB2_Pin|OUTCOMP_CHB1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  HAL_GPIO_Init(EXTI_EV6_GPIO_Port, &GPIO_InitStruct);
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
   HAL_NVIC_SetPriority(EXTI9_5_IRQn, 3, 0);

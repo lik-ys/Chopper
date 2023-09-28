@@ -50,8 +50,8 @@ extern TIM_HandleTypeDef    htim3;
 extern UART_HandleTypeDef * pMBuart;
 extern TIM_HandleTypeDef  * pMBTim;
 extern TIM_HandleTypeDef  * pSlopeTim;
-extern COMP_HandleTypeDef * pCompCur1;
-extern COMP_HandleTypeDef * pCompCur2;
+//extern COMP_HandleTypeDef * pCompCur1;
+//extern COMP_HandleTypeDef * pCompCur2;
 extern HRTIM_HandleTypeDef* pHrtim;
 /* USER CODE END ET */
 
@@ -110,11 +110,14 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOC
 #define InPhaseFailure_Pin GPIO_PIN_3
 #define InPhaseFailure_GPIO_Port GPIOB
-#define OverHeatInput_Pin GPIO_PIN_4
-#define OverHeatInput_GPIO_Port GPIOB
-#define EXTI_EV6_Pin GPIO_PIN_7
-#define EXTI_EV6_GPIO_Port GPIOB
-#define EXTI_EV6_EXTI_IRQn EXTI9_5_IRQn
+#define OverHeatEEV7_Pin GPIO_PIN_4
+#define OverHeatEEV7_GPIO_Port GPIOB
+#define OUTCOMP_CHB2_Pin GPIO_PIN_5
+#define OUTCOMP_CHB2_GPIO_Port GPIOB
+#define OUTCOMP_CHB2_EXTI_IRQn EXTI9_5_IRQn
+#define OUTCOMP_CHB1_Pin GPIO_PIN_6
+#define OUTCOMP_CHB1_GPIO_Port GPIOB
+#define OUTCOMP_CHB1_EXTI_IRQn EXTI9_5_IRQn
 #define Input_Tst_Pin GPIO_PIN_8
 #define Input_Tst_GPIO_Port GPIOB
 

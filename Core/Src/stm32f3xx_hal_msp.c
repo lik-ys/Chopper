@@ -178,107 +178,6 @@ void HAL_ADC_MspDeInit(ADC_HandleTypeDef* hadc)
 }
 
 /**
-* @brief COMP MSP Initialization
-* This function configures the hardware resources used in this example
-* @param hcomp: COMP handle pointer
-* @retval None
-*/
-void HAL_COMP_MspInit(COMP_HandleTypeDef* hcomp)
-{
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
-  if(hcomp->Instance==COMP2)
-  {
-  /* USER CODE BEGIN COMP2_MspInit 0 */
-
-  /* USER CODE END COMP2_MspInit 0 */
-
-    __HAL_RCC_GPIOA_CLK_ENABLE();
-    /**COMP2 GPIO Configuration
-    PA7     ------> COMP2_INP
-    */
-    GPIO_InitStruct.Pin = GPIO_PIN_7;
-    GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-    /* COMP2 interrupt Init */
-    HAL_NVIC_SetPriority(COMP2_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(COMP2_IRQn);
-  /* USER CODE BEGIN COMP2_MspInit 1 */
-
-  /* USER CODE END COMP2_MspInit 1 */
-  }
-  else if(hcomp->Instance==COMP6)
-  {
-  /* USER CODE BEGIN COMP6_MspInit 0 */
-
-  /* USER CODE END COMP6_MspInit 0 */
-
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    /**COMP6 GPIO Configuration
-    PB11     ------> COMP6_INP
-    */
-    GPIO_InitStruct.Pin = U_SENS_COMP_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(U_SENS_COMP_GPIO_Port, &GPIO_InitStruct);
-
-    /* COMP6 interrupt Init */
-    HAL_NVIC_SetPriority(COMP4_6_IRQn, 0, 0);
-    HAL_NVIC_EnableIRQ(COMP4_6_IRQn);
-  /* USER CODE BEGIN COMP6_MspInit 1 */
-
-  /* USER CODE END COMP6_MspInit 1 */
-  }
-
-}
-
-/**
-* @brief COMP MSP De-Initialization
-* This function freeze the hardware resources used in this example
-* @param hcomp: COMP handle pointer
-* @retval None
-*/
-void HAL_COMP_MspDeInit(COMP_HandleTypeDef* hcomp)
-{
-  if(hcomp->Instance==COMP2)
-  {
-  /* USER CODE BEGIN COMP2_MspDeInit 0 */
-
-  /* USER CODE END COMP2_MspDeInit 0 */
-
-    /**COMP2 GPIO Configuration
-    PA7     ------> COMP2_INP
-    */
-    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_7);
-
-    /* COMP2 interrupt DeInit */
-    HAL_NVIC_DisableIRQ(COMP2_IRQn);
-  /* USER CODE BEGIN COMP2_MspDeInit 1 */
-
-  /* USER CODE END COMP2_MspDeInit 1 */
-  }
-  else if(hcomp->Instance==COMP6)
-  {
-  /* USER CODE BEGIN COMP6_MspDeInit 0 */
-
-  /* USER CODE END COMP6_MspDeInit 0 */
-
-    /**COMP6 GPIO Configuration
-    PB11     ------> COMP6_INP
-    */
-    HAL_GPIO_DeInit(U_SENS_COMP_GPIO_Port, U_SENS_COMP_Pin);
-
-    /* COMP6 interrupt DeInit */
-    HAL_NVIC_DisableIRQ(COMP4_6_IRQn);
-  /* USER CODE BEGIN COMP6_MspDeInit 1 */
-
-  /* USER CODE END COMP6_MspDeInit 1 */
-  }
-
-}
-
-/**
 * @brief DAC MSP Initialization
 * This function configures the hardware resources used in this example
 * @param hdac: DAC handle pointer
@@ -413,10 +312,8 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     PB10     ------> HRTIM1_FLT3
     PA15     ------> HRTIM1_FLT2
     PB4     ------> HRTIM1_EEV7
-    PB5     ------> HRTIM1_EEV6
-    PB6     ------> HRTIM1_EEV4
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_2|OverHeatInput_Pin|GPIO_PIN_5|GPIO_PIN_6;
+    GPIO_InitStruct.Pin = GPIO_PIN_2|OverHeatEEV7_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -436,8 +333,6 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     GPIO_InitStruct.Alternate = GPIO_AF13_HRTIM1;
     HAL_GPIO_Init(DRV1_FLT2_GPIO_Port, &GPIO_InitStruct);
-
-    HAL_I2CEx_EnableFastModePlus(SYSCFG_CFGR1_I2C_PB6_FMP);
 
     /* HRTIM1 interrupt Init */
     HAL_NVIC_SetPriority(HRTIM1_Master_IRQn, 0, 0);
@@ -503,11 +398,8 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     PA11     ------> HRTIM1_CHB2
     PA15     ------> HRTIM1_FLT2
     PB4     ------> HRTIM1_EEV7
-    PB5     ------> HRTIM1_EEV6
-    PB6     ------> HRTIM1_EEV4
     */
-    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatInput_Pin|GPIO_PIN_5
-                          |GPIO_PIN_6);
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatEEV7_Pin);
 
     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_10|GPIO_PIN_11|DRV1_FLT2_Pin);
 

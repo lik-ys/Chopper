@@ -60,8 +60,6 @@
 
 /* External variables --------------------------------------------------------*/
 extern DMA_HandleTypeDef hdma_adc1;
-extern COMP_HandleTypeDef hcomp2;
-extern COMP_HandleTypeDef hcomp6;
 extern DAC_HandleTypeDef hdac1;
 extern HRTIM_HandleTypeDef hhrtim1;
 extern TIM_HandleTypeDef htim3;
@@ -255,7 +253,8 @@ void EXTI9_5_IRQHandler(void)
   /* USER CODE BEGIN EXTI9_5_IRQn 0 */
 
   /* USER CODE END EXTI9_5_IRQn 0 */
-  HAL_GPIO_EXTI_IRQHandler(EXTI_EV6_Pin);
+  HAL_GPIO_EXTI_IRQHandler( OUTCOMP_CHB2_Pin );
+  HAL_GPIO_EXTI_IRQHandler( OUTCOMP_CHB1_Pin );
   /* USER CODE BEGIN EXTI9_5_IRQn 1 */
 
   /* USER CODE END EXTI9_5_IRQn 1 */
@@ -304,34 +303,6 @@ void TIM6_DAC1_IRQHandler(void)
   /* USER CODE BEGIN TIM6_DAC1_IRQn 1 */
   
   /* USER CODE END TIM6_DAC1_IRQn 1 */
-}
-
-/**
-  * @brief This function handles COMP2 global interrupt through EXTI line 22.
-  */
-void COMP2_IRQHandler(void)
-{
-  /* USER CODE BEGIN COMP2_IRQn 0 */
-
-  /* USER CODE END COMP2_IRQn 0 */
-  HAL_COMP_IRQHandler(&hcomp2);
-  /* USER CODE BEGIN COMP2_IRQn 1 */
-
-  /* USER CODE END COMP2_IRQn 1 */
-}
-
-/**
-  * @brief This function handles COMP4 and COMP6 interrupts through EXTI lines 30 and 32.
-  */
-void COMP4_6_IRQHandler(void)
-{
-  /* USER CODE BEGIN COMP4_6_IRQn 0 */
-
-  /* USER CODE END COMP4_6_IRQn 0 */
-  HAL_COMP_IRQHandler(&hcomp6);
-  /* USER CODE BEGIN COMP4_6_IRQn 1 */
-
-  /* USER CODE END COMP4_6_IRQn 1 */
 }
 
 /**

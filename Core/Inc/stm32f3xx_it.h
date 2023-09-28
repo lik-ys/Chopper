@@ -60,8 +60,6 @@ void EXTI9_5_IRQHandler(void);
 void TIM3_IRQHandler(void);
 void USART3_IRQHandler(void);
 void TIM6_DAC1_IRQHandler(void);
-void COMP2_IRQHandler(void);
-void COMP4_6_IRQHandler(void);
 void HRTIM1_Master_IRQHandler(void);
 void HRTIM1_TIMB_IRQHandler(void);
 void HRTIM1_FLT_IRQHandler(void);

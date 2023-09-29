@@ -291,7 +291,7 @@ void StateMashine( void )
     case ST_SLOW_PROCESS:
       PhaseFailure();//GetPhase( );       
       ReadAddres( ); 
-      InitPhase();
+      //InitPhase();
       gState.st = ST_INPUT;
       break;
       

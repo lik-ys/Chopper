@@ -432,10 +432,9 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     PB10     ------> HRTIM1_FLT3
     PA15     ------> HRTIM1_FLT2
     PB4     ------> HRTIM1_EEV7
-    PB5     ------> HRTIM1_EEV6
     PB6     ------> HRTIM1_EEV4
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_2|OverHeatInput_Pin|GPIO_PIN_5|GPIO_PIN_6;
+    GPIO_InitStruct.Pin = GPIO_PIN_2|OverHeatInput_Pin|GPIO_PIN_6;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -522,11 +521,9 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     PA11     ------> HRTIM1_CHB2
     PA15     ------> HRTIM1_FLT2
     PB4     ------> HRTIM1_EEV7
-    PB5     ------> HRTIM1_EEV6
     PB6     ------> HRTIM1_EEV4
     */
-    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatInput_Pin|GPIO_PIN_5
-                          |GPIO_PIN_6);
+    HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatInput_Pin|GPIO_PIN_6);
 
     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_10|GPIO_PIN_11|DRV1_FLT2_Pin);
 

@@ -168,7 +168,7 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 static ADC_data_t min = { 10000, 10000, 10000 };
 static ADC_data_t max = { 0,0,   };
 
-#define     SIZE_CUR_BUF    16
+#define     SIZE_CUR_BUF    32
 float32_t        Cur1Buf[ SIZE_CUR_BUF ] = { 0,0, };
 float32_t        Cur2Buf[ SIZE_CUR_BUF ] = { 0,0, };
 FifoBuf_t        Cur1_Fifo = { FIFO_EMPTY, 0, sizeof(Cur1Buf), 0,0, sizeof(float32_t), Cur1Buf, SIZE_CUR_BUF - 1 };
@@ -217,7 +217,7 @@ void ADC_Process( void )
       gState.bit.bUpdateSet = 0;      
     }else{}    
     
-    if ( pReg->bEnDis || mbRegStatus.status.on_off )
+    if ( pReg->reg.bit.bEnDis || mbRegStatus.status.on_off )
     {
       if ( SumAdc.Current1 < min.Current1 ) min.Current1 =  SumAdc.Current1;
       if ( SumAdc.Current2 < min.Current2 ) min.Current2 =  SumAdc.Current2;

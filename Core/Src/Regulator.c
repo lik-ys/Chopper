@@ -107,16 +107,16 @@ void InitReg( void )
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
   pReg->pwm_max = 0; pReg1->pwm_max = 0; pReg2->pwm_max = 0;
-  
-  if ( EE_LastAddr >  sizeof( CoefPID) )
-  {
-    gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
-    if ( false == gState.bit.bEepromRead )
-    {
-      //InitReg( ); // оставим по-умолчанию 
-      
-    }else;
-  }else;  
+//  
+//  if ( EE_LastAddr >  sizeof( CoefPID) )
+//  {
+//    gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+//    if ( false == gState.bit.bEepromRead )
+//    {
+//      //InitReg( ); // оставим по-умолчанию 
+//      
+//    }else;
+//  }else;  
   
 
   pReg->Com = 0;  
@@ -157,7 +157,8 @@ void InitReg( void )
 void UpDateCom( uint32_t com )
 {
   pReg->Com = com;  
-  pReg1->Com = pReg2->Com = com/2;
+  pReg1->Com = com/2;
+  pReg2->Com = com/2;
   
   gState.bit.bUpdateCom = 1;   
   
@@ -423,7 +424,7 @@ void Regulator2ch( void )
   
   pReg1->Err = pReg1->Com - pReg1->Pos;
   pReg1->relErr = (int)floor( 100.0 * ((float)pReg1->Err / (float)pReg1->Com ) );
-  pReg2->Err = pReg2->Com - pReg1->Pos;
+  pReg2->Err = pReg2->Com - pReg2->Pos;
   pReg2->relErr = (int)floor( 100.0 * ((float)pReg2->Err / (float)pReg2->Com ) );  
   
   if ( ( 1 == IsRegStable( pReg1 ) )&& ( 1 == IsRegStable( pReg2 ) )) return;
@@ -476,7 +477,7 @@ void FixCommand( SPid_t* preg )
       SaveSysTickCntEvent( EV_REGULATOR_START );
       if ( SLOPE_THRESHOLD < abs( preg->Com - preg->preCom ) )
       { 
-        SlopeStart( preg );
+        //SlopeStart( preg );
       }
     }
   }
@@ -553,7 +554,7 @@ void  RegErrorProcess( void )
   if (  gState.bit.bUpdateCom )
   {
     UpDateCom( mbRegSet.Current );  
-    gState.bit.bUpdateCom = 0;
+    //gState.bit.bUpdateCom = 0;  // на 3 €чеки регул€ттор  не работает - не включаетс€...
     gState.bit.RegBlock = 0;
   }else;
     

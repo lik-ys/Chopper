@@ -238,12 +238,12 @@ void StateMashine( void )
       gState.st = ST_INPUT;break;
       
     case ST_PID_WRITE: // TODO TESTING
-      gState.bit.bEepromWrite = ee_write( EE_LastAddr, sizeof(CoefPID), (uint8_t*)&CoefPID );
-      if ( gState.bit.bEepromWrite )
-      {
-        gState.bit.bUpdatePID = 0;
-        EE_LastAddr += sizeof( CoefPID );        
-      }else;
+      //gState.bit.bEepromWrite = ee_write( EE_LastAddr, sizeof(CoefPID), (uint8_t*)&CoefPID );
+//      if ( gState.bit.bEepromWrite )
+//      {
+//        gState.bit.bUpdatePID = 0;
+//        EE_LastAddr += sizeof( CoefPID );        
+//      }else;
       gState.st = ST_INPUT;
       break;
       

@@ -46,7 +46,7 @@
 ///--- Regulator Config --------------------------------------------------------
 
 #define COM_EVENT_TIME_OUT  5000 // 
-#define REG_ERROR_TIME_OUT  500 // время после которого снимается уставка и регулятор не работает
+#define REG_ERROR_TIME_OUT  1500 // время после которого снимается уставка и регулятор не работает
 #define REG_OFF_TIME_OUT    500 // время после кторого регулятоор будет включаться повтрно плавный разворот
 
 #define REG_ERROR_THRESHOLD 120 // 
@@ -55,7 +55,7 @@
 #define REG_COM_DIFF        10
 
 #define PH_SHIFT        3
-#define N_FILTERS_      (9.0)
+#define N_FILTERS_      (16.0)
 
 #define SLOPE_THRESHOLD 300 
 

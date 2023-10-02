@@ -31,22 +31,23 @@ float CalcPID( SPid_t * pid )
   pTerm = (pid->pGain) * pid->Err;
 
   // Проверка на насыщение
-  if ( ( 0 == pid->bSaturIntegral ) && ( 0 == pid->bSaturation ) && (0 == pid->bSaturOut) )
+  //pid->reg.bit.bSaturation
+  if ( ( 0 == pid->reg.bit.bSaturIntegral ) && ( 0 == pid->reg.bit.bSaturation ) && (0 == pid->reg.bit.bSaturOut) )
     pid->iState += pid->Err;
 
   if  ( pid->iState > pid->iMax )
   {
     pid->iState = pid->iMax;
-    if ( 0 == pid->bSaturIntegral ) { DBG_ITM_Event( ITM_CH4,  444 ); pid->bSaturIntegral = 1;  }
+    if ( 0 == pid->reg.bit.bSaturIntegral ) { DBG_ITM_Event( ITM_CH4,  444 ); pid->reg.bit.bSaturIntegral = 1;  }
   }
-  else pid->bSaturIntegral = 0;
+  else pid->reg.bit.bSaturIntegral = 0;
 
   if ( pid->iState < pid->iMin )
   {
     pid->iState = pid->iMin;
-    if ( 0 == pid->bSaturIntegral ) { DBG_ITM_Event( ITM_CH4,  222 ); pid->bSaturIntegral = 1; }
+    if ( 0 == pid->reg.bit.bSaturIntegral ) { DBG_ITM_Event( ITM_CH4,  222 ); pid->reg.bit.bSaturIntegral = 1; }
   }
-  else pid->bSaturIntegral = 0;
+  else pid->reg.bit.bSaturIntegral = 0;
 
   iTerm = (pid->iGain) * pid->iState;  // calculate the integral term
 

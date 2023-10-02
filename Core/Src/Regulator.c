@@ -101,28 +101,24 @@ bool ReadPIDCoef( void )
 void InitReg( void )  
 {
   pReg  = &PID; pReg1  = &PID1; pReg2  = &PID2;
-  pReg->dState  = 0;  pReg->iState  = 0;  pReg->bSetReached  = 0;
-  pReg1->dState = 0;  pReg1->iState = 0;  pReg1->bSetReached = 0;
-  pReg2->dState = 0;  pReg2->iState = 0;  pReg2->bSetReached = 0;
+  pReg->dState  = 0;  pReg->iState  = 0;  
+  pReg1->dState = 0;  pReg1->iState = 0;    
+  pReg2->dState = 0;  pReg2->iState = 0; 
   
+  pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
   pReg->pwm_max = 0; pReg1->pwm_max = 0; pReg2->pwm_max = 0;
-
-  pReg->bSaturation  = 0; pReg->bSaturOut  = 0;  pReg->bSaturIntegral  = 0;  pReg->bUpdateCom  = 0;  
-  pReg1->bSaturation = 0; pReg1->bSaturOut = 0;  pReg1->bSaturIntegral = 0;  pReg1->bUpdateCom = 0;  
-  pReg2->bSaturation = 0; pReg2->bSaturOut = 0;  pReg2->bSaturIntegral = 0;  pReg2->bUpdateCom = 0;
   
-  if ( 0 == ReadPIDCoef( ) ) // default coefficient
+  if ( EE_LastAddr >  sizeof( CoefPID) )
   {
-    pReg->pGain = PID_P / PID_KOEFF_P; // 0.4;
-    pReg->iGain = PID_I / PID_KOEFF_I; // 0.001;
-    pReg->dGain = PID_D / PID_KOEFF_D; // 0;
-  }
-  else
-  {
-    SetMBRg( REG_W_PID_P, (int)floor( pReg->pGain * PID_KOEFF_P ));
-    SetMBRg( REG_W_PID_I, (int)floor( pReg->iGain * PID_KOEFF_I ));
-    SetMBRg( REG_W_PID_D, (int)floor( pReg->dGain * PID_KOEFF_D ));
-  }
+    gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
+    if ( false == gState.bit.bEepromRead )
+    {
+      //InitReg( ); // оставим по-умолчанию 
+      
+    }else;
+  }else;  
+  
+
   pReg->Com = 0;  
   
   if ( 0 == ReadPIDCoef( ) ) // default coefficient
@@ -165,11 +161,11 @@ void UpDateCom( uint32_t com )
   
   gState.bit.bUpdateCom = 1;   
   
-  pReg1->bUpdateCom = pReg2->bUpdateCom = 1;
+  pReg1->reg.bit.bUpdateCom = pReg2->reg.bit.bUpdateCom = 1;
     
-  pReg->bUpdateCom = 1;
-  pReg->bSetReached  = 0;
-  pReg->bSetTimeOut  = 0;
+  pReg->reg.bit.bUpdateCom = 1;
+  pReg->reg.bit.bSetReached  = 0;
+  pReg->reg.bit.bSetTimeOut  = 0;
   
 }// UpDateCom()
 
@@ -211,7 +207,7 @@ void  SetPhase( int16_t phase )
   
   data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;
   
-  if ( ( 0 == pReg->bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
+  if ( ( 0 == pReg->reg.bit.bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
   {
     if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + PH_SHIFT )
     {
@@ -235,16 +231,16 @@ void  SetPhase( int16_t phase )
   if ( phase > TIM_PERIOD_B  )  
   {
     phase = TIM_PERIOD_B;
-    if ( pReg->bEnDis ) pReg->bSaturOut = 1; 
+    if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 1; 
   }
   else 
   {
     if ( phase < PH_SHIFT )  
     {
       phase = PH_SHIFT;
-      if ( pReg->bEnDis ) pReg->bSaturOut = 1; 
+      if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 1; 
     }else
-      if ( pReg->bEnDis ) pReg->bSaturOut = 0; 
+      if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 0; 
   }  
 } // SetPhase()
 
@@ -276,7 +272,7 @@ void SetChPhase( int16_t phase, NumParams_t ch )
   
   data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;
   
-  if ( ( 0 == pReg->bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
+  if ( ( 0 == pReg->reg.bit.bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
   {  
     switch( ch )
     {
@@ -323,16 +319,16 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
 {  
   if ( NULL == pReg ) return;
   
-  preg->bEnDis = Enable;  
+  preg->reg.bit.bEnDis = Enable;  
   gState.bit.RegBlock  = 0;
   if ( _OFF == Enable )
   {
-    preg->bIdSaturation = 0;
-    preg->bUpdateCom  = 0;
-    preg->bSaturation = 0;
-    preg->bSaturIntegral = 0;
-    preg->bSaturOut = 0;
-    preg->bSetReached = 0;
+    preg->reg.bit.bIdSaturation = 0;
+    preg->reg.bit.bUpdateCom  = 0;
+    preg->reg.bit.bSaturation = 0;
+    preg->reg.bit.bSaturIntegral = 0;
+    preg->reg.bit.bSaturOut = 0;
+    preg->reg.bit.bSetReached = 0;
     preg->iState = 0;
     preg->preCom = 0;
     SaveSysTickCntEvent( EV_REGULATOR_OFF );
@@ -353,7 +349,7 @@ void Regulator( void )
 {  
   if ( NULL == pReg ) return;
   
-  if //( 0 == pReg->bEnDis ||
+  if //( 0 == pReg->reg.bit.bEnDis ||
       (0 == mbRegStatus.status.on_off ) return;
   
   int32_t static tmpf1 = 0;
@@ -406,7 +402,7 @@ void Regulator2ch( void )
 {  
   if ( NULL == pReg ) return;
   
-  if //( 0 == pReg->bEnDis ||
+  if //( 0 == pReg->reg.bit.bEnDis ||
       (0 == mbRegStatus.status.on_off ) return;
   
   int32_t static tmpf1 = 0;
@@ -463,9 +459,9 @@ void FixCommand( SPid_t* preg )
 {
   if ( REG_COM_DIFF > fabs( preg->Com - preg->preCom ) )
   {
-    preg->bSaturOut = 0;
-    preg->bIdSaturation = 0;
-    preg->bSaturation = 0;
+    preg->reg.bit.bSaturOut = 0;
+    preg->reg.bit.bIdSaturation = 0;
+    preg->reg.bit.bSaturation = 0;
     
     if ( preg->iState >= preg->iMax ) preg->iState -= 2;
     if ( preg->iState == preg->iMin ) preg->iState += 2;   
@@ -487,9 +483,9 @@ void FixCommand( SPid_t* preg )
   
   if ( ((preg->Err > 0) && (preg->preErr < 0 )) || ((preg->Err < 0) && (preg->preErr > 0)) )
   {
-    preg->bSaturOut     = 0;
-    preg->bIdSaturation = 0;
-    preg->bSaturation   = 0;    
+    preg->reg.bit.bSaturOut     = 0;
+    preg->reg.bit.bIdSaturation = 0;
+    preg->reg.bit.bSaturation   = 0;    
   }else;    
 }// FixCommand()
 
@@ -505,14 +501,14 @@ bool IsRegStable( SPid_t* p_reg )
   min_Err = MIN_REGULATOR_ERROR;
   
   uint32_t static time_reg = 0;
-  if ( 1 == p_reg->bUpdateCom  ) time_reg = GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_START );
+  if ( 1 == p_reg->reg.bit.bUpdateCom  ) time_reg = GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_START );
   
   if ( fabs( p_reg->Err ) <=  min_Err )
   {
-    if ( 0 == p_reg->bSetReached )
+    if ( 0 == p_reg->reg.bit.bSetReached )
     {
-      p_reg->bSetReached  = 1; 
-      p_reg->bUpdateCom = 0;  // уставка достигнута, команда выполнена
+      p_reg->reg.bit.bSetReached  = 1; 
+      p_reg->reg.bit.bUpdateCom = 0;  // уставка достигнута, команда выполнена
       SaveSysTickCntEvent( EV_REGULATOR_REACHED );
     }else;
     p_reg->preCom = p_reg->Com;
@@ -521,9 +517,9 @@ bool IsRegStable( SPid_t* p_reg )
   {
     if ( ( 2*min_Err > p_reg->Com ) && ( fabs( p_reg->relErr ) <= 2*min_Err ) && ( time_reg > 500 ) )
     {
-      p_reg->bUpdateCom  = 0;
-      p_reg->bSetReached   = 1;
-      p_reg->bIdSaturation = 0;
+      p_reg->reg.bit.bUpdateCom  = 0;
+      p_reg->reg.bit.bSetReached   = 1;
+      p_reg->reg.bit.bIdSaturation = 0;
       p_reg->preCom = p_reg->Com;      
     }else;
     
@@ -532,16 +528,16 @@ bool IsRegStable( SPid_t* p_reg )
     if ( time_reg > to_ms )
     {
       time_reg = 0;
-      p_reg->bSetTimeOut = 1;  
+      p_reg->reg.bit.bSetTimeOut = 1;  
       p_reg->preCom = p_reg->Com;
-      p_reg->bSetReached = 0;
+      p_reg->reg.bit.bSetReached = 0;
       gState.bit.RegError =  1;
       //Ошибка регулятора - запустить таймер ожидания  отработки регулятора
       SaveSysTickCntEvent( EV_REGULATOR_ERROR );       
     }
-    else if ( p_reg->bSetTimeOut ) 
+    else if ( p_reg->reg.bit.bSetTimeOut ) 
     {
-      //pReg->bSetTimeOut = 0;
+      //pReg->reg.bit.bSetTimeOut = 0;
     }    
     return 0;
   }
@@ -566,7 +562,7 @@ void  RegErrorProcess( void )
     SetMode( eAuto );    
   }else{}
   
-  if ( (1 == gState.bit.RegError) && (1== pReg->bEnDis) )  // Ошибка регуляторв - выключаем
+  if ( (1 == gState.bit.RegError) && (1== pReg->reg.bit.bEnDis) )  // Ошибка регуляторв - выключаем
   {
 //    if (fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_ERROR ) ) >  REG_ERROR_TIME_OUT )
 //    {
@@ -575,11 +571,11 @@ void  RegErrorProcess( void )
 //      RegOnOff( _OFF );    
 //    }
   }
-  if ( pReg->bSetTimeOut ) // Повторное включение регулятора
+  if ( pReg->reg.bit.bSetTimeOut ) // Повторное включение регулятора
   {
     if ( ProcessSysTickCntEvent(REG_OFF_TIME_OUT,  EV_REGULATOR_OFF, _OFF)) //(fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_OFF ) ) > REG_OFF_TIME_OUT )  
     {
-      pReg->bSetTimeOut = 0;
+      pReg->reg.bit.bSetTimeOut = 0;
       UpDateCom( mbRegSet.Current );
       RegOnOff( pReg, _ON );
       gState.bit.RegBlock = 0;

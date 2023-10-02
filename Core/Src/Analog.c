@@ -217,7 +217,7 @@ void ADC_Process( void )
       gState.bit.bUpdateSet = 0;      
     }else{}    
     
-    if ( pReg->bEnDis || mbRegStatus.status.on_off )
+    if ( pReg->reg.bit.bEnDis || mbRegStatus.status.on_off )
     {
       if ( SumAdc.Current1 < min.Current1 ) min.Current1 =  SumAdc.Current1;
       if ( SumAdc.Current2 < min.Current2 ) min.Current2 =  SumAdc.Current2;

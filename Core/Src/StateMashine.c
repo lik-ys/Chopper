@@ -229,14 +229,6 @@ void StateMashine( void )
         eMBEnable( );
       } 
       InitReg( );  ReadAddres( ); InitPhase( );
-      if ( EE_LastAddr >  sizeof( CoefPID) )
-      {
-        gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
-        if ( false == gState.bit.bEepromRead )
-        {
-          InitReg( ); // оставим по-умолчанию 
-        }else;
-      }else;
       ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       break;
@@ -601,7 +593,7 @@ void PhaseFailure( void )
 */
 void TestWritePid( void )
 {
-  if ( gState.bit.bUpdatePID && (pReg->bSetReached || pReg1->bSetReached || pReg->bSetReached )) 
+  if ( gState.bit.bUpdatePID && (pReg->reg.bit.bSetReached || pReg1->reg.bit.bSetReached || pReg->reg.bit.bSetReached )) 
     gState.st = ST_PID_WRITE; 
 } // TestWritePid()
 

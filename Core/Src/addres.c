@@ -117,6 +117,10 @@ uint8_t ReadAddres( void )
     gAddr |= HAL_GPIO_ReadPin( Addr_1_GPIO_Port, Addr_1_Pin ) << 1;
     gAddr |= HAL_GPIO_ReadPin( Addr_2_GPIO_Port, Addr_2_Pin ) << 2;
     
+    if ( gAddr == 0 ) {
+      gAddr = 1;
+      /// ERROR!!! TODO
+    }
     if (gAddr > NUMBERS_CELLS ) gAddr = NUMBERS_CELLS; 
     if ( stAddr != gAddr ) 
     {

@@ -50,6 +50,8 @@
 #include    "Regulator.h"  
 #include    "Filters.h"
     
+extern    uint16_t gAddr;
+    
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Âñå ÷àñòíûå #defines è constants äîëæíû áûòü îáúÿâëåíû â äàííîì ğàçäåëå. 
 /*===============================[ PRIVATE TYPES ]=============================*/ 
@@ -72,15 +74,35 @@ extern ADC_HandleTypeDef hadc1;
 ADC_data_t AdcData;  // todo
 
 static
-LineFloat_t      DefLineCoefMes[ CntLineFloat ] = {
+LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
  
-  { 1.3990E-1,  -0.0 },                  // current 1
+  {{ 1.3990E-1,  -0.0 },                 // current 1
   { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }                   // Voltage
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+
+  {{ 1.3990E-1,  -0.0 },                 // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage  
+
+  {{ 1.3990E-1,  -0.0 },                 // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+
+  {{ 1.3990E-1,  -0.0 },                 // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+
+  {{ 1.3990E-1,  -0.0 },                 // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+
+  {{ 1.3990E-1,  -0.0 },                 // current 1
+  { 1.3990E-1,  -0.0 },                  // current 2
+  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
 };                                     
                                        
 static
-LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
+LineFloat_t      DefLineCoefSet[NUMBERS_CELLS][ CntLineFloat ] = {
 
   { 1,  0.0 },                   //  current 1
   { 1,  0.0 },                   //  current 2
@@ -109,7 +131,7 @@ LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
 LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
 {
 
-  return DefLineCoefSet[ n_param ];  
+  return DefLineCoefSet[gAddr][ n_param ];  
 } // DefaultLineCoefSet()
 
 /**
@@ -120,7 +142,7 @@ LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
 LineFloat_t DefaultLineCoefMeas( NumParams_t  n_param )
 {  
 
-  return DefLineCoefMes[ n_param ]; 
+  return DefLineCoefMes[gAddr][ n_param ]; 
 } // DefaultLineCoefMeas()
 
 
@@ -158,7 +180,7 @@ uint16_t  GetAdc( ADC_Channels_t adc_channel )
   */
 float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 {
-  float data  = (( DefLineCoefMes[ Channel ].kp * adc + DefLineCoefMes[ Channel ].b ) );
+  float data  = (( DefLineCoefMes[gAddr][ Channel ].kp * adc + DefLineCoefMes[gAddr][ Channel ].b ) );
 
   if ( 0 > data ) data = 0;
   return data;

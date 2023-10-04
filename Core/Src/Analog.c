@@ -76,29 +76,29 @@ ADC_data_t AdcData;  // todo
 static
 LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
  
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+  {{ 8.10990557E-2,  -0.0 },                 // current 1
+  { 7.7990032733E-2,  -0.0 },                  // current 2
+  { 2.10782811E-1 ,   -0   }},          // Voltage
 
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage  
+  {{7.89900049E-2,  -0.0 },                 // current 1
+  { 9.80999022E-2,  -0.0 },                  // current 2
+  { 2.09722682E-1 ,   -0   }},          // Voltage  
 
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+  {{1.09039902E-1,  -0.0 },                 // current 1
+  { 1.0739899422E-1,  -0.0 },                  // current 2
+  { 5.88036775E-1 ,   -0   }},          // Voltage
 
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+  {{ 1.18989996E-1,  -0.0 },                 // current 1
+  { 1.18820391E-1,  -0.0 },                  // current 2
+  { 0.46 ,   -0   }},          // Voltage
 
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+  {{1.23990006E-1,  -0.0 },                 // current 1
+  { 1.23990006E-1,  -0.0 },                  // current 2
+  { 4.41263675E-1 ,   -0   }},          // Voltage
 
-  {{ 1.3990E-1,  -0.0 },                 // current 1
-  { 1.3990E-1,  -0.0 },                  // current 2
-  { 1.1169*2.12E-1 ,   -0   }},          // Voltage
+  {{ 1.2099E-1,  -0.0 },                 // current 1
+  { 1.10259898E-1,  -0.0 },                  // current 2
+  { 4.12678271E-1 ,   -0   }},          // Voltage
 };                                     
                                        
 static
@@ -142,7 +142,7 @@ LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
 LineFloat_t DefaultLineCoefMeas( NumParams_t  n_param )
 {  
 
-  return DefLineCoefMes[gAddr][ n_param ]; 
+  return DefLineCoefMes[gAddr-1][ n_param ]; 
 } // DefaultLineCoefMeas()
 
 
@@ -180,7 +180,7 @@ uint16_t  GetAdc( ADC_Channels_t adc_channel )
   */
 float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 {
-  float data  = (( DefLineCoefMes[gAddr][ Channel ].kp * adc + DefLineCoefMes[gAddr][ Channel ].b ) );
+  float data  = (( DefLineCoefMes[gAddr-1][ Channel ].kp * adc + DefLineCoefMes[gAddr-1][ Channel ].b ) );
 
   if ( 0 > data ) data = 0;
   return data;

@@ -394,7 +394,7 @@ void InitPhase( void )
   int addr = gAddr;
   if (addr > 3) addr -= 3;
   
-  if ( addr > 0 && addr < 7 )
+  if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
       gPh.ph1 = (addr-1)* grad30 + 2;
       gPh.ph2 = (addr  )* grad30;      

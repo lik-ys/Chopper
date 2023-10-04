@@ -35,11 +35,11 @@
 #include   "Config.h"
 /*===============================[ PUBLIC CONSTANTS ]=======================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
-#define PID_P   10
-#define PID_I   1
+#define PID_P   50
+#define PID_I   5
 #define PID_D   0
 #define PID_KOEFF_P   (float)1000.0
-#define PID_KOEFF_I   (float)10000.0
+#define PID_KOEFF_I   (float)100000.0
 #define PID_KOEFF_D   (float)1000.0
 
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 

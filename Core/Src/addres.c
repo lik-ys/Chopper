@@ -46,6 +46,7 @@
 #include "Analog.h"
 #include "StateMashine.h"
 #include "MB_RegComm.h"
+#include "Config.h"
 
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
@@ -55,7 +56,7 @@
 // В этом разделе объявляются все частные переменные.  
 /*===============================[ PUBLIC  VARIABLES ]=========================*/ 
 // Все глобальные переменные должны быть заданы в этом разделе.  
-uint16_t gAddr  = 0; // Адресс модбас-модуля
+uint16_t gAddr  = 0; // Адресс модбас-модуля. Номера Ячеек 1,2,..6
 
 extern uint16_t gPhase;
 extern Mode_t   gManAvt;
@@ -116,6 +117,7 @@ uint8_t ReadAddres( void )
     gAddr |= HAL_GPIO_ReadPin( Addr_1_GPIO_Port, Addr_1_Pin ) << 1;
     gAddr |= HAL_GPIO_ReadPin( Addr_2_GPIO_Port, Addr_2_Pin ) << 2;
     
+    if (gAddr > NUMBERS_CELLS ) gAddr = NUMBERS_CELLS; 
     if ( stAddr != gAddr ) 
     {
       gState.bit.bChangeAddr = 1;

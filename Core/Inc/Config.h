@@ -38,6 +38,7 @@
 #define COMP_CURR2  2500/3  // 
 // 2500 - 60 A
 // 
+#define NUMBERS_CELLS   6   // число ячеек
 #define NUMBERS_SWITCH  12  // число силовых ключей (ячеек)
 #define TIME_SLOTE      (TIM_PERIOD_B / NUMBERS_SWITCH) // времнной интервал для одной ячейки
 
@@ -46,12 +47,12 @@
 ///--- Regulator Config --------------------------------------------------------
 
 #define COM_EVENT_TIME_OUT  5000 // 
-#define REG_ERROR_TIME_OUT  1500 // время после которого снимается уставка и регулятор не работает
+#define REG_ERROR_TIME_OUT  2500 // время после которого снимается уставка и регулятор не работает
 #define REG_OFF_TIME_OUT    500 // время после кторого регулятоор будет включаться повтрно плавный разворот
 
 #define REG_ERROR_THRESHOLD 120 // 
 
-#define MIN_REGULATOR_ERROR 50 // 
+#define MIN_REGULATOR_ERROR 20 // 
 #define REG_COM_DIFF        10
 
 #define PH_SHIFT        3

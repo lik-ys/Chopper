@@ -59,8 +59,8 @@
 // Все глобальные переменные должны быть заданы в этом разделе. 
     
   static    SPid_t  PID =  { 0, 0, 0, 10000*4095 };
-  static    SPid_t  PID1 = { 0, 0, 0, 10000*4095 };
-  static    SPid_t  PID2 = { 0, 0, 0, 10000*4095 };
+  static    SPid_t  PID1 = { 0, 0, 0, 100000*4095 };
+  static    SPid_t  PID2 = { 0, 0, 0, 100000*4095 };
   
   SPid_t*   pReg1;
   SPid_t*   pReg2;

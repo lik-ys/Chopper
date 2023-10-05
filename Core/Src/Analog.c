@@ -88,6 +88,10 @@ LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
 };
 
 
+
+uint16_t DacOut1[ DAC_BUFF_SIZE ];
+uint16_t DacOut2[ DAC_BUFF_SIZE ];
+
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
 /*===============================[ PRIVATE FUNCTIONS ]=========================*/ 
@@ -100,6 +104,14 @@ LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
   */
 /*===============================[ PUBLIC FUNCTIONS ]==========================*/
 // Все экспортируемые фукнции.
+
+void InitDacBuf( void ) 
+{
+  for (uint16_t d = 0; d < DAC_BUFF_SIZE; d++ )
+  {
+    DacOut1[d] = DacOut2[d] = d * ( DAC_MAX / DAC_BUFF_SIZE );
+  }
+}
 
 /**
   * @brief Установить значения коэф.. поумолчанию из набора конфигурационных констант ...  

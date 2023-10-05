@@ -36,6 +36,7 @@
 #define DAC_MAX         4095
 
 #define ADC_BUF_LENGHT  32
+#define DAC_BUFF_SIZE   100
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 // ф-я линии для перехода от бит АЦП-ЦАП к физическим числам
 typedef struct
@@ -88,6 +89,9 @@ extern    float         fVal[ eChanMax ];
 extern    ADC_data_t    ADCdata[ ];
 extern    SumAdc_t      SumAdc ;
 extern    SumAdc_t      AvAdc  ;
+
+extern uint16_t DacOut1[ ];
+extern uint16_t DacOut2[ ];
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 //inline                 // Inline функции (методы класса)
                        
@@ -99,6 +103,8 @@ LineFloat_t DefaultLineCoefMeas( NumParams_t  n_param );
 
 float ConvADCtoFloat( int32_t adc, NumParams_t Channel );
 void ADC_Process( void );
+
+void InitDacBuf( void );
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла
                        

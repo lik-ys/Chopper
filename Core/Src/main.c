@@ -152,8 +152,8 @@ int main(void)
 //  {
 //    Error_Handler();
 //  }
-//  HAL_DAC_Start( &hdac1, DAC_CHANNEL_1 );
-//  HAL_DAC_Start( &hdac1, DAC_CHANNEL_2 );
+  HAL_DAC_Start( &hdac1, DAC_CHANNEL_1 );
+  HAL_DAC_Start( &hdac1, DAC_CHANNEL_2 );
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
 //  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
@@ -515,7 +515,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
-  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;
+  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
   pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_ENABLED;
@@ -541,6 +541,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.InterruptRequests = HRTIM_TIM_IT_UPD;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_NONE;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
   pTimerCfg.FaultEnable = HRTIM_TIMFAULTENABLE_NONE;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READONLY;

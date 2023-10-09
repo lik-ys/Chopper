@@ -332,7 +332,7 @@ void StateMashine( void )
   */
 void  getADC1( void )
 {
-  HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
+//  HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
   HAL_ADC_Start(&hadc1);
   HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );
   DataADC[ eVoltage ] = HAL_ADC_GetValue(&hadc1);
@@ -356,7 +356,7 @@ void  getADC1( void )
   //DataADC[ eVManual ] = HAL_ADC_GetValue(&hadc1);    
   //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual, V_MANUAL);
 
-  HAL_GPIO_WritePin( LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET );
+//  HAL_GPIO_WritePin( LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET );
   
   if ( HAL_TIMEOUT == HAL_st ) {
       HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_SET );

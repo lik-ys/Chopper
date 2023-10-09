@@ -92,8 +92,6 @@ void Error_Handler(void);
 #define DIR_RS_GPIO_Port GPIOC
 #define KYE_MAN_AVT_Pin GPIO_PIN_1
 #define KYE_MAN_AVT_GPIO_Port GPIOA
-#define LED1_Pin GPIO_PIN_5
-#define LED1_GPIO_Port GPIOA
 #define KYE_FIX_UST_Pin GPIO_PIN_4
 #define KYE_FIX_UST_GPIO_Port GPIOC
 #define KYE_OFF_Pin GPIO_PIN_0

@@ -52,9 +52,8 @@ ADC_HandleTypeDef hadc1;
 DMA_HandleTypeDef hdma_adc1;
 
 DAC_HandleTypeDef hdac1;
-DAC_HandleTypeDef hdac2;
 DMA_HandleTypeDef hdma_dac1_ch1;
-DMA_HandleTypeDef hdma_dac2_ch1;
+DMA_HandleTypeDef hdma_dac1_ch2;
 
 HRTIM_HandleTypeDef hhrtim1;
 
@@ -85,7 +84,6 @@ static void MX_TIM3_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_DAC1_Init(void);
-static void MX_DAC2_Init(void);
 static void MX_TIM1_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -131,34 +129,71 @@ int main(void)
   MX_USART3_UART_Init();
   MX_TIM6_Init();
   MX_DAC1_Init();
-  MX_DAC2_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
+  //HAL_TIM_Base_Start(&htim7);
   
+//  if ( HAL_OK != HAL_DACEx_TriangleWaveGenerate(&hdac1, DAC_CHANNEL_1,4090) )
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_DACEx_TriangleWaveGenerate(&hdac1, DAC_CHANNEL_2,2090) )
+//  {
+//    Error_Handler();
+//  }  
+//
+//  if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_1, DAC_ALIGN_12B_R, 4000 ))
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_2, DAC_ALIGN_12B_R, 3000 ) )
+//  {
+//    Error_Handler();
+//  }
+//  HAL_DAC_Start( &hdac1, DAC_CHANNEL_1 );
+//  HAL_DAC_Start( &hdac1, DAC_CHANNEL_2 );
+  
+//  /*##-4- Enable DAC Channel1 ################################################*/
+//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
+//  {
+//    /* Start Error */
+//    Error_Handler();
+//  }
+//  /*##-4- Enable DAC Channel1 ################################################*/
+//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+//  {
+//    /* Start Error */
+//    Error_Handler();
+//  }
+   
   if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_1, (uint32_t*)DacOut1, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
+  {
+    Error_Handler();
+  } 
+  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
   {
     Error_Handler();
   }  
 //// HardFault !!!!!!!!!!!!!!!!!!!!!!!!!!!!  
-//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac2, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
+//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
 //  {
 //    Error_Handler();
 //  }
   
-  if ( HAL_OK != HAL_ADC_Stop( &hadc1 ) )
-  {
-    Error_Handler();
-  }
-  if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
-  {
-    Error_Handler();
-  }
-  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata,  eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
-  {
-    Error_Handler();
-  }   
+//  if ( HAL_OK != HAL_ADC_Stop( &hadc1 ) )
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
+//  {
+//    Error_Handler();
+//  }
+//  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata,  eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+//  {
+//    Error_Handler();
+//  }   
 //  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
 //  {
 //    Error_Handler();
@@ -183,12 +218,24 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  uint16_t dac = 0;
   while ( 1 )
   {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
     StateMashine( );
+    
+//    if ( dac < DAC_BUFF_SIZE ) dac ++;
+//    else dac = 0;
+    
+//    if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_1, DAC_ALIGN_12B_R,DacOut1[dac] ))
+//    {
+//    }
+//    if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_2, DAC_ALIGN_12B_R,DacOut2[dac] ) )
+//    {
+//    }
+      
   }
   /* USER CODE END 3 */
 }
@@ -362,55 +409,16 @@ static void MX_DAC1_Init(void)
 
   /** DAC channel OUT2 config
   */
-  sConfig.DAC_Trigger = DAC_TRIGGER_NONE;
-  sConfig.DAC_OutputSwitch = DAC_OUTPUTSWITCH_DISABLE;
+  sConfig.DAC_Trigger = DAC_TRIGGER_HRTIM1_DACTRG2;
+  sConfig.DAC_OutputSwitch = DAC_OUTPUTSWITCH_ENABLE;
   if (HAL_DAC_ConfigChannel(&hdac1, &sConfig, DAC_CHANNEL_2) != HAL_OK)
   {
     Error_Handler();
   }
+  __HAL_REMAPTRIGGER_ENABLE(HAL_REMAPTRIGGER_DAC1_TRIG5);
   /* USER CODE BEGIN DAC1_Init 2 */
 
   /* USER CODE END DAC1_Init 2 */
-
-}
-
-/**
-  * @brief DAC2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_DAC2_Init(void)
-{
-
-  /* USER CODE BEGIN DAC2_Init 0 */
-
-  /* USER CODE END DAC2_Init 0 */
-
-  DAC_ChannelConfTypeDef sConfig = {0};
-
-  /* USER CODE BEGIN DAC2_Init 1 */
-
-  /* USER CODE END DAC2_Init 1 */
-
-  /** DAC Initialization
-  */
-  hdac2.Instance = DAC2;
-  if (HAL_DAC_Init(&hdac2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-
-  /** DAC channel OUT1 config
-  */
-  sConfig.DAC_Trigger = DAC_TRIGGER_HRTIM1_DACTRG3;
-  sConfig.DAC_OutputSwitch = DAC_OUTPUTSWITCH_DISABLE;
-  if (HAL_DAC_ConfigChannel(&hdac2, &sConfig, DAC_CHANNEL_1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN DAC2_Init 2 */
-
-  /* USER CODE END DAC2_Init 2 */
 
 }
 
@@ -438,7 +446,8 @@ static void MX_HRTIM1_Init(void)
 
   /* USER CODE END HRTIM1_Init 1 */
   hhrtim1.Instance = HRTIM1;
-  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_NONE;
+  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_FLT2|HRTIM_IT_FLT3
+                              |HRTIM_IT_SYSFLT;
   hhrtim1.Init.SyncOptions = HRTIM_SYNCOPTION_SLAVE;
   hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_EXTERNALEVENT;
   if (HAL_HRTIM_Init(&hhrtim1) != HAL_OK)
@@ -490,7 +499,7 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
-  pTimeBaseCfg.RepetitionCounter = 0x00;
+  pTimeBaseCfg.RepetitionCounter = 0x01;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV4;
   pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimeBaseCfg) != HAL_OK)
@@ -509,7 +518,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
-  pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_DISABLED;
+  pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_ENABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimerCfg) != HAL_OK)
   {
     Error_Handler();
@@ -529,7 +538,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_CMP1|HRTIM_TIM_IT_CMP2;
+  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_UPD;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_NONE;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
@@ -798,9 +807,9 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel3_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel3_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel3_IRQn);
-  /* DMA1_Channel5_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
+  /* DMA1_Channel4_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel4_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel4_IRQn);
 
 }
 
@@ -821,9 +830,6 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOC, ZUM_Pin|DIR_RS_Pin|LED2_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_RESET);
@@ -854,12 +860,11 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(KYE_MAN_AVT_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : LED1_Pin */
-  GPIO_InitStruct.Pin = LED1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  /*Configure GPIO pin : PA6 */
+  GPIO_InitStruct.Pin = GPIO_PIN_6;
+  GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED1_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pin : KYE_FIX_UST_Pin */
   GPIO_InitStruct.Pin = KYE_FIX_UST_Pin;
@@ -923,9 +928,9 @@ void Error_Handler(void)
   uint32_t i = 100000;
   while ( i-- > 1)
   {
-    HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
-    //////HAL_Delay(10000);
-    HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );
+//    HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
+//    //////HAL_Delay(10000);
+//    HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );
     ////HAL_Delay(10000);
   }
   /* USER CODE END Error_Handler_Debug */

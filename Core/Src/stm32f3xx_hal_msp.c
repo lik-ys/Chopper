@@ -305,7 +305,7 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     /* HRTIM1 DMA Init */
     /* HRTIM1_B Init */
     hdma_hrtim1_b.Instance = DMA1_Channel4;
-    hdma_hrtim1_b.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_hrtim1_b.Init.Direction = DMA_MEMORY_TO_PERIPH;
     hdma_hrtim1_b.Init.PeriphInc = DMA_PINC_DISABLE;
     hdma_hrtim1_b.Init.MemInc = DMA_MINC_ENABLE;
     hdma_hrtim1_b.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
@@ -321,7 +321,7 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
 
     /* HRTIM1_M Init */
     hdma_hrtim1_m.Instance = DMA1_Channel2;
-    hdma_hrtim1_m.Init.Direction = DMA_PERIPH_TO_MEMORY;
+    hdma_hrtim1_m.Init.Direction = DMA_MEMORY_TO_PERIPH;
     hdma_hrtim1_m.Init.PeriphInc = DMA_PINC_DISABLE;
     hdma_hrtim1_m.Init.MemInc = DMA_MINC_ENABLE;
     hdma_hrtim1_m.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;

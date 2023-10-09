@@ -52,10 +52,10 @@ ADC_HandleTypeDef hadc1;
 DMA_HandleTypeDef hdma_adc1;
 
 DAC_HandleTypeDef hdac1;
-DMA_HandleTypeDef hdma_dac1_ch1;
-DMA_HandleTypeDef hdma_dac1_ch2;
 
 HRTIM_HandleTypeDef hhrtim1;
+DMA_HandleTypeDef hdma_hrtim1_b;
+DMA_HandleTypeDef hdma_hrtim1_m;
 
 TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim3;
@@ -156,26 +156,26 @@ int main(void)
   HAL_DAC_Start( &hdac1, DAC_CHANNEL_2 );
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
-//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
-//  {
-//    /* Start Error */
-//    Error_Handler();
-//  }
-//  /*##-4- Enable DAC Channel1 ################################################*/
-//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
-//  {
-//    /* Start Error */
-//    Error_Handler();
-//  }
+  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }
+  /*##-4- Enable DAC Channel1 ################################################*/
+  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }
    
-  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_1, (uint32_t*)DacOut1, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
-  {
-    Error_Handler();
-  } 
-  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
-  {
-    Error_Handler();
-  }  
+//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_1, (uint32_t*)DacOut1, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
+//  {
+//    Error_Handler();
+//  } 
+//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
+//  {
+//    Error_Handler();
+//  }  
 //// HardFault !!!!!!!!!!!!!!!!!!!!!!!!!!!!  
 //  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
 //  {
@@ -507,10 +507,10 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
-  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_NONE;
-  pTimerCfg.DMASrcAddress = 0x0000;
-  pTimerCfg.DMADstAddress = 0x0000;
-  pTimerCfg.DMASize = 0x1;
+  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_SYNC;
+  pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
+  pTimerCfg.DMADstAddress = hdac1.Instance->DHR12R1;
+  pTimerCfg.DMASize = 4;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
@@ -539,7 +539,10 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_TIM_IT_UPD;
-  pTimerCfg.DMARequests = HRTIM_TIM_DMA_NONE;
+  pTimerCfg.DMARequests = HRTIM_TIM_DMA_REP;
+  pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
+  pTimerCfg.DMADstAddress = hdac1.Instance->DHR12R2;
+  pTimerCfg.DMASize = 0x4;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
@@ -805,9 +808,9 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel1_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
-  /* DMA1_Channel3_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel3_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel3_IRQn);
+  /* DMA1_Channel2_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Channel2_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Channel2_IRQn);
   /* DMA1_Channel4_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel4_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel4_IRQn);

@@ -152,8 +152,7 @@ int main(void)
 //  {
 //    Error_Handler();
 //  }
-  HAL_DAC_Start( &hdac1, DAC_CHANNEL_1 );
-  HAL_DAC_Start( &hdac1, DAC_CHANNEL_2 );
+
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
   if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)

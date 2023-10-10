@@ -500,26 +500,26 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
-  pTimeBaseCfg.RepetitionCounter = 0x01;
-  pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV4;
+  pTimeBaseCfg.RepetitionCounter =0;//0x01;
+  pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
   pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
-  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_SYNC;
+  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MREP;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
-  pTimerCfg.DMADstAddress = hdac1.Instance->DHR12R1;
+  pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
   pTimerCfg.DMASize = 4;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
-  pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
-  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
+  pTimerCfg.DACSynchro = HRTIM_DACSYNC_NONE;//HRTIM_DACSYNC_DACTRIGOUT_1;
+  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;// HRTIM_PRELOAD_ENABLED;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
-  pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_RESETCOUNTER;
-  pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_ENABLED;
+  pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
+  pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_DISABLED;//HRTIM_UPDATEONREPETITION_ENABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimerCfg) != HAL_OK)
   {
     Error_Handler();
@@ -542,11 +542,10 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.InterruptRequests = HRTIM_TIM_IT_UPD;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_REP;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
-  pTimerCfg.DMADstAddress = hdac1.Instance->DHR12R2;
+  pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
   pTimerCfg.DMASize = 0x4;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
-  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
-  pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_UPDEN2;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
   pTimerCfg.FaultEnable = HRTIM_TIMFAULTENABLE_NONE;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READONLY;

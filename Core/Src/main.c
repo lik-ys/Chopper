@@ -79,11 +79,12 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_ADC1_Init(void);
-static void MX_HRTIM1_Init(void);
+
 static void MX_TIM3_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_DAC1_Init(void);
+static void MX_HRTIM1_Init(void);
 static void MX_TIM1_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -124,11 +125,12 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_ADC1_Init();
+
   MX_TIM3_Init();
   MX_USART3_UART_Init();
   MX_TIM6_Init();
   MX_DAC1_Init();
-  MX_HRTIM1_Init();  
+  MX_HRTIM1_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
   
@@ -500,7 +502,7 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
-  pTimeBaseCfg.RepetitionCounter = 0x01;
+  pTimeBaseCfg.RepetitionCounter = 0x00;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
   pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimeBaseCfg) != HAL_OK)
@@ -508,15 +510,15 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
-  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_SYNC;
+  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MREP;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
-  pTimerCfg.DMADstAddress = (uint32_t)(&(hdac1.Instance->DHR12R1));
+  pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
   pTimerCfg.DMASize = 4;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
-  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;//HRTIM_PRELOAD_ENABLED;
+  pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
   pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_ENABLED;

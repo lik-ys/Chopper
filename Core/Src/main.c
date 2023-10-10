@@ -124,11 +124,11 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_ADC1_Init();
-  MX_HRTIM1_Init();
   MX_TIM3_Init();
   MX_USART3_UART_Init();
   MX_TIM6_Init();
   MX_DAC1_Init();
+  MX_HRTIM1_Init();  
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
   
@@ -508,9 +508,9 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
-  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MREP;
+  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_SYNC;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
-  pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
+  pTimerCfg.DMADstAddress = (uint32_t)(&(hdac1.Instance->DHR12R1));
   pTimerCfg.DMASize = 4;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;

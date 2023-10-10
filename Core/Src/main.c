@@ -79,12 +79,11 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_ADC1_Init(void);
-
+static void MX_HRTIM1_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_DAC1_Init(void);
-static void MX_HRTIM1_Init(void);
 static void MX_TIM1_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -503,17 +502,17 @@ static void MX_HRTIM1_Init(void)
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
   pTimeBaseCfg.RepetitionCounter = 0x00;
-  pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
-  pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
+  pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_MUL32;
+  pTimeBaseCfg.Mode = HRTIM_MODE_CONTINUOUS;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
-  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MREP;
+  pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MUPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
-  pTimerCfg.DMASize = 4;
+  pTimerCfg.DMASize = 32;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
@@ -536,16 +535,16 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT_RETRIGGERABLE;
+  pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
   }
   pTimerCfg.InterruptRequests = HRTIM_TIM_IT_UPD;
-  pTimerCfg.DMARequests = HRTIM_TIM_DMA_REP;
+  pTimerCfg.DMARequests = HRTIM_TIM_DMA_UPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
-  pTimerCfg.DMASize = 0x4;
+  pTimerCfg.DMASize = 0x32;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_UPDEN2;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;

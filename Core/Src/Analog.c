@@ -107,9 +107,9 @@ uint16_t DacOut2[ DAC_BUFF_SIZE ];
 
 void InitDacBuf( void ) 
 {
-  for (uint16_t d = 0; d < DAC_BUFF_SIZE; d++ )
+  for (uint16_t d = 1; d <= DAC_BUFF_SIZE; d++ )
   {
-    DacOut1[d] = DacOut2[d] = d * ( DAC_MAX / DAC_BUFF_SIZE );
+    DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
   }
 }
 

@@ -253,7 +253,11 @@ void DMA1_Channel1_IRQHandler(void)
 void DMA1_Channel2_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
-
+  static uint8_t bs = 0;
+  if ( bs ) HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_RESET ); 
+  else      HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_SET ); 
+  bs ^= 1;
+  
   /* USER CODE END DMA1_Channel2_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_m);
   /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
@@ -268,6 +272,11 @@ void DMA1_Channel4_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel4_IRQn 0 */
 
+  static uint8_t bs = 0;
+  if ( bs ) HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
+  else      HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET ); 
+  bs ^=1; 
+  
   /* USER CODE END DMA1_Channel4_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_b);
   /* USER CODE BEGIN DMA1_Channel4_IRQn 1 */

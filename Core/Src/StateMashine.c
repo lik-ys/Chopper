@@ -441,6 +441,10 @@ void StartPWM( void )
   }
   else SetStReg( BIT_ST_UNIT_ON_OFF ); 
   
+ if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
+  {
+    Error_Handler();
+  }  
   if ( eAuto == gManAvt )
   { 
     RegOnOff( pReg1,_ON );

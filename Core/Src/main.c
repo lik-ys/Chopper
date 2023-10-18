@@ -555,7 +555,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MUPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
-  pTimerCfg.DMASize = 32;
+  pTimerCfg.DMASize = DAC_BUFF_SIZE;
   pTimerCfg.HalfModeEnable = HRTIM_HALFMODE_DISABLED;
   pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_ENABLED;
@@ -608,7 +608,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_UPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
-  pTimerCfg.DMASize = 32;
+  pTimerCfg.DMASize = DAC_BUFF_SIZE;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READWRITE;

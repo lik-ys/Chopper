@@ -69,6 +69,7 @@
 #include    "ee.h"
 #include    "PID\pid.h"
     
+extern DAC_HandleTypeDef hdac1;
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
 /*===============================[ PRIVATE TYPES ]=============================*/ 
@@ -428,20 +429,36 @@ void StartPWM( void )
   }
   
   data = 2*data;
+
+//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }
+//  
+//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }  
+  hhrtim1.hdmaMaster->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerC->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerB->Instance->CNDTR =0;
+  
+  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );
+  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
   
   if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {
     Error_Handler();
   }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER + 
-                                           HRTIM_TIMERID_TIMER_B )//+ HRTIM_TIMERID_TIMER_C );// + HRTIM_TIMERID_TIMER_D );
+                                           HRTIM_TIMERID_TIMER_B )//+ HRTIM_TIMERID_TIMER_C )//;// + HRTIM_TIMERID_TIMER_D );
             )
   {
     Error_Handler();
   }
   else SetStReg( BIT_ST_UNIT_ON_OFF ); 
   
- if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
+  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
   {
     Error_Handler();
   }  
@@ -464,14 +481,36 @@ void StopPWM( void )
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  
   //ClrInputFault();
-  if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) 
-    if ( HAL_OK  != HAL_HRTIM_WaveformOutputStop( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ))
+  if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ){ 
+    if ( HAL_OK != HAL_HRTIM_WaveformOutputStop( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
+        )
     {
       Error_Handler();
-    }else
+    }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER + 
+                                             HRTIM_TIMERID_TIMER_B )//+ HRTIM_TIMERID_TIMER_C )//;// + HRTIM_TIMERID_TIMER_D );
+              )
     {
-      ClrStReg( BIT_ST_UNIT_ON_OFF );
-    }                 
+      Error_Handler();
+    }
+    else ClrStReg( BIT_ST_UNIT_ON_OFF ); 
+    
+    if ( HAL_OK != HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
+    {
+      Error_Handler();
+    }  
+  }
+  
+//  if (HAL_DAC_Stop(&hdac1, DAC_CHANNEL_1) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }
+//  
+//  if (HAL_DAC_Stop(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }  
+  HAL_HRTIM_SimpleBaseStop(&hhrtim1, HRTIM_TIMERINDEX_MASTER);
+  HAL_HRTIM_SimpleBaseStop(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C);
   
   RegOnOff( pReg,  _OFF);
   RegOnOff( pReg1, _OFF);

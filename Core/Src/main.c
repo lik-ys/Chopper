@@ -410,11 +410,13 @@ static void MX_DAC1_Init(void)
 
   /** DAC channel OUT2 config
   */
+  sConfig.DAC_Trigger = DAC_TRIGGER_HRTIM1_DACTRG2;
   sConfig.DAC_OutputSwitch = DAC_OUTPUTSWITCH_ENABLE;
   if (HAL_DAC_ConfigChannel(&hdac1, &sConfig, DAC_CHANNEL_2) != HAL_OK)
   {
     Error_Handler();
   }
+  __HAL_REMAPTRIGGER_ENABLE(HAL_REMAPTRIGGER_DAC1_TRIG5);
   /* USER CODE BEGIN DAC1_Init 2 */
 
   /* USER CODE END DAC1_Init 2 */
@@ -562,7 +564,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_UPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
-  pTimerCfg.DMASize = 0x32;
+  pTimerCfg.DMASize = 32;
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READWRITE;

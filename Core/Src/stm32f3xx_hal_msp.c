@@ -29,6 +29,8 @@ extern DMA_HandleTypeDef hdma_hrtim1_m;
 
 extern DMA_HandleTypeDef hdma_hrtim1_c;
 
+extern DMA_HandleTypeDef hdma_hrtim1_e;
+
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
 
@@ -215,6 +217,27 @@ void HAL_DAC_MspInit(DAC_HandleTypeDef* hdac)
 
   /* USER CODE END DAC1_MspInit 1 */
   }
+  else if(hdac->Instance==DAC2)
+  {
+  /* USER CODE BEGIN DAC2_MspInit 0 */
+
+  /* USER CODE END DAC2_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_DAC2_CLK_ENABLE();
+
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    /**DAC2 GPIO Configuration
+    PA6     ------> DAC2_OUT1
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_6;
+    GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /* USER CODE BEGIN DAC2_MspInit 1 */
+
+  /* USER CODE END DAC2_MspInit 1 */
+  }
 
 }
 
@@ -252,6 +275,23 @@ void HAL_DAC_MspDeInit(DAC_HandleTypeDef* hdac)
   /* USER CODE BEGIN DAC1_MspDeInit 1 */
 
   /* USER CODE END DAC1_MspDeInit 1 */
+  }
+  else if(hdac->Instance==DAC2)
+  {
+  /* USER CODE BEGIN DAC2_MspDeInit 0 */
+
+  /* USER CODE END DAC2_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_DAC2_CLK_DISABLE();
+
+    /**DAC2 GPIO Configuration
+    PA6     ------> DAC2_OUT1
+    */
+    HAL_GPIO_DeInit(GPIOA, GPIO_PIN_6);
+
+  /* USER CODE BEGIN DAC2_MspDeInit 1 */
+
+  /* USER CODE END DAC2_MspDeInit 1 */
   }
 
 }
@@ -335,6 +375,22 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
 
     __HAL_LINKDMA(hhrtim,hdmaTimerC,hdma_hrtim1_c);
 
+    /* HRTIM1_E Init */
+    hdma_hrtim1_e.Instance = DMA1_Channel7;
+    hdma_hrtim1_e.Init.Direction = DMA_MEMORY_TO_PERIPH;
+    hdma_hrtim1_e.Init.PeriphInc = DMA_PINC_DISABLE;
+    hdma_hrtim1_e.Init.MemInc = DMA_MINC_ENABLE;
+    hdma_hrtim1_e.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
+    hdma_hrtim1_e.Init.MemDataAlignment = DMA_MDATAALIGN_HALFWORD;
+    hdma_hrtim1_e.Init.Mode = DMA_CIRCULAR;
+    hdma_hrtim1_e.Init.Priority = DMA_PRIORITY_HIGH;
+    if (HAL_DMA_Init(&hdma_hrtim1_e) != HAL_OK)
+    {
+      Error_Handler();
+    }
+
+    __HAL_LINKDMA(hhrtim,hdmaTimerE,hdma_hrtim1_e);
+
     /* HRTIM1 interrupt Init */
     HAL_NVIC_SetPriority(HRTIM1_Master_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(HRTIM1_Master_IRQn);
@@ -407,6 +463,7 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     /* HRTIM1 DMA DeInit */
     HAL_DMA_DeInit(hhrtim->hdmaMaster);
     HAL_DMA_DeInit(hhrtim->hdmaTimerC);
+    HAL_DMA_DeInit(hhrtim->hdmaTimerE);
 
     /* HRTIM1 interrupt DeInit */
     HAL_NVIC_DisableIRQ(HRTIM1_Master_IRQn);

@@ -5,671 +5,300 @@
     <configuration>
         <name>Plasma_chopper_tst</name>
         <outputs>
-            <file>$TOOLKIT_DIR$\inc\c\math.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr.pbi</file>
             <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc_ex.o</file>
-            <file>$PROJ_DIR$\..\Core\Inc\stm32f3xx_hal_conf.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\ysizet.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdiag.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdiag.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_it.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_gpio_ex.h</file>
-            <file>$TOOLKIT_DIR$\lib\m7M_tls.a</file>
-            <file>$PROJ_DIR$\testCbC\Obj\addres.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Regulator.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_slave.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbutils.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbcrc.pbi</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_rcc_ex.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Debug.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dac_ex.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\SysTikc.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbutils.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_Defaults.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_i2c_ex.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Sorting.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\main.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Inc\main.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_gpio.pbi</file>
             <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac_ex.pbi</file>
             <file>$PROJ_DIR$\testCbC\Obj\mbfuncother.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart_ex.o</file>
-            <file>$TOOLKIT_DIR$\inc\c\stdbool.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\main.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr_ex.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Plasma_chopper_tst.pbd</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_tim.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_serial.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\portevent.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbport.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\MB_RegComm.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_timer.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Inc\CommonType.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_hrtim.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc_ex.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_gpio.o</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_Defaults.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_Product_stdlib.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbframe.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_msp.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Sorting.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart.pbi</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\system_stm32f3xx.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_exti.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash_ex.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_rcc.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_exti.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfunccoils.pbi</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac_ex.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_uart_ex.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\FifoBuf.pbi</file>
-            <file>$TOOLKIT_DIR$\inc\c\iar_intrinsics_common.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.c</file>
-            <file>$PROJ_DIR$\startup_stm32f334x8.s</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_i2c.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\Analog.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_slave.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncholding.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mb.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\system_stm32f3xx.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart.c</file>
             <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc.pbi</file>
-            <file>$TOOLKIT_DIR$\CMSIS\DSP\Include\arm_math.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\modbus.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Src\stm32f3xx_hal_msp.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_hrtim.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\addres.c</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_compiler.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_exti.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash_ex.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Src\PID\pid.h</file>
-            <file>$PROJ_DIR$\testCbC\Exe\testCbC.hex</file>
-            <file>$PROJ_DIR$\..\_Math\Filters.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\mbconfig.h</file>
-            <file>$TOOLKIT_DIR$\lib\dl7M_tln.a</file>
-            <file>$PROJ_DIR$\..\Core\Src\SysTikc.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr_ex.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\stm32f3xx_it.c</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_version.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbcrc.o</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_iccarm.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.h</file>
-            <file>$PROJ_DIR$\..\Core\Inc\main.h</file>
-            <file>$PROJ_DIR$\..\_Math\Sorting.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbfunc.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_cortex.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncother.c</file>
-            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_exti.o</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\stm32f334x8.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbproto.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_cortex.c</file>
-            <file>$TOOLKIT_DIR$\inc\c\stdlib.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\PID\PID.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbrtu.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\portevent.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbrtu.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdisc.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.c</file>
-            <file>$PROJ_DIR$\..\doc.txt</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\core_cm4.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash_ex.c</file>
-            <file>$PROJ_DIR$\..\_Math\FifoBuf.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbutils.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dma_ex.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc_ex.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_adc_ex.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c_ex.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\StateMashine.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\startup_stm32f334x8.o</file>
-            <file>$PROJ_DIR$\..\Core\Inc\Config.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_Product.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncholding.o</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_Product_string.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdiag.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart_ex.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim_ex.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\SysTikc.c</file>
-            <file>$TOOLKIT_DIR$\inc\c\arm_itm.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\main.c</file>
-            <file>$TOOLKIT_DIR$\inc\c\intrinsics.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncholding.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\modbus.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_flash_ex.h</file>
-            <file>$PROJ_DIR$\..\Core\Inc\Analog.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\Regulator.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\Debug.c</file>
-            <file>$TOOLKIT_DIR$\inc\c\stdint.h</file>
-            <file>$PROJ_DIR$\..\Core\Inc\StateMashine.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdisc.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\modbus.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_gpio.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_timer.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\portevent.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dma.c</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_serial.c</file>
-            <file>$PROJ_DIR$\..\Core\Inc\addres.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfunccoils.o</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncinput.c</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Filters.o</file>
-            <file>$PROJ_DIR$\testCbC\Exe\Plasma_chopper_tst.out</file>
-            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.h</file>
-            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfunccoils.c</file>
-            <file>$PROJ_DIR$\..\Core\Inc\Regulator.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc_ex.c</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_pwr.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_tim_ex.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_float_setup.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\DLib_Config_Normal.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_flash.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc_ex.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Debug.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\StateMashine.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\PID.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\SysTikc.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_msp.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\main.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_hrtim.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\PID.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\SlopeCntrl.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_pwr_ex.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dac.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\assert.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart.o</file>
-            <file>$PROJ_DIR$\testCbC\List\Plasma_chopper_tst.map</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c.o</file>
-            <file>$TOOLKIT_DIR$\inc\c\iccarm_builtin.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Regulator.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\SlopeCntrl.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_it.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr_ex.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\addres.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_cortex.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbrtu.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart_ex.pbi</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_cortex.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc_ex.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdisc.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dma.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash.pbi</file>
-            <file>$TOOLKIT_DIR$\CMSIS\Lib\IAR\iar_cortexM4lf_math.a</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbutils.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac_ex.o</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_i2c_ex.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_adc.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal.h</file>
-            <file>$TOOLKIT_DIR$\inc\c\ycheck.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_serial.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash_ex.o</file>
             <file>$PROJ_DIR$\stm32f334x8_flash.icf</file>
-            <file>$TOOLKIT_DIR$\inc\c\yvals.h</file>
-            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\stm32f3xx.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\system_stm32f3xx.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\StateMashine.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c_ex.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_slave.pbi</file>
-            <file>$TOOLKIT_DIR$\lib\rt7M_tl.a</file>
-            <file>$TOOLKIT_DIR$\lib\shb_l.a</file>
-            <file>$TOOLKIT_DIR$\inc\c\string.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_hrtim.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_def.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_gpio.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\ee.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Filters.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal.o</file>
-            <file>$PROJ_DIR$\..\Core\Inc\Debug.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dma.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\FifoBuf.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Analog.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncother.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mbfuncinput.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\ee.pbi</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_gpio.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dma.h</file>
-            <file>$PROJ_DIR$\..\_Math\FifoBuf.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c_ex.pbi</file>
             <file>$PROJ_DIR$\testCbC\Obj\mbfuncinput.pbi</file>
-            <file>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash.pbi</file>
+            <file>$TOOLKIT_DIR$\CMSIS\DSP\Include\arm_math.h</file>
+            <file>$TOOLKIT_DIR$\inc\c\yvals.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncholding.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_flash.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_slave.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\FifoBuf.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Regulator.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Inc\StateMashine.h</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_float_setup.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_exti.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Exe\testCbC.hex</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\ysizet.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_it.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac.o</file>
+            <file>$TOOLKIT_DIR$\lib\m7M_tls.a</file>
+            <file>$TOOLKIT_DIR$\inc\c\stdbool.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_msp.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\iccarm_builtin.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_serial.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc_ex.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\iar_intrinsics_common.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdiag.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_rcc.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_uart_ex.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart_ex.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_rcc_ex.h</file>
+            <file>$TOOLKIT_DIR$\inc\c\stdint.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\PID.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mb.h</file>
+            <file>$PROJ_DIR$\..\Core\Inc\Analog.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_exti.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdisc.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\main.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbport.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_hrtim.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_gpio_ex.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\modbus.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dma.o</file>
+            <file>$PROJ_DIR$\testCbC\List\Plasma_chopper_tst.map</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Debug.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_pwr.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbutils.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_timer.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\SysTikc.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbrtu.o</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_version.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbutils.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Debug.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_tim.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\MB_RegComm.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_gpio.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\addres.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbframe.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncholding.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal.h</file>
+            <file>$PROJ_DIR$\testCbC\Exe\Plasma_chopper_tst.out</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncinput.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfunccoils.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_Product_stdlib.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_tim_ex.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dac_ex.h</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\system_stm32f3xx.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\ee.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c_ex.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\arm_itm.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\startup_stm32f334x8.o</file>
+            <file>$PROJ_DIR$\..\Core\Inc\CommonType.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\FifoBuf.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\ee.o</file>
+            <file>$PROJ_DIR$\..\Core\Inc\Debug.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbcrc.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\SysTikc.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_adc.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\portevent.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdiag.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\addres.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_hrtim.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_i2c.h</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\stm32f3xx.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Filters.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\portevent.o</file>
+            <file>$TOOLKIT_DIR$\inc\c\ycheck.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Filters.o</file>
+            <file>$TOOLKIT_DIR$\lib\shb_l.a</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\core_cm4.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\PID\pid.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Analog.pbi</file>
             <file>$PROJ_DIR$\..\Core\Src\ModBus\port.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\modbus.o</file>
-            <file>$PROJ_DIR$\testCbC\Obj\mb_timer.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr_ex.o</file>
+            <file>$TOOLKIT_DIR$\inc\c\math.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbcrc.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfunccoils.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_exti.h</file>
+            <file>$TOOLKIT_DIR$\inc\c\assert.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dma_ex.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbutils.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc_ex.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_Product.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\SysTikc.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_gpio.h</file>
+            <file>$PROJ_DIR$\..\Core\Inc\stm32f3xx_hal_conf.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Plasma_chopper_tst.pbd</file>
+            <file>$PROJ_DIR$\..\Core\Src\Regulator.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_flash_ex.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc_ex.c</file>
+            <file>$TOOLKIT_DIR$\CMSIS\Lib\IAR\iar_cortexM4lf_math.a</file>
+            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.h</file>
             <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim_ex.pbi</file>
-            <file>$TOOLKIT_DIR$\inc\c\stddef.h</file>
-            <file>$PROJ_DIR$\testCbC\Obj\MB_RegComm.pbi</file>
-            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\eeConfig.h</file>
-            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_uart.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncother.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_gpio.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart_ex.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_i2c_ex.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncinput.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_serial.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_timer.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c_ex.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_it.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncother.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Src\main.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_hrtim.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_cortex.o</file>
+            <file>$PROJ_DIR$\..\_Math\FifoBuf.c</file>
+            <file>$PROJ_DIR$\..\doc.txt</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr_ex.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_adc_ex.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\system_stm32f3xx.c</file>
+            <file>$PROJ_DIR$\startup_stm32f334x8.s</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_pwr_ex.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\modbus.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim_ex.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\stm32f3xx_it.c</file>
             <file>$PROJ_DIR$\testCbC\Obj\system_stm32f3xx.pbi</file>
-            <file>$PROJ_DIR$\testCbC\Obj\Analog.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.c</file>
+            <file>$TOOLKIT_DIR$\inc\c\stddef.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\addres.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim.c</file>
+            <file>$PROJ_DIR$\..\_Math\Filters.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdiag.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc_ex.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c.c</file>
+            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\eeConfig.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\StateMashine.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbrtu.c</file>
+            <file>$PROJ_DIR$\..\_Math\FifoBuf.h</file>
             <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_tim_ex.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_adc.o</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_iccarm.h</file>
+            <file>$PROJ_DIR$\..\Core\Inc\addres.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\PID\PID.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\Debug.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_def.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\modbus.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_exti.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfunccoils.c</file>
+            <file>$TOOLKIT_DIR$\inc\c\stdlib.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\MB_RegComm.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Regulator.o</file>
+            <file>$PROJ_DIR$\..\_Math\Sorting.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_pwr_ex.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash.c</file>
+            <file>$TOOLKIT_DIR$\lib\dl7M_tln.a</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdisc.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\system_stm32f3xx.o</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_Product_string.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.c</file>
+            <file>$TOOLKIT_DIR$\inc\c\string.h</file>
+            <file>$PROJ_DIR$\..\Core\Inc\Config.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_uart_ex.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbfuncdisc.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\Analog.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\mb_slave.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_serial.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbfunc.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mbrtu.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dma.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash_ex.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\StateMashine.o</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_slave.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_rcc_ex.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\SysTikc.c</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Device\ST\STM32F3xx\Include\stm32f334x8.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_cortex.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_uart.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash_ex.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\SlopeCntrl.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_cortex.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\portevent.c</file>
             <file>$PROJ_DIR$\testCbC\Obj\Sorting.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\c\DLib_Config_Normal.h</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dma.h</file>
+            <file>$PROJ_DIR$\..\Drivers\CMSIS\Include\cmsis_compiler.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dma.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\StateMashine.pbi</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_hrtim.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_dac_ex.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_dac.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_flash.o</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\mbconfig.h</file>
+            <file>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbutils.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac_ex.c</file>
+            <file>$PROJ_DIR$\..\Core\Inc\Regulator.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\stm32f3xx_hal_msp.c</file>
+            <file>$TOOLKIT_DIR$\lib\rt7M_tl.a</file>
+            <file>$PROJ_DIR$\testCbC\Obj\SlopeCntrl.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\modbus.c</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Inc\stm32f3xx_hal_cortex.h</file>
+            <file>$PROJ_DIR$\testCbC\Obj\mb_timer.pbi</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncholding.c</file>
+            <file>$PROJ_DIR$\..\Core\Src\ModBus\include\mbproto.h</file>
+            <file>$PROJ_DIR$\..\Core\Src\Analog.c</file>
+            <file>$PROJ_DIR$\testCbC\Obj\PID.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal.pbi</file>
+            <file>$PROJ_DIR$\testCbC\Obj\stm32f3xx_hal_msp.o</file>
+            <file>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc.c</file>
+            <file>$TOOLKIT_DIR$\inc\c\intrinsics.h</file>
         </outputs>
         <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac_ex.c</name>
+            <name>$PROJ_DIR$\testCbC\Exe\Plasma_chopper_tst.out</name>
             <outputs>
                 <tool>
-                    <name>ICCARM</name>
-                    <file> 206</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 24</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 90</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 14</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\startup_stm32f334x8.s</name>
-            <outputs>
-                <tool>
-                    <name>AARM</name>
-                    <file> 129</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 20</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 21</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 227</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 175</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\Analog.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 252</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 232</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 102</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 72</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_slave.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 12</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 218</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncholding.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 132</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 142</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\system_stm32f3xx.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 215</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 251</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 185</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 48</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\stm32f3xx_hal_msp.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 177</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 46</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_hrtim.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 179</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 40</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\addres.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 193</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 10</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_exti.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 100</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 50</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\_Math\Filters.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 160</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 226</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr_ex.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 29</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 192</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\stm32f3xx_it.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 7</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 191</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\_Math\Sorting.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 47</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 254</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncother.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 25</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 233</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 225</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 235</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 36</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 248</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 245</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 203</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_cortex.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 96</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 194</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\PID\PID.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 174</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 180</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbrtu.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 195</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 109</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 204</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 18</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 181</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 190</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 187</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 38</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash_ex.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 51</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 80</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\_Math\FifoBuf.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 231</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
+                    <name>ILINK</name>
                     <file> 58</file>
                 </tool>
+                <tool>
+                    <name>OBJCOPY</name>
+                    <file> 26</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ILINK</name>
+                    <file> 13 73 203 68 93 21 109 52 50 70 35 20 62 95 119 39 202 75 78 10 64 123 183 46 107 188 218 5 89 210 106 177 2 151 30 230 57 49 232 12 71 150 72 140 252 81 115 38 212 67 176 147 43 29 196 96 134 110 242 31 192</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>[ROOT_NODE]</name>
+            <outputs>
+                <tool>
+                    <name>ILINK</name>
+                    <file> 58 77</file>
+                </tool>
             </outputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbutils.c</name>
+            <name>$PROJ_DIR$\..\Core\Src\Regulator.c</name>
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 22</file>
+                    <file> 188</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 205</file>
+                    <file> 22</file>
                 </tool>
             </outputs>
         </file>
@@ -678,213 +307,24 @@
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 198</file>
+                    <file> 212</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 41</file>
+                    <file> 36</file>
                 </tool>
             </outputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c_ex.c</name>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncother.c</name>
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 217</file>
+                    <file> 10</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 239</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 230</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 201</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 128</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 57</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\StateMashine.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 173</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 216</file>
-                </tool>
-            </outputs>
-            <inputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 149 209 2 52 223 214 101 116 148 210 213 43 169 131 89 78 91 188 49 4 247 3 15 236 8 53 237 121 197 208 123 183 17 170 144 222 63 207 166 182 32 167 250 56 27 93 228 139 141 59 0 168 73 221 133 238 30 39 143 106 44 242 184 69 35 104 84 45 95 92 13 157 145 164 81 130 241 86 162 249</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 93 223 116 86 247 45 184 164 209 210 43 148 213 139 141 188 168 35 249 69 162 2 214 91 3 8 121 17 182 73 221 101 149 81 157 145 241 143 30 27 52 236 53 237 197 208 183 170 222 63 166 32 250 15 4 49 89 78 169 131 123 144 207 167 56 228 0 238 59 95 133 39 106 242 84 104 92 13 44 130</file>
-                </tool>
-            </inputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdiag.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 5</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 6</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart_ex.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 26</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 196</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 107</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 23</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim_ex.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 253</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 246</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\SysTikc.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 176</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 19</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\main.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 28</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 178</file>
-                </tool>
-            </outputs>
-            <inputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 93 209 2 52 223 214 101 116 148 210 213 43 169 131 89 78 91 188 49 4 247 3 15 236 8 53 237 121 197 208 123 183 17 170 144 222 63 207 166 182 32 167 250 56 228 139 141 59 0 168 73 221 133 238 130 30 39 143 106 44 242 184 69 35 104 84 45 95 92 13 149 27 145 162 249</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 91 0 214 3 223 210 45 184 8 121 182 145 2 148 188 17 59 35 30 228 238 247 209 116 43 213 101 27 130 149 162 139 73 52 236 53 237 197 208 183 170 222 63 166 32 250 15 4 49 89 78 169 131 123 144 207 167 56 141 168 221 133 143 69 95 249 93 39 106 242 84 104 92 13 44</file>
-                </tool>
-            </inputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\Regulator.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 189</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 11</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\Debug.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 16</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 172</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdisc.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 112</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 199</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\modbus.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 243</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 74</file>
+                    <file> 148</file>
                 </tool>
             </outputs>
         </file>
@@ -893,63 +333,37 @@
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 42</file>
+                    <file> 71</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 224</file>
+                    <file> 8</file>
                 </tool>
             </outputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_timer.c</name>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart_ex.c</name>
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 37</file>
+                    <file> 43</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 244</file>
+                    <file> 201</file>
                 </tool>
             </outputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\portevent.c</name>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb.c</name>
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 110</file>
+                    <file> 50</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 34</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dma.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 200</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 229</file>
-                </tool>
-            </outputs>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_serial.c</name>
-            <outputs>
-                <tool>
-                    <name>ICCARM</name>
-                    <file> 33</file>
-                </tool>
-                <tool>
-                    <name>BICOMP</name>
-                    <file> 211</file>
+                    <file> 27</file>
                 </tool>
             </outputs>
         </file>
@@ -958,43 +372,225 @@
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 234</file>
+                    <file> 78</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 240</file>
+                    <file> 14</file>
                 </tool>
             </outputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\testCbC\Exe\Plasma_chopper_tst.out</name>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_serial.c</name>
             <outputs>
                 <tool>
-                    <name>ILINK</name>
-                    <file> 186</file>
+                    <name>ICCARM</name>
+                    <file> 35</file>
                 </tool>
                 <tool>
-                    <name>OBJCOPY</name>
-                    <file> 82</file>
+                    <name>BICOMP</name>
+                    <file> 205</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_timer.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 62</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 246</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c_ex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 140</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 86</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\main.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 52</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 6</file>
                 </tool>
             </outputs>
             <inputs>
                 <tool>
-                    <name>ILINK</name>
-                    <file> 212 193 252 16 225 231 160 28 20 36 33 12 37 90 158 5 112 132 234 25 195 22 243 174 110 189 181 47 129 173 227 245 1 96 107 206 200 100 230 51 42 179 187 217 177 128 29 102 198 204 253 185 26 7 215 176 202 220 219 9 85</file>
+                    <name>ICCARM</name>
+                    <file> 7 76 129 40 182 103 214 111 45 108 17 3 223 126 65 225 178 34 84 105 165 28 44 128 55 120 224 122 245 97 156 231 83 19 132 54 102 4 60 190 69 82 216 41 94 88 254 37 116 24 16 199 197 175 200 42 90 160 186 80 114 121 47 53 248 233 74 206 229 66 23 32 48 135 172</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 178 116 103 28 182 108 74 121 55 122 190 48 129 45 34 83 37 53 42 94 175 165 76 111 3 17 214 32 200 23 135 88 16 40 128 120 224 245 97 231 19 54 102 60 69 216 44 105 84 65 225 223 126 156 132 4 82 41 254 24 199 197 160 47 206 172 7 90 186 114 233 248 229 66 80</file>
                 </tool>
             </inputs>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfunccoils.c</name>
+            <name>$PROJ_DIR$\..\_Math\FifoBuf.c</name>
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 158</file>
+                    <file> 21</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 54</file>
+                    <file> 91</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 81</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 1</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_pwr_ex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 115</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 159</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\system_stm32f3xx.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 196</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 163</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\startup_stm32f334x8.s</name>
+            <outputs>
+                <tool>
+                    <name>AARM</name>
+                    <file> 89</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim_ex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 176</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 136</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\stm32f3xx_it.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 29</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 146</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\Slope\SlopeCntrl.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 218</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 243</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\addres.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 73</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 100</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_tim.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 67</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 125</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\_Math\Filters.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 109</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 104</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdiag.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 39</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 99</file>
                 </tool>
             </outputs>
         </file>
@@ -1003,20 +599,424 @@
             <outputs>
                 <tool>
                     <name>ICCARM</name>
-                    <file> 1</file>
+                    <file> 2</file>
                 </tool>
                 <tool>
                     <name>BICOMP</name>
-                    <file> 171</file>
+                    <file> 124</file>
                 </tool>
             </outputs>
         </file>
         <file>
-            <name>[ROOT_NODE]</name>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_i2c.c</name>
             <outputs>
                 <tool>
-                    <name>ILINK</name>
-                    <file> 186 161</file>
+                    <name>ICCARM</name>
+                    <file> 72</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 117</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\StateMashine.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 210</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 227</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 23 76 129 40 182 103 214 111 45 108 17 3 223 126 65 225 178 34 84 105 165 28 44 128 55 120 224 122 245 97 156 231 83 19 132 54 102 4 60 190 69 82 216 41 32 7 94 88 254 37 116 24 16 199 197 175 42 90 160 186 80 114 121 47 53 248 233 74 206 229 66 179 48 240 112 200 220 127 135 172</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 7 182 111 127 165 74 121 240 76 108 3 45 17 88 254 34 24 53 172 47 135 129 103 178 28 55 122 83 190 16 199 214 23 112 179 48 220 160 42 32 40 128 120 224 245 97 231 19 54 102 60 69 216 44 105 84 65 225 223 126 156 132 4 82 41 94 116 175 37 206 197 90 186 114 233 248 229 66 80 200</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbrtu.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 64</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 207</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\PID\PID.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 46</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 250</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\Debug.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 68</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 59</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_exti.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 49</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 25</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfunccoils.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 119</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 79</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\_Math\Sorting.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 5</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 222</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 232</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 15</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncdisc.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 202</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 51</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_rcc.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 38</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\MB_RegComm.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 70</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 187</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\RTU\mbcrc.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 95</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 118</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\mb_slave.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 20</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 211</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dma.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 57</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 226</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\SysTikc.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 96</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 63</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_flash_ex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 12</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 209</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_cortex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 151</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 215</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\portevent.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 107</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 98</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_hrtim.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 150</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 101</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Middlewares\EEPROM_Emul\ee.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 93</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 85</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 106</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 251</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbutils.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 123</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 61</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 30</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 87</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_uart.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 147</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 92</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_dac_ex.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 230</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 9</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\stm32f3xx_hal_msp.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 252</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 33</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\modbus.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 183</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 56</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\ModBus\functions\mbfuncholding.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 75</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 18</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Core\Src\Analog.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 203</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 113</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\Drivers\STM32F3xx_HAL_Driver\Src\stm32f3xx_hal_adc.c</name>
+            <outputs>
+                <tool>
+                    <name>ICCARM</name>
+                    <file> 177</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 0</file>
                 </tool>
             </outputs>
         </file>

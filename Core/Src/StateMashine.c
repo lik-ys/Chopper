@@ -445,13 +445,15 @@ void StartPWM( void )
   
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
+  HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
+  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B);  
   
-  if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
+  if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 + HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {
     Error_Handler();
   }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER + 
-                                           HRTIM_TIMERID_TIMER_B )//+ HRTIM_TIMERID_TIMER_C )//;// + HRTIM_TIMERID_TIMER_D );
+                                           HRTIM_TIMERID_TIMER_B + HRTIM_TIMERID_TIMER_E )//;// + HRTIM_TIMERID_TIMER_D );
             )
   {
     Error_Handler();
@@ -461,7 +463,12 @@ void StartPWM( void )
   if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
   {
     Error_Handler();
-  }  
+  } 
+  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E ))
+  {
+    Error_Handler();
+  }   
+  
   if ( eAuto == gManAvt )
   { 
     RegOnOff( pReg1,_ON );
@@ -511,6 +518,7 @@ void StopPWM( void )
 //  }  
   HAL_HRTIM_SimpleBaseStop(&hhrtim1, HRTIM_TIMERINDEX_MASTER);
   HAL_HRTIM_SimpleBaseStop(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C);
+  HAL_HRTIM_SimplePWMStop( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
   
   RegOnOff( pReg,  _OFF);
   RegOnOff( pReg1, _OFF);

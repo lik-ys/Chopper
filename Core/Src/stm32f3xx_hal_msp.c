@@ -414,11 +414,21 @@ void HAL_HRTIM_MspPostInit(HRTIM_HandleTypeDef* hhrtim)
 
   /* USER CODE END HRTIM1_MspPostInit 0 */
 
+    __HAL_RCC_GPIOC_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
     /**HRTIM1 GPIO Configuration
+    PC8     ------> HRTIM1_CHE1
+    PC9     ------> HRTIM1_CHE2
     PA10     ------> HRTIM1_CHB1
     PA11     ------> HRTIM1_CHB2
     */
+    GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF3_HRTIM1;
+    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
     GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_11;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -451,12 +461,16 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     /**HRTIM1 GPIO Configuration
     PB2     ------> HRTIM1_SCIN
     PB10     ------> HRTIM1_FLT3
+    PC8     ------> HRTIM1_CHE1
+    PC9     ------> HRTIM1_CHE2
     PA10     ------> HRTIM1_CHB1
     PA11     ------> HRTIM1_CHB2
     PA15     ------> HRTIM1_FLT2
     PB4     ------> HRTIM1_EEV7
     */
     HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatEEV7_Pin);
+
+    HAL_GPIO_DeInit(GPIOC, GPIO_PIN_8|GPIO_PIN_9);
 
     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_10|GPIO_PIN_11|DRV1_FLT2_Pin);
 

@@ -57,7 +57,6 @@ DAC_HandleTypeDef hdac2;
 HRTIM_HandleTypeDef hhrtim1;
 DMA_HandleTypeDef hdma_hrtim1_m;
 DMA_HandleTypeDef hdma_hrtim1_c;
-DMA_HandleTypeDef hdma_hrtim1_e;
 
 TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim3;
@@ -81,13 +80,13 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_ADC1_Init(void);
-static void MX_HRTIM1_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_USART3_UART_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_DAC1_Init(void);
 static void MX_TIM1_Init(void);
 static void MX_DAC2_Init(void);
+static void MX_HRTIM1_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -127,13 +126,13 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_ADC1_Init();
-  
   MX_TIM3_Init();
   MX_USART3_UART_Init();
   MX_TIM6_Init();
   MX_DAC1_Init();
   MX_TIM1_Init();
-  MX_DAC2_Init();   MX_HRTIM1_Init();
+  MX_DAC2_Init();
+  MX_HRTIM1_Init();
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
@@ -950,9 +949,6 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel5_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
-  /* DMA1_Channel7_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel7_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel7_IRQn);
 
 }
 

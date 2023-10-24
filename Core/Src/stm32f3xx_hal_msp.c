@@ -29,8 +29,6 @@ extern DMA_HandleTypeDef hdma_hrtim1_m;
 
 extern DMA_HandleTypeDef hdma_hrtim1_c;
 
-extern DMA_HandleTypeDef hdma_hrtim1_e;
-
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
 
@@ -375,22 +373,6 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
 
     __HAL_LINKDMA(hhrtim,hdmaTimerC,hdma_hrtim1_c);
 
-    /* HRTIM1_E Init */
-    hdma_hrtim1_e.Instance = DMA1_Channel7;
-    hdma_hrtim1_e.Init.Direction = DMA_MEMORY_TO_PERIPH;
-    hdma_hrtim1_e.Init.PeriphInc = DMA_PINC_DISABLE;
-    hdma_hrtim1_e.Init.MemInc = DMA_MINC_ENABLE;
-    hdma_hrtim1_e.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
-    hdma_hrtim1_e.Init.MemDataAlignment = DMA_MDATAALIGN_HALFWORD;
-    hdma_hrtim1_e.Init.Mode = DMA_CIRCULAR;
-    hdma_hrtim1_e.Init.Priority = DMA_PRIORITY_HIGH;
-    if (HAL_DMA_Init(&hdma_hrtim1_e) != HAL_OK)
-    {
-      Error_Handler();
-    }
-
-    __HAL_LINKDMA(hhrtim,hdmaTimerE,hdma_hrtim1_e);
-
     /* HRTIM1 interrupt Init */
     HAL_NVIC_SetPriority(HRTIM1_Master_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(HRTIM1_Master_IRQn);
@@ -477,7 +459,6 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     /* HRTIM1 DMA DeInit */
     HAL_DMA_DeInit(hhrtim->hdmaMaster);
     HAL_DMA_DeInit(hhrtim->hdmaTimerC);
-    HAL_DMA_DeInit(hhrtim->hdmaTimerE);
 
     /* HRTIM1 interrupt DeInit */
     HAL_NVIC_DisableIRQ(HRTIM1_Master_IRQn);

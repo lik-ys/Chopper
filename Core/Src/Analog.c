@@ -104,7 +104,10 @@ uint16_t DacOut2[ DAC_BUFF_SIZE ];
   */
 /*===============================[ PUBLIC FUNCTIONS ]==========================*/
 // Все экспортируемые фукнции.
-
+/*
+** TODO коррекция угла между каналами ЦАП = 5мкс
+** TODO сдвиг между ячейками в соответствии с адресом
+*/
 void InitDacBuf( void ) 
 {
   for (uint16_t d = 1; d <= DAC_BUFF_SIZE; d++ )
@@ -112,7 +115,7 @@ void InitDacBuf( void )
     DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
   }
 }
-
+void ShiftDacBuf( int16_t shift ){}
 /**
   * @brief Установить значения коэф.. поумолчанию из набора конфигурационных констант ...  
   * @param  

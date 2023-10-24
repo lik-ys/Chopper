@@ -443,7 +443,7 @@ void StartPWM( void )
   hhrtim1.hdmaTimerC->Instance->CNDTR =0;
   hhrtim1.hdmaTimerB->Instance->CNDTR =0;
   
-  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );
+  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );//+ HRTIM_TIMERINDEX_TIMER_C );
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
   HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B);  
@@ -464,10 +464,10 @@ void StartPWM( void )
   {
     Error_Handler();
   } 
-  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E ))
-  {
-    Error_Handler();
-  }   
+//  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E ))
+//  {
+//    Error_Handler();
+//  }   
   
   if ( eAuto == gManAvt )
   { 

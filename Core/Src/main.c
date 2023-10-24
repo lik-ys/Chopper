@@ -57,7 +57,6 @@ DAC_HandleTypeDef hdac2;
 HRTIM_HandleTypeDef hhrtim1;
 DMA_HandleTypeDef hdma_hrtim1_m;
 DMA_HandleTypeDef hdma_hrtim1_c;
-DMA_HandleTypeDef hdma_hrtim1_e;
 
 TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim3;
@@ -950,9 +949,6 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel5_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
-  /* DMA1_Channel7_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel7_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel7_IRQn);
 
 }
 

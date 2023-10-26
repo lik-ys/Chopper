@@ -89,8 +89,8 @@ LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
 
 
 
-uint16_t DacOut1[ DAC_BUFF_SIZE ];
-uint16_t DacOut2[ DAC_BUFF_SIZE ];
+uint16_t DacOut1[ DAC_BUFF_SIZE ] = {0,};
+uint16_t DacOut2[ DAC_BUFF_SIZE ] = {0,};
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
@@ -114,8 +114,53 @@ void InitDacBuf( void )
   {
     DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
   }
+  
+  /// ShiftDacBuf( DacOut1, 4 );  TODO Testing
 }
-void ShiftDacBuf( int16_t shift ){}
+
+/*
+** Сдвиг буфера ЦАП
+shift = +3
+|1 2 3 4 5 6 7 8 9|
+|7 8 9 1 2 3 4 5 6|789
+*/
+void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
+{
+  if ( fabs(shift) >= DAC_BUFF_SIZE ) return;
+  if ( shift == 0 ) return; 
+  
+  shift = - shift;
+  uint16_t tmp[ DAC_BUFF_SIZE ] = {0,};
+      
+  uint16_t d;
+  
+  if ( shift > 0 )
+  {
+
+    for ( d = 0; d < DAC_BUFF_SIZE - shift; d++ )
+    {
+      if (d < shift) tmp[d] = pBuf[ d ]; 
+      pBuf[ d ] = pBuf[ d + shift ];
+    }  
+    for ( ; d < DAC_BUFF_SIZE; d++ )
+    {
+      pBuf[ d ] = tmp[ d - (DAC_BUFF_SIZE - shift )];
+    }    
+  }
+  else
+  {   
+    for ( d = DAC_BUFF_SIZE - 1; d >= -shift; d-- )
+    {
+      if (d >= DAC_BUFF_SIZE + shift) tmp[ d ] = pBuf[ d ];
+      pBuf[d] = pBuf[d + shift];
+    }
+    for ( d = 0; d < -shift; d++)
+    {
+      pBuf[ d ] = tmp[DAC_BUFF_SIZE +shift + d];
+    }
+  }
+}//ShiftDacBuf()
+
 /**
   * @brief Установить значения коэф.. поумолчанию из набора конфигурационных констант ...  
   * @param  
@@ -246,9 +291,9 @@ void ADC_Process( void )
   
   //*  Fix БАГ: буфер Cur1Buf, Cur2Buf почти пустой - измерения == 0
   if ( fCur1 > 0.0 ) PushFIFO( &Cur1_Fifo, &fCur1 );
-  else AvAdc.Current1 = Cur_1;
+  else AvAdc.Current1 = (uint32_t)floor(Cur_1);
   if ( fCur2 > 0.0 ) PushFIFO( &Cur2_Fifo, &fCur2 );
-  else AvAdc.Current2 = Cur_2;
+  else AvAdc.Current2 = (uint32_t)floor(Cur_2);
   
   if ( FIFO_FREE != Cur1_Fifo.state )
   {

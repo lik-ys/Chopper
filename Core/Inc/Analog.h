@@ -105,6 +105,8 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel );
 void ADC_Process( void );
 
 void InitDacBuf( void );
+void ShiftDacBuf( uint16_t* pBuf, int16_t shift );
+
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла
                        

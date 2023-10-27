@@ -87,10 +87,12 @@ LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
   { 1,  0.0 }                    //  Voltage
 };
 
-
-
 uint16_t DacOut1[ DAC_BUFF_SIZE ] = {0,};
 uint16_t DacOut2[ DAC_BUFF_SIZE ] = {0,};
+uint16_t DacOut1i[ DAC_BUFF_SIZE ] = {0,};
+uint16_t DacOut2i[ DAC_BUFF_SIZE ] = {0,};
+
+DACline_t gDacLine = {0,0};
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
@@ -112,11 +114,9 @@ void InitDacBuf( void )
 {
   for (uint16_t d = 1; d <= DAC_BUFF_SIZE; d++ )
   {
-    DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
+    DacOut1i[ DAC_BUFF_SIZE - d ] = DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2i[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
   }
-  
-  /// ShiftDacBuf( DacOut1, 4 );  TODO Testing
-}
+}//InitDacBuf()
 
 /*
 ** Сдвиг буфера ЦАП
@@ -127,7 +127,10 @@ shift = +3
 void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
 {
   if ( fabs(shift) >= DAC_BUFF_SIZE ) return;
-  if ( shift == 0 ) return; 
+  if ( shift == 0 ) {
+    InitDacBuf();
+    return; 
+  }
   
   shift = - shift;
   uint16_t tmp[ DAC_BUFF_SIZE ] = {0,};
@@ -136,27 +139,26 @@ void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
   
   if ( shift > 0 )
   {
-
     for ( d = 0; d < DAC_BUFF_SIZE - shift; d++ )
     {
-      if (d < shift) tmp[d] = pBuf[ d ]; 
-      pBuf[ d ] = pBuf[ d + shift ];
+      //if (d < shift) tmp[d] = DacOut1i[ d ]; 
+      pBuf[ d ] = DacOut1i[ d + shift ];
     }  
     for ( ; d < DAC_BUFF_SIZE; d++ )
     {
-      pBuf[ d ] = tmp[ d - (DAC_BUFF_SIZE - shift )];
+      pBuf[ d ] = DacOut1i[ d - (DAC_BUFF_SIZE - shift )];
     }    
   }
   else
   {   
     for ( d = DAC_BUFF_SIZE - 1; d >= -shift; d-- )
     {
-      if (d >= DAC_BUFF_SIZE + shift) tmp[ d ] = pBuf[ d ];
-      pBuf[d] = pBuf[d + shift];
+      //if (d >= DAC_BUFF_SIZE + shift) tmp[ d ] = DacOut1i[ d ];
+      pBuf[d] = DacOut1i[d + shift];
     }
     for ( d = 0; d < -shift; d++)
     {
-      pBuf[ d ] = tmp[DAC_BUFF_SIZE +shift + d];
+      pBuf[ d ] = DacOut1i[DAC_BUFF_SIZE +shift + d];
     }
   }
 }//ShiftDacBuf()

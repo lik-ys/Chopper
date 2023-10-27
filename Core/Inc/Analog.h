@@ -84,6 +84,16 @@ typedef struct{
   float min;
   float max;
 } statistics_t;
+
+/*
+** точки линии ЦАП 
+*/
+typedef struct
+{
+  uint16_t first;
+  uint16_t last;  
+}DACline_t;
+
 /*===============================[ EXTERN VAR ]================================*/ 
 extern    float         fVal[ eChanMax ];
 extern    ADC_data_t    ADCdata[ ];
@@ -92,6 +102,9 @@ extern    SumAdc_t      AvAdc  ;
 
 extern uint16_t DacOut1[ ];
 extern uint16_t DacOut2[ ];
+  
+extern DACline_t gDacLine;
+
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 //inline                 // Inline функции (методы класса)
                        

@@ -125,6 +125,7 @@ uint8_t ReadAddres( void )
     if ( stAddr != gAddr ) 
     {
       gState.bit.bChangeAddr = 1;
+      gState.bit.bDac1Shift = 0;
       stAddr = gAddr;
     }else;
     

@@ -128,6 +128,8 @@ typedef struct
   uint16_t bEepromFormat     : 1; // 1- formating OK
   uint16_t bEepromRead       : 1;
   uint16_t bEepromWrite      : 1;
+  uint16_t bDac1Shift        : 1;
+  uint16_t bDac2Shift        : 1;
                              
   uint16_t Error             : 1;
 }StBit_t;

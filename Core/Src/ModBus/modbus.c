@@ -132,6 +132,12 @@ void UpDateWriteRg( eMBReg_t numRg )
       SetMode( eAuto ); 
       gState.bit.bUpdateSet = 1;
       break;
+    case REG_W_FIRST_DAC:
+      gDacLine.first = GetMBRg( REG_W_FIRST_DAC );
+      break;
+    case REG_W_LAST_DAC:
+      gDacLine.last = GetMBRg( REG_W_LAST_DAC );
+      break;
       
     case REG_W_CURRENT0       : ProcessTable[ 0 ] = GetMBRg( REG_W_CURRENT0    ); break;
     case REG_W_CURRENT1       : ProcessTable[ 1 ] = GetMBRg( REG_W_CURRENT1    ); break;

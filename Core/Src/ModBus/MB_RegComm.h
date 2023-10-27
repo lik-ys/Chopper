@@ -74,13 +74,16 @@ typedef enum _MB_REG
   REG_W_TIME4             ,
   REG_W_TIME5             ,
   REG_W_TIME6             ,  
-  REG_W_TIME7             ,
+  REG_W_TIME7             ,//100
   REG_W_TIME8             ,
   REG_W_TIME9             ,
   REG_W_TIME10            ,
-  REG_W_TIME12            ,  
+  REG_W_TIME12            ,//104  
 
-  REG_LAST = REG_W_TIME12 + 40         //
+  REG_W_FIRST_DAC         ,//105 точки начала и конца пилы ЦАП
+  REG_W_LAST_DAC          ,//104
+  
+  REG_LAST = REG_W_LAST_DAC + 40         //
 } eMBReg_t;// _MB_REG
 
 #define REG_HOLDING_NREGS   REG_LAST          // Число регистров МБ

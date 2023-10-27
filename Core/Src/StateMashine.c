@@ -198,6 +198,8 @@ void GetState ( void )
   
   if ( 1 == gState.bit.bChangeAddr ) // todo
   {
+    //InitDacBuf();
+    gState.bit.bChangeAddr = 0;
   }else;  
   
   if ( ( 1 == gState.bit.bUpdatePID_P )|| ( 1 == gState.bit.bUpdatePID_I ) || ( 1 == gState.bit.bUpdatePID_D ) )
@@ -393,7 +395,7 @@ void InitPhase( void )
   float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
   
   int addr = gAddr;
-  if (addr > 3) addr -= 3;
+  if (addr > 3) addr -= 3;  //???
   
   if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
@@ -401,7 +403,12 @@ void InitPhase( void )
       gPh.ph2 = (addr  )* grad30;      
       hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
-      ClrStReg( BIT_ST_ERROR_JMP_CFG );    
+      ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
+      
+      if ( 0 == gState.bit.bDac1Shift ) { 
+        ShiftDacBuf( DacOut1, (gAddr-1)*(DAC_BUFF_SIZE/6) );  
+        gState.bit.bDac1Shift = 1;
+      }
   }else 
   {   // Error Configuration JMP- input
       SetStReg( BIT_ST_ERROR_JMP_CFG );    
@@ -524,6 +531,9 @@ void StopPWM( void )
   RegOnOff( pReg1, _OFF);
   RegOnOff( pReg2, _OFF);
   //HAL_ADC_Stop(&hadc1);
+  
+  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 0);  
+  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_2, DAC_ALIGN_12B_R, 0);   
 }
 
 #define COUNT_COMPARE_ON  2 // число совпадений компаратора, после которого будем выключать ШИМ

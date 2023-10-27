@@ -169,9 +169,7 @@ int main(void)
     /* Start Error */
     Error_Handler();
   }
-   
-  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 4000);  
-  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_2, DAC_ALIGN_12B_R, 2000);                    
+                   
 //  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_1, (uint32_t*)DacOut1, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
 //  {
 //    Error_Handler();
@@ -222,7 +220,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  uint16_t dac = 0;
+
   while ( 1 )
   {
     /* USER CODE END WHILE */

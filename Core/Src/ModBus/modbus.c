@@ -134,9 +134,13 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;
     case REG_W_FIRST_DAC:
       gDacLine.first = GetMBRg( REG_W_FIRST_DAC );
+      if (gDacLine.first > DAC_MAX) gDacLine.first = DAC_MAX;
+      gState.bit.bFirstChange = 1;
       break;
     case REG_W_LAST_DAC:
       gDacLine.last = GetMBRg( REG_W_LAST_DAC );
+      if (gDacLine.last > DAC_MAX)  gDacLine.last = DAC_MAX;
+      gState.bit.bLastChange = 1;
       break;
       
     case REG_W_CURRENT0       : ProcessTable[ 0 ] = GetMBRg( REG_W_CURRENT0    ); break;

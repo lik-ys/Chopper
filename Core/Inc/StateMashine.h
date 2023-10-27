@@ -77,6 +77,8 @@ typedef  enum
   
   ST_OVER_TEMPER,
   
+  ST_CALC_SLOPE,
+  
   ST_ERROR,
   ST_END
 } M_State_t;
@@ -130,6 +132,9 @@ typedef struct
   uint16_t bEepromWrite      : 1;
   uint16_t bDac1Shift        : 1;
   uint16_t bDac2Shift        : 1;
+  uint16_t bFirstChange      : 1;
+  uint16_t bLastChange       : 1;
+  
                              
   uint16_t Error             : 1;
 }StBit_t;

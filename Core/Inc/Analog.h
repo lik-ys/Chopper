@@ -120,6 +120,7 @@ void ADC_Process( void );
 void InitDacBuf( void );
 void ShiftDacBuf( uint16_t* pBuf, int16_t shift );
 
+void CalcSlopeDacBuf( void );
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла
                        

@@ -206,6 +206,11 @@ void GetState ( void )
   {
     gState.bit.bUpdatePID = 1;
   }else;  
+  
+  if (gState.bit.bLastChange || gState.bit.bFirstChange )
+  {
+    gState.st = ST_CALC_SLOPE;    
+  }
 } //GetState();
 
 /**
@@ -322,7 +327,11 @@ void StateMashine( void )
       WR_DEBUG("Error \r\n");
       gState.st = ST_INPUT;
       break;
-      
+    case ST_CALC_SLOPE:
+      CalcSlopeDacBuf( );
+      gState.st = ST_INPUT;
+      gState.bit.bLastChange = gState.bit.bFirstChange = 0;
+      break;      
     default:
       break;
   } // switch(  )   

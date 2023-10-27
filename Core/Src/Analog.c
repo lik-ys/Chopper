@@ -92,7 +92,7 @@ uint16_t DacOut2[ DAC_BUFF_SIZE ] = {0,};
 uint16_t DacOut1i[ DAC_BUFF_SIZE ] = {0,};
 uint16_t DacOut2i[ DAC_BUFF_SIZE ] = {0,};
 
-DACline_t gDacLine = {0,0};
+DACline_t gDacLine = {DAC_MAX,0};
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
@@ -114,10 +114,20 @@ void InitDacBuf( void )
 {
   for (uint16_t d = 1; d <= DAC_BUFF_SIZE; d++ )
   {
-    DacOut1i[ DAC_BUFF_SIZE - d ] = DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2i[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = d * ( DAC_MAX / DAC_BUFF_SIZE );
+    DacOut1i[ DAC_BUFF_SIZE - d ] = DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2i[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = gDacLine.last + d * ((gDacLine.first - gDacLine.last) / DAC_BUFF_SIZE );
   }
 }//InitDacBuf()
 
+/*
+*  заоплнение прямой по двум точкам gDacLine.first, .... gDacLine.last
+*/
+void CalcSlopeDacBuf( void ) 
+{
+  for (uint16_t d = 1; d <= DAC_BUFF_SIZE; d++ )
+  {
+    DacOut1i[ DAC_BUFF_SIZE - d ] = DacOut1[ DAC_BUFF_SIZE - d ] = DacOut2i[ DAC_BUFF_SIZE - d ] = DacOut2[ DAC_BUFF_SIZE - d ] = gDacLine.last + d * ((gDacLine.first - gDacLine.last) / DAC_BUFF_SIZE );
+  }
+}//CalcSlopeDacBuf()
 /*
 ** Сдвиг буфера ЦАП
 shift = +3

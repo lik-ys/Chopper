@@ -212,18 +212,18 @@ void  SetPhase( int16_t phase )
   {
     if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + PH_SHIFT )
     {
-      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data );  
+      hhrtim1.Instance->sTimerxRegs[ 4 ].CMP1xR  = (int)floor( gPh.ph1  + data );  
       
     }else  if ( TIM_PERIOD_B < ( gPh.ph1 + data ) - PH_SHIFT)
     {
-      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
+      hhrtim1.Instance->sTimerxRegs[ 4 ].CMP1xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
     }  
     if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + PH_SHIFT )
     { 
-      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2  + data);
+      hhrtim1.Instance->sTimerxRegs[ 4 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2  + data);
     }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) - PH_SHIFT)
     {
-      hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2 + data) - TIM_PERIOD_B;      
+      hhrtim1.Instance->sTimerxRegs[ 4 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2 + data) - TIM_PERIOD_B;      
     }      
     //mbRegSet.Pwm1 = hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR;
     //mbRegSet.Pwm2 = hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR;

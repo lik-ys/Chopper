@@ -329,6 +329,8 @@ void StateMashine( void )
       break;
     case ST_CALC_SLOPE:
       CalcSlopeDacBuf( );
+      gState.bit.bDac1Shift = 0;
+      InitPhase();
       gState.st = ST_INPUT;
       gState.bit.bLastChange = gState.bit.bFirstChange = 0;
       break;      
@@ -401,7 +403,7 @@ void  getADC( void )
   */
 void InitPhase( void )
 {  
-  float grad30 = TIM_PERIOD_B*(30/360.0);     // 180 TODO test не равномерно распределены импулллльсы
+  float grad30 = TIM_PERIOD_B/(NUMBERS_SWITCH);     // 180 TODO test не равномерно распределены импулллльсы
   
   int addr = gAddr;
   if (addr > 3) addr -= 3;  //???
@@ -415,7 +417,8 @@ void InitPhase( void )
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 
-        ShiftDacBuf( DacOut1, (gAddr-1)*(DAC_BUFF_SIZE/6) );  
+        ShiftDacBuf( DacOut2, -(gAddr)*(DAC_BUFF_SIZE/12)+1 );  
+        ShiftDacBuf( DacOut1, 1 ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 

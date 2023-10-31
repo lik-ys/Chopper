@@ -78,7 +78,7 @@ void Error_Handler(void);
 
 /* Private defines -----------------------------------------------------------*/
 #define MB_TIM_PERIOD_ARR 50
-#define DAC_BUFF_SIZE 66
+#define DAC_BUFF_SIZE 72
 #define MB_BUAD_RATE 57600
 #define TIM_PERIOD_M 6000
 #define TIM_PERIOD_B 12000

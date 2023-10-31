@@ -410,8 +410,8 @@ void InitPhase( void )
   {
       gPh.ph1 = (addr-1)* grad30 + 2;
       gPh.ph2 = (addr  )* grad30;      
-      hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
-      hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
+      //hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
+      //hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 

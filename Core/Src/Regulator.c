@@ -222,12 +222,12 @@ void  SetPhase( int16_t phase )
     }  
     if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + PH_SHIFT )
     { 
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (int)floor( gPh.ph2 + PH_SHIFT);
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + PH_SHIFT  + data);
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (int)floor( gPh.ph2 + 0);
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + 0  + data);
       
     }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) - PH_SHIFT)
     {
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + PH_SHIFT + data) - TIM_PERIOD_B;      
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + 0 + data) - TIM_PERIOD_B;      
     }      
   }else;
   

@@ -195,14 +195,14 @@ int main(void)
 //  {
 //    Error_Handler();
 //  }
-//  if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
-//  {
-//    Error_Handler();
-//  }
-//  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata,  eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
-//  {
-//    Error_Handler();
-//  }   
+  if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
+  {
+    Error_Handler();
+  }
+  if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata,  eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
+  {
+    Error_Handler();
+  }   
 //  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
 //  {
 //    Error_Handler();

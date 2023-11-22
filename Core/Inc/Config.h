@@ -60,7 +60,7 @@
 
 #define SLOPE_THRESHOLD 300 
 
-#define CNT_EVENT_STOP  100000  //   счетчик перегрузки токов
+#define CNT_EVENT_STOP  10000000  //   счетчик перегрузки токов
 
 ///--- MOD Bus -----------------------------------------------------------------
 #define MB_TIME_OUT_NO_FRAME 2000 // sec

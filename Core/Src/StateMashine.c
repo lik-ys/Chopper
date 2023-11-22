@@ -106,7 +106,7 @@ extern DAC_HandleTypeDef hdac1;
 // Все частные функции, используемые в данном исходном файле.
   void  getADC( void );
   void  InitPhase( void );
-  void TestWritePid( void );  
+  void  TestWritePid( void );  
 /** @defgroup 
   * @{
   */ 
@@ -544,8 +544,8 @@ void StopPWM( void )
   RegOnOff( pReg2, _OFF);
   //HAL_ADC_Stop(&hadc1);
   
-  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 0);  
-  HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_2, DAC_ALIGN_12B_R, 0);   
+  ///HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 0);  
+  ///HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_2, DAC_ALIGN_12B_R, 0);   
 }
 
 #define COUNT_COMPARE_ON  2 // число совпадений компаратора, после которого будем выключать ШИМ

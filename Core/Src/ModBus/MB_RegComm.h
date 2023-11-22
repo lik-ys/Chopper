@@ -80,6 +80,9 @@ typedef enum _MB_REG
   REG_W_TIME10            ,
   REG_W_TIME12            ,  
 
+  REG_W_FIRST_DAC,
+  REG_W_LAST_DAC,
+  
   REG_LAST = REG_W_TIME12 + 40         //
 } eMBReg_t;// _MB_REG
 

@@ -50,6 +50,7 @@
 #include    "Regulator.h"  
 #include    "Filters.h"
     
+extern    uint16_t gAddr;
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Âñå ÷àñòíûå #defines è constants äîëæíû áûòü îáúÿâëåíû â äàííîì ğàçäåëå. 
 /*===============================[ PRIVATE TYPES ]=============================*/ 
@@ -212,7 +213,7 @@ LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
 LineFloat_t DefaultLineCoefMeas( NumParams_t  n_param )
 {  
 
-  return DefLineCoefMes[ n_param ]; 
+  return DefLineCoefMes[gAddr-1][ n_param ]; 
 } // DefaultLineCoefMeas()
 
 
@@ -250,7 +251,8 @@ uint16_t  GetAdc( ADC_Channels_t adc_channel )
   */
 float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 {
-  float data  = (( DefLineCoefMes[ Channel ].kp * adc + DefLineCoefMes[ Channel ].b ) );
+  float data  = (( DefLineCoefMes[gAddr-1][ Channel ].kp * adc + DefLineCoefMes[gAddr-1][ Channel ].b ) );
+
 
   if ( 0 > data ) data = 0;
   return data;

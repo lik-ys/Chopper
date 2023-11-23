@@ -352,7 +352,7 @@ void TIM6_DAC1_IRQHandler(void)
 
   /* USER CODE END TIM6_DAC1_IRQn 0 */
   HAL_TIM_IRQHandler(&htim6);
-  ///HAL_DAC_IRQHandler(&hdac1);
+  HAL_DAC_IRQHandler(&hdac1);
   /* USER CODE BEGIN TIM6_DAC1_IRQn 1 */
 
   /* USER CODE END TIM6_DAC1_IRQn 1 */

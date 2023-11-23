@@ -27,7 +27,6 @@
 #include "Analog.h"
 #include "ee.h"
 
-
 // https://github.com/antmicro/ecos-openrisc/blob/master/packages/devs/eth/arm/ks32c5000/current/src/rtl8201.c
 
 /* USER CODE END Includes */
@@ -137,26 +136,6 @@ int main(void)
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
-  //HAL_TIM_Base_Start(&htim7);
-  
-//  if ( HAL_OK != HAL_DACEx_TriangleWaveGenerate(&hdac1, DAC_CHANNEL_1,4090) )
-//  {
-//    Error_Handler();
-//  }
-//  if ( HAL_OK != HAL_DACEx_TriangleWaveGenerate(&hdac1, DAC_CHANNEL_2,2090) )
-//  {
-//    Error_Handler();
-//  }  
-//
-//  if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_1, DAC_ALIGN_12B_R, 4000 ))
-//  {
-//    Error_Handler();
-//  }
-//  if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_2, DAC_ALIGN_12B_R, 3000 ) )
-//  {
-//    Error_Handler();
-//  }
-
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
   if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
@@ -175,26 +154,8 @@ int main(void)
   {
     /* Start Error */
     Error_Handler();
-  }  
-                   
-//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_1, (uint32_t*)DacOut1, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
-//  {
-//    Error_Handler();
-//  } 
-//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
-//  {
-//    Error_Handler();
-//  }  
-//// HardFault !!!!!!!!!!!!!!!!!!!!!!!!!!!!  
-//  if (HAL_OK != HAL_DAC_Start_DMA(&hdac1, DAC_CHANNEL_2, (uint32_t*)DacOut2, DAC_BUFF_SIZE, DAC_ALIGN_12B_R))
-//  {
-//    Error_Handler();
-//  }
-  
-//  if ( HAL_OK != HAL_ADC_Stop( &hadc1 ) )
-//  {
-//    Error_Handler();
-//  }
+  }   
+
   if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
   {
     Error_Handler();
@@ -202,11 +163,7 @@ int main(void)
   if ( HAL_OK != HAL_ADC_Start_DMA( &hadc1, (uint32_t*)ADCdata,  eChanMax*ADC_BUF_LENGHT )) //HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
   {
     Error_Handler();
-  }   
-//  if ( HAL_OK != HAL_ADC_Start_IT( &hadc1 ) )//HAL_ADC_Start(&hadc1) )// HAL_ADC_Start_DMA( &hadc1, (uint32_t*)DataADC, 4))
-//  {
-//    Error_Handler();
-//  }       
+  }         
 //  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
 //  {
 //    Error_Handler();
@@ -233,18 +190,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    StateMashine( );
-    
-//    if ( dac < DAC_BUFF_SIZE ) dac ++;
-//    else dac = 0;
-    
-//    if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_1, DAC_ALIGN_12B_R,DacOut1[dac] ))
-//    {
-//    }
-//    if ( HAL_OK != HAL_DAC_SetValue( &hdac1,DAC_CHANNEL_2, DAC_ALIGN_12B_R,DacOut2[dac] ) )
-//    {
-//    }
-      
+    StateMashine( );   
   }
   /* USER CODE END 3 */
 }
@@ -613,7 +559,6 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
   pTimerCfg.DMASize = DAC_BUFF_SIZE;
-  pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
   pTimerCfg.UpdateTrigger = HRTIM_TIMUPDATETRIGGER_MASTER;
@@ -623,6 +568,7 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac2.Instance->DHR12R1);
+  pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_3;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_D_E_DELAYEDPROTECTION_DISABLED;
   pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_ENABLED;

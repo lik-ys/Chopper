@@ -164,7 +164,7 @@ void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
   }
   
   shift = - shift;
-  uint16_t tmp[ DAC_BUFF_SIZE ] = {0,};
+  //uint16_t tmp[ DAC_BUFF_SIZE ] = {0,};
       
   uint16_t d;
   

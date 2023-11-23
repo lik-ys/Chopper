@@ -36,6 +36,7 @@ extern "C" {
 #include  <math.h>
 #include  "arm_math.h"
 #include  "FifoBuf.h"    //
+#include  "Regulator.h"  
   
 #define  DEBUG_ITM  
   

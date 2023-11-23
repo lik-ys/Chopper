@@ -84,7 +84,7 @@ uint8_t ReadAddres( void )
   static uint8_t bst = 0;
   uint32_t time0, time1;
   
-  static uint16_t  cntManAvto = 0;
+  //static uint16_t  cntManAvto = 0;
   static uint16_t  stAddr = 0;
   
 //  if ( 0 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) 

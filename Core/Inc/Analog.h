@@ -102,7 +102,9 @@ extern    SumAdc_t      AvAdc  ;
 
 extern uint16_t DacOut1[ ];
 extern uint16_t DacOut2[ ];
-  
+extern int16_t Dac1_Shift[];
+extern int16_t Dac2_Shift[];
+
 extern DACline_t gDacLine;
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 

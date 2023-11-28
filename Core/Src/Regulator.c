@@ -187,7 +187,7 @@ void SetCurr( float cur )
   */
 void  SetPhase( int16_t phase )
 {
-  if ( NULL == pReg ) return;
+  ///if ( NULL == pReg ) return;
   
   float   data;
   

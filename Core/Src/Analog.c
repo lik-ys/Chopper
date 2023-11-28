@@ -72,6 +72,10 @@ extern ADC_HandleTypeDef hadc1;
 
 ADC_data_t AdcData;  // todo
 
+// Смещения для ЦАПов
+int16_t Dac1_Shift[NUMBERS_CELLS] = {-3,2,7,14,18,23};
+int16_t Dac2_Shift[NUMBERS_CELLS] = {4,9,14,18,24,28};
+
 static
 LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
  

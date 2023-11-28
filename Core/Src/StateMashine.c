@@ -406,7 +406,7 @@ void InitPhase( void )
   float grad30 = TIM_PERIOD_B/(NUMBERS_SWITCH);     // 180 TODO test не равномерно распределены импулллльсы
   
   int addr = gAddr;
-  if (addr > 3) addr -= 3;  //???
+  //if (addr > 3) addr -= 3;  //???
   
   if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
@@ -417,8 +417,8 @@ void InitPhase( void )
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 
-        ShiftDacBuf( DacOut2, -(gAddr)*(DAC_BUFF_SIZE/12)+1 );  
-        ShiftDacBuf( DacOut1, 1 ); 
+        ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] );  
+        ShiftDacBuf( DacOut2,Dac2_Shift [gAddr-1] ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 
@@ -461,13 +461,14 @@ void StartPWM( void )
   hhrtim1.hdmaMaster->Instance->CNDTR =0;
   hhrtim1.hdmaTimerC->Instance->CNDTR =0;
   hhrtim1.hdmaTimerB->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerE->Instance->CNDTR =0;
   
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );//+ HRTIM_TIMERINDEX_TIMER_C );
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
-  HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
-  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B);  
+  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E); // , HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
+  HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2);  
   
-  if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 + HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
+  if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2)// + HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {
     Error_Handler();

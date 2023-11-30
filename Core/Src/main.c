@@ -72,8 +72,6 @@ UART_HandleTypeDef huart3;
 UART_HandleTypeDef * pMBuart   =  &huart3;
 TIM_HandleTypeDef  * pMBTim    =  &htim6;
 TIM_HandleTypeDef  * pSlopeTim =  &htim3;
-//COMP_HandleTypeDef * pCompCur1     =  &hcomp2;
-//COMP_HandleTypeDef * pCompCur2     =  &hcomp6;
 HRTIM_HandleTypeDef* pHrtim        =  &hhrtim1;
 
 extern uint16_t DataADC[ 4 ];
@@ -140,6 +138,8 @@ int main(void)
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
+  StartPWM();
+  //StopPWM();
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
   if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
@@ -168,15 +168,7 @@ int main(void)
   {
     Error_Handler();
   }         
-//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur1 ))
-//  {
-//    Error_Handler();
-//  }
-//  if ( HAL_OK != HAL_COMP_Start_IT( pCompCur2 ))
-//  {
-//    Error_Handler();
-//  }
-  
+
   if  ( ee_init( ) == false )
   {
     gState.bit.bEepromFormat = ee_format( 0 );

@@ -539,6 +539,10 @@ void StopPWM( void )
   HAL_HRTIM_SimpleBaseStop(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C);
   HAL_HRTIM_SimplePWMStop( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
   
+  hhrtim1.hdmaMaster->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerC->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerB->Instance->CNDTR =0;
+  hhrtim1.hdmaTimerE->Instance->CNDTR =0;
   RegOnOff( pReg,  _OFF);
   RegOnOff( pReg1, _OFF);
   RegOnOff( pReg2, _OFF);

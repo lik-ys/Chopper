@@ -99,12 +99,8 @@ void Error_Handler(void);
 #define KYE_FIX_UST_GPIO_Port GPIOC
 #define KYE_OFF_Pin GPIO_PIN_0
 #define KYE_OFF_GPIO_Port GPIOB
-#define DRV2_FLT3_Pin GPIO_PIN_10
-#define DRV2_FLT3_GPIO_Port GPIOB
 #define Test_Toggle_Pin GPIO_PIN_15
 #define Test_Toggle_GPIO_Port GPIOB
-#define DRV1_FLT2_Pin GPIO_PIN_15
-#define DRV1_FLT2_GPIO_Port GPIOA
 #define LED2_Pin GPIO_PIN_12
 #define LED2_GPIO_Port GPIOC
 #define InPhaseFailure_Pin GPIO_PIN_3

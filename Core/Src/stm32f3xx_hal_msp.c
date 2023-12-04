@@ -377,8 +377,6 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     /* HRTIM1 interrupt Init */
     HAL_NVIC_SetPriority(HRTIM1_Master_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(HRTIM1_Master_IRQn);
-    HAL_NVIC_SetPriority(HRTIM1_TIMB_IRQn, 1, 0);
-    HAL_NVIC_EnableIRQ(HRTIM1_TIMB_IRQn);
     HAL_NVIC_SetPriority(HRTIM1_FLT_IRQn, 2, 1);
     HAL_NVIC_EnableIRQ(HRTIM1_FLT_IRQn);
   /* USER CODE BEGIN HRTIM1_MspInit 1 */

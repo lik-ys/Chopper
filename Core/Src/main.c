@@ -89,6 +89,7 @@ static void MX_TIM1_Init(void);
 static void MX_DAC1_Init(void);
 static void MX_DAC2_Init(void);
 static void MX_HRTIM1_Init(void);
+static void MX_NVIC_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -135,6 +136,9 @@ int main(void)
   MX_DAC1_Init();
   MX_DAC2_Init();
   MX_HRTIM1_Init();
+
+  /* Initialize interrupts */
+  MX_NVIC_Init();
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
@@ -236,6 +240,17 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+  * @brief NVIC Configuration.
+  * @retval None
+  */
+static void MX_NVIC_Init(void)
+{
+  /* HRTIM1_TIMB_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(HRTIM1_TIMB_IRQn, 1, 0);
+  HAL_NVIC_EnableIRQ(HRTIM1_TIMB_IRQn);
 }
 
 /**
@@ -531,6 +546,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
+  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_NONE;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_UPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);

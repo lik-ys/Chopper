@@ -467,12 +467,14 @@ void StartPWM( void )
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E); // , HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
   HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2);  
+  HAL_HRTIM_SimplePWMStart(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1); 
+  HAL_HRTIM_SimplePWMStart(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB2);
   
   if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2)// + HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {
     Error_Handler();
-  }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )//+ HRTIM_TIMERID_TIMER_E )//;// + HRTIM_TIMERID_TIMER_D );
+  }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )//;// + HRTIM_TIMERID_TIMER_D );
             )
   {
     Error_Handler();
@@ -483,10 +485,10 @@ void StartPWM( void )
   {
     Error_Handler();
   } 
-//  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E ))
-//  {
-//    Error_Handler();
-//  }   
+  if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E ))
+  {
+    Error_Handler();
+  }   
   
   if ( eAuto == gManAvt )
   { 
@@ -751,6 +753,7 @@ void HRTIM_FaultProcess( void )
 void HAL_HRTIM_Fault2Callback(HRTIM_HandleTypeDef *hhrtim)
 {  
   FaultDrv();
+  
 }
 
 /*
@@ -766,6 +769,7 @@ void HAL_HRTIM_Fault3Callback(HRTIM_HandleTypeDef *hhrtim)
 void HAL_HRTIM_Compare2EventCallback(HRTIM_HandleTypeDef *hhrtim, uint32_t TimerIdx)
 {
   SetStReg( BIT_ST_EV2_ );
+  ///HAL_HRTIM_WaveformCounterStart_DMA( hhrtim, HRTIM_TIMERID_TIMER_C );
 }
 /*
 *
@@ -814,6 +818,20 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
     if ( gState.cntExtIrq0 + gState.cntExtIrq1 > CNT_EVENT_STOP )
       StopPWM();
 }  // HAL_GPIO_EXTI_Callback()
+
+
+void HAL_HRTIM_Output1ResetCallback( HRTIM_HandleTypeDef *hhrtim,uint32_t TimerIdx)
+{
+  //if (*hhrtim == (HRTIM_HandleTypeDef*)HRTIM_TIMERID_TIMER_B)   {
+    HAL_HRTIM_WaveformCounterStop_DMA( hhrtim, HRTIM_TIMERID_TIMER_C );  
+  //}
+}
+void HAL_HRTIM_Output2ResetCallback( HRTIM_HandleTypeDef *hhrtim,uint32_t TimerIdx)
+{
+  //if (hhrtim == HRTIM_TIMERID_TIMER_B)   {
+    HAL_HRTIM_WaveformCounterStop_DMA( hhrtim, HRTIM_TIMERID_MASTER);  
+  //}
+}
 /**
   * @}
   */

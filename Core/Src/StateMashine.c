@@ -445,31 +445,44 @@ void StartPWM( void )
     StopPWM();
     InitPhase();
     return;
-  }
-  
+  }  
   data = 2*data;
 
-//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
-//  {
-//    Error_Handler();
-//  }
-//  
-//  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
-//  {
-//    Error_Handler();
-//  }  
-  hhrtim1.hdmaMaster->Instance->CNDTR =0;
-  hhrtim1.hdmaTimerC->Instance->CNDTR =0;
-  hhrtim1.hdmaTimerB->Instance->CNDTR =0;
-  hhrtim1.hdmaTimerE->Instance->CNDTR =0;
+  hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_MASTER ].CNTxR = 0;
+  hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CNTxR = 0;
+  hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_E].CNTxR = 0;
+  hhrtim1.Instance->sMasterRegs.MCNTR = 0;
+  //hhrtim1.Instance->sCommonRegs..MCNTR = 0;
+     
+  hhrtim1.hdmaMaster->Instance->CNDTR = 0;
+  hhrtim1.hdmaTimerC->Instance->CNDTR = 0;
+  hhrtim1.hdmaTimerB->Instance->CNDTR = 0;
+  hhrtim1.hdmaTimerE->Instance->CNDTR = 0;
   
-  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER );//+ HRTIM_TIMERINDEX_TIMER_C );
-  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C);  
-  HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E); // , HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2);
-  HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2);  
-  HAL_HRTIM_SimplePWMStart(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1); 
-  HAL_HRTIM_SimplePWMStart(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB2);
-  
+  if ( HAL_OK !=   HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_MASTER ))
+  {
+    Error_Handler();    
+  }
+  if ( HAL_OK != HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_C))
+  {
+    Error_Handler();    
+  }
+  if ( HAL_OK != HAL_HRTIM_SimpleBaseStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_E) )
+  {
+    Error_Handler();    
+  }
+  if ( HAL_OK != HAL_HRTIM_SimplePWMStart( &hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2))
+  {
+    Error_Handler();    
+  }
+  if ( HAL_OK !=  HAL_HRTIM_SimplePWMStart_IT(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB1))
+  {
+    Error_Handler();
+  }  
+  if ( HAL_OK != HAL_HRTIM_SimplePWMStart_IT(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, HRTIM_OUTPUT_TB2))
+  {
+    Error_Handler();
+  }  
   if ( HAL_OK != HAL_HRTIM_WaveformOutputStart( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2)// + HRTIM_OUTPUT_TE1 + HRTIM_OUTPUT_TE2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
       )
   {
@@ -480,6 +493,8 @@ void StartPWM( void )
     Error_Handler();
   }
   else SetStReg( BIT_ST_UNIT_ON_OFF ); 
+  
+  // todo HAL_HRTIM_SimplePWMStart_DMA()
   
   if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
   {

@@ -512,7 +512,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
+  pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MCMP1;
   pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MUPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
@@ -546,7 +546,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_RST1|HRTIM_TIM_IT_RST2;
+  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_RST1;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_NONE;
   pTimerCfg.DMASrcAddress = 0x0000;
   pTimerCfg.DMADstAddress = 0x0000;
@@ -579,7 +579,6 @@ static void MX_HRTIM1_Init(void)
   }
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac2.Instance->DHR12R1);
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_3;
-  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_D_E_DELAYEDPROTECTION_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, &pTimerCfg) != HAL_OK)
   {

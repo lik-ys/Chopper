@@ -142,7 +142,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
-  StartPWM();
+  //StartPWM();
   //StopPWM();
   
 //  /*##-4- Enable DAC Channel1 ################################################*/
@@ -502,7 +502,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.ResetOnSync = HRTIM_SYNCRESET_ENABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
-  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
   pTimerCfg.BurstMode = HRTIM_TIMERBURSTMODE_MAINTAINCLOCK;
   pTimerCfg.RepetitionUpdate = HRTIM_UPDATEONREPETITION_ENABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_MASTER, &pTimerCfg) != HAL_OK)
@@ -533,7 +533,6 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASize = 0x1;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_NONE;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;
-  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
   pTimerCfg.FaultEnable = HRTIM_TIMFAULTENABLE_NONE;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READWRITE;
@@ -560,6 +559,7 @@ static void MX_HRTIM1_Init(void)
   }
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac2.Instance->DHR12R1);
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_3;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_D_E_DELAYEDPROTECTION_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, &pTimerCfg) != HAL_OK)
   {

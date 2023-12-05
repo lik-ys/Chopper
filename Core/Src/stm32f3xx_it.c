@@ -238,7 +238,7 @@ void SysTick_Handler(void)
 void DMA1_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
-///  cntAdcDma++;    gState.bit.Adc = 1;
+ //// cntAdcDma++;    gState.bit.Adc = 1;
 //  if (cntAdcDma % 2 ) HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );//led_togle
 //  else HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
   /* USER CODE END DMA1_Channel1_IRQn 0 */
@@ -261,6 +261,7 @@ void DMA1_Channel2_IRQHandler(void)
   
   /* USER CODE END DMA1_Channel2_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_m);
+  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
   /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
 
   /* USER CODE END DMA1_Channel2_IRQn 1 */

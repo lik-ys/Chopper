@@ -333,7 +333,7 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
     hdma_hrtim1_m.Init.MemInc = DMA_MINC_ENABLE;
     hdma_hrtim1_m.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
     hdma_hrtim1_m.Init.MemDataAlignment = DMA_MDATAALIGN_HALFWORD;
-    hdma_hrtim1_m.Init.Mode = DMA_CIRCULAR;
+    hdma_hrtim1_m.Init.Mode = DMA_NORMAL;///DMA_CIRCULAR;
     hdma_hrtim1_m.Init.Priority = DMA_PRIORITY_HIGH;
     if (HAL_DMA_Init(&hdma_hrtim1_m) != HAL_OK)
     {

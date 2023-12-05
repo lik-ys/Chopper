@@ -474,7 +474,7 @@ void StartPWM( void )
       )
   {
     Error_Handler();
-  }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )//;// + HRTIM_TIMERID_TIMER_D );
+  }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )
             )
   {
     Error_Handler();

@@ -72,7 +72,7 @@ UART_HandleTypeDef huart3;
 UART_HandleTypeDef * pMBuart   =  &huart3;
 TIM_HandleTypeDef  * pMBTim    =  &htim6;
 TIM_HandleTypeDef  * pSlopeTim =  &htim3;
-HRTIM_HandleTypeDef* pHrtim        =  &hhrtim1;
+HRTIM_HandleTypeDef* pHrtim    =  &hhrtim1;
 
 extern uint16_t DataADC[ 4 ];
 /* USER CODE END PV */
@@ -96,7 +96,11 @@ static void MX_NVIC_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void Init(void)
+{
+  HAL_NVIC_SystemReset();
+  //MX_TIM6_Init();  MX_DAC1_Init();MX_DAC1_Init();   MX_HRTIM1_Init();  MX_DMA_Init();
+}
 /* USER CODE END 0 */
 
 /**
@@ -144,25 +148,7 @@ int main(void)
   InitDacBuf();
   //StartPWM();
   //StopPWM();
-  
-//  /*##-4- Enable DAC Channel1 ################################################*/
-  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)
-  {
-    /* Start Error */
-    Error_Handler();
-  }
-  /*##-4- Enable DAC Channel1 ################################################*/
-  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
-  {
-    /* Start Error */
-    Error_Handler();
-  }
-  
-  if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) != HAL_OK)
-  {
-    /* Start Error */
-    Error_Handler();
-  }   
+  StartDAC();
 
   if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
   {
@@ -512,7 +498,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MCMP1;
+  pTimerCfg.InterruptRequests = HRTIM_MASTER_IT_MUPD;
   pTimerCfg.DMARequests = HRTIM_MASTER_DMA_MUPD;
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
@@ -546,7 +532,7 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_RST1;
+  pTimerCfg.InterruptRequests = HRTIM_TIM_IT_RST1|HRTIM_TIM_IT_RST2;
   pTimerCfg.DMARequests = HRTIM_TIM_DMA_NONE;
   pTimerCfg.DMASrcAddress = 0x0000;
   pTimerCfg.DMADstAddress = 0x0000;
@@ -572,12 +558,13 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASize = DAC_BUFF_SIZE;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
-  pTimerCfg.UpdateTrigger = HRTIM_TIMUPDATETRIGGER_MASTER;
+  pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimerCfg) != HAL_OK)
   {
     Error_Handler();
   }
-  pTimerCfg.DMADstAddress = (uint32_t)(&hdac2.Instance->DHR12R1);
+  pTimerCfg.DMASrcAddress = (uint32_t)DacOut1;
+  pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_D_E_DELAYEDPROTECTION_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, &pTimerCfg) != HAL_OK)

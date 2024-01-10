@@ -54,6 +54,8 @@ extern TIM_HandleTypeDef  * pSlopeTim;
 //extern COMP_HandleTypeDef * pCompCur1;
 //extern COMP_HandleTypeDef * pCompCur2;
 extern HRTIM_HandleTypeDef* pHrtim;
+extern DAC_HandleTypeDef hdac1;
+extern DAC_HandleTypeDef hdac2;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
@@ -63,7 +65,7 @@ extern HRTIM_HandleTypeDef* pHrtim;
 
 /* Exported macro ------------------------------------------------------------*/
 /* USER CODE BEGIN EM */
-
+void Init(void);
 /* USER CODE END EM */
 
 void HAL_HRTIM_MspPostInit(HRTIM_HandleTypeDef *hhrtim);

@@ -262,7 +262,9 @@ void DMA1_Channel2_IRQHandler(void)
   /* USER CODE END DMA1_Channel2_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_m);
   /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
-
+  //HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
+  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
+  //HAL_HRTIM_SimpleBaseStart_DMA();
   /* USER CODE END DMA1_Channel2_IRQn 1 */
 }
 
@@ -280,7 +282,7 @@ void DMA1_Channel5_IRQHandler(void)
   /* USER CODE END DMA1_Channel5_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_c);
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
-
+  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C );
   /* USER CODE END DMA1_Channel5_IRQn 1 */
 }
 
@@ -294,7 +296,7 @@ void DMA1_Channel7_IRQHandler(void)
   /* USER CODE END DMA1_Channel7_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_e);
   /* USER CODE BEGIN DMA1_Channel7_IRQn 1 */
-
+  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_E );
   /* USER CODE END DMA1_Channel7_IRQn 1 */
 }
 
@@ -368,11 +370,7 @@ void HRTIM1_Master_IRQHandler(void)
   /* USER CODE END HRTIM1_Master_IRQn 0 */
   HAL_HRTIM_IRQHandler(&hhrtim1,HRTIM_TIMERINDEX_MASTER);
   /* USER CODE BEGIN HRTIM1_Master_IRQn 1 */
-  __HAL_DMA_DISABLE( &hdma_hrtim1_m ); 
-  hdma_hrtim1_m.Instance->CNDTR = 0;
-  hdma_hrtim1_c.Instance->CNDTR = 0;
-  hdma_hrtim1_e.Instance->CNDTR = 0;
-  __HAL_DMA_ENABLE ( &hdma_hrtim1_m );
+
   /* USER CODE END HRTIM1_Master_IRQn 1 */
 }
 
@@ -386,20 +384,7 @@ void HRTIM1_TIMB_IRQHandler(void)
   /* USER CODE END HRTIM1_TIMB_IRQn 0 */
   HAL_HRTIM_IRQHandler(&hhrtim1,HRTIM_TIMERINDEX_TIMER_B);
   /* USER CODE BEGIN HRTIM1_TIMB_IRQn 1 */
-  __HAL_DMA_DISABLE( &hdma_hrtim1_m ); 
-  hdma_hrtim1_m.Instance->CNDTR = 0;
-  hdma_hrtim1_c.Instance->CNDTR = 0;
-  hdma_hrtim1_e.Instance->CNDTR = 0;
-  __HAL_DMA_ENABLE ( &hdma_hrtim1_m );  
-  //HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
-//__HAL_HRTIM_TIMER_DISABLE_DMA(&hhrtim1,
-//                                      HRTIM_TIMERID_MASTER,
-//                                      hhrtim1.TimerParam[HRTIM_TIMERID_MASTER].DMARequests); 
 
-//__HAL_HRTIM_TIMER_ENABLE_DMA(&hhrtim1,
-//                                      HRTIM_TIMERID_MASTER,
-//                                      hhrtim1.TimerParam[HRTIM_TIMERID_MASTER].DMARequests);  
-//HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
   /* USER CODE END HRTIM1_TIMB_IRQn 1 */
 }
 

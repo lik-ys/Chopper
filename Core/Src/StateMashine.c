@@ -69,7 +69,7 @@
 #include    "ee.h"
 #include    "PID\pid.h"
     
-extern DAC_HandleTypeDef hdac1;
+
 /*===============================[ PRIVATE CONSTANTS ]=========================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
 /*===============================[ PRIVATE TYPES ]=============================*/ 
@@ -98,6 +98,7 @@ extern DAC_HandleTypeDef hdac1;
   extern uint16_t DataADC[ 4 ];
   extern float error;
   extern ADC_HandleTypeDef hadc1;
+
   extern uint16_t gAddr;
   
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
@@ -427,11 +428,60 @@ void InitPhase( void )
   }  
 }//InitPhase()
 
+void StartDAC(void)
+{
+  HAL_DAC_Init(&hdac1);
+  HAL_DAC_Init(&hdac2);  
+  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)   //   при HAL_DAC_Start_DMA() -  HardFault() !!!
+  {
+    /* Start Error */
+    Error_Handler();
+  }
+  /*##-4- Enable DAC Channel1 ################################################*/
+  if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }
+  
+  if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }     
+}
+
+void StopDAC(void)
+{
+  if (HAL_DAC_Stop(&hdac1, DAC_CHANNEL_1) != HAL_OK)   //   при HAL_DAC_Start_DMA() -  HardFault() !!!
+  {
+    /* Start Error */
+    Error_Handler();
+  }
+  /*##-4- Enable DAC Channel1 ################################################*/
+  if (HAL_DAC_Stop(&hdac1, DAC_CHANNEL_2) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }
+  
+  if (HAL_DAC_Stop(&hdac2, DAC_CHANNEL_1) != HAL_OK)
+  {
+    /* Start Error */
+    Error_Handler();
+  }   
+
+  HAL_DAC_DeInit(&hdac1);
+  HAL_DAC_DeInit(&hdac2);
+  Init();
+}
+
 /*
 *
 */
 void StartPWM( void )
 {
+  StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
   mbRegStatus.status.on_off = 1;
@@ -524,6 +574,7 @@ void StopPWM( void )
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  
   //ClrInputFault();
+  StopDAC();
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ){ 
     if ( HAL_OK != HAL_HRTIM_WaveformOutputStop( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
         )

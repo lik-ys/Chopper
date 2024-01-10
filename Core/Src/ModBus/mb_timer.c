@@ -74,6 +74,7 @@ void vMBPortTimersEnable( void )    /* TIM_MOD_BUS enable counter */
 
 void vMBPortTimersDisable( void )   /* TIM_MOD_BUS enable counter */
 {  
+   __HAL_TIM_CLEAR_FLAG(pMBTim, TIM_FLAG_UPDATE);
   HAL_TIM_Base_Stop_IT( pMBTim );
 }
 

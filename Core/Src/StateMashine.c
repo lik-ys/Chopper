@@ -431,7 +431,7 @@ void InitPhase( void )
 void StartDAC(void)
 {
   HAL_DAC_Init(&hdac1);
-  HAL_DAC_Init(&hdac2);  
+
   if (HAL_DAC_Start(&hdac1, DAC_CHANNEL_1) != HAL_OK)   //   при HAL_DAC_Start_DMA() -  HardFault() !!!
   {
     /* Start Error */
@@ -444,11 +444,7 @@ void StartDAC(void)
     Error_Handler();
   }
   
-  if (HAL_DAC_Start(&hdac2, DAC_CHANNEL_1) != HAL_OK)
-  {
-    /* Start Error */
-    Error_Handler();
-  }     
+     
 }
 
 void StopDAC(void)
@@ -464,15 +460,9 @@ void StopDAC(void)
     /* Start Error */
     Error_Handler();
   }
-  
-  if (HAL_DAC_Stop(&hdac2, DAC_CHANNEL_1) != HAL_OK)
-  {
-    /* Start Error */
-    Error_Handler();
-  }   
 
   HAL_DAC_DeInit(&hdac1);
-  HAL_DAC_DeInit(&hdac2);
+
   Init();
 }
 
@@ -498,7 +488,7 @@ void StartPWM( void )
   }  
   data = 2*data;
 
-  hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_MASTER ].CNTxR = 0;
+  //hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_MASTER ].CNTxR = 0;
   hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CNTxR = 0;
   hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_E].CNTxR = 0;
   hhrtim1.Instance->sMasterRegs.MCNTR = 0;
@@ -564,7 +554,7 @@ void StartPWM( void )
     RegOnOff(pReg2, _OFF );
   }
   //HAL_ADC_Start(&hadc1);
-}
+} // StartPWM();
 /*
 *
 */

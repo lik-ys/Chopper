@@ -61,7 +61,6 @@
 /* External variables --------------------------------------------------------*/
 extern DMA_HandleTypeDef hdma_adc1;
 extern DAC_HandleTypeDef hdac1;
-extern DMA_HandleTypeDef hdma_hrtim1_m;
 extern DMA_HandleTypeDef hdma_hrtim1_c;
 extern DMA_HandleTypeDef hdma_hrtim1_e;
 extern HRTIM_HandleTypeDef hhrtim1;
@@ -246,26 +245,6 @@ void DMA1_Channel1_IRQHandler(void)
   /* USER CODE BEGIN DMA1_Channel1_IRQn 1 */
 
   /* USER CODE END DMA1_Channel1_IRQn 1 */
-}
-
-/**
-  * @brief This function handles DMA1 channel2 global interrupt.
-  */
-void DMA1_Channel2_IRQHandler(void)
-{
-  /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
-//  static uint8_t bs = 0;
-//  if ( bs ) HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_RESET ); 
-//  else      HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_SET ); 
-//  bs ^= 1;
-  
-  /* USER CODE END DMA1_Channel2_IRQn 0 */
-  HAL_DMA_IRQHandler(&hdma_hrtim1_m);
-  /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
-  //HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
-  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
-  //HAL_HRTIM_SimpleBaseStart_DMA();
-  /* USER CODE END DMA1_Channel2_IRQn 1 */
 }
 
 /**

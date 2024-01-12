@@ -61,6 +61,7 @@
 /* External variables --------------------------------------------------------*/
 extern DMA_HandleTypeDef hdma_adc1;
 extern DAC_HandleTypeDef hdac1;
+extern DMA_HandleTypeDef hdma_hrtim1_m;
 extern DMA_HandleTypeDef hdma_hrtim1_c;
 extern DMA_HandleTypeDef hdma_hrtim1_e;
 extern HRTIM_HandleTypeDef hhrtim1;
@@ -232,6 +233,19 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /**
+  * @brief This function handles RCC global interrupt.
+  */
+void RCC_IRQHandler(void)
+{
+  /* USER CODE BEGIN RCC_IRQn 0 */
+
+  /* USER CODE END RCC_IRQn 0 */
+  /* USER CODE BEGIN RCC_IRQn 1 */
+
+  /* USER CODE END RCC_IRQn 1 */
+}
+
+/**
   * @brief This function handles DMA1 channel1 global interrupt.
   */
 void DMA1_Channel1_IRQHandler(void)
@@ -248,16 +262,46 @@ void DMA1_Channel1_IRQHandler(void)
 }
 
 /**
+  * @brief This function handles DMA1 channel2 global interrupt.
+  */
+void DMA1_Channel2_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
+  static uint8_t bs = 0;
+  if ( 1 == bs )
+  {
+    HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_RESET ); 
+    bs = 0;
+  }
+  else{
+    HAL_GPIO_WritePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin, GPIO_PIN_SET ); 
+    bs = 1;
+  }
+  
+  /* USER CODE END DMA1_Channel2_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_hrtim1_m);
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
+  //HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
+  HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
+  //HAL_HRTIM_SimpleBaseStart_DMA();
+  /* USER CODE END DMA1_Channel2_IRQn 1 */
+}
+
+/**
   * @brief This function handles DMA1 channel5 global interrupt.
   */
 void DMA1_Channel5_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel5_IRQn 0 */
-//  static uint8_t bs = 0;
-//  if ( bs ) HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET ); 
-//  else      HAL_GPIO_WritePin( LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET ); 
-//  bs ^=1; 
-
+  static uint8_t bs = 0;
+  if ( 1 == bs ){
+    HAL_GPIO_WritePin( Test_Toggle0_GPIO_Port, Test_Toggle0_Pin, GPIO_PIN_RESET ); 
+    bs = 0;
+  }
+  else{
+    HAL_GPIO_WritePin( Test_Toggle0_GPIO_Port, Test_Toggle0_Pin, GPIO_PIN_SET ); 
+    bs = 1; 
+  }       
   /* USER CODE END DMA1_Channel5_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_c);
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
@@ -271,7 +315,15 @@ void DMA1_Channel5_IRQHandler(void)
 void DMA1_Channel7_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel7_IRQn 0 */
-
+  static uint8_t bs = 0;
+  if ( 1 == bs ) {
+    HAL_GPIO_WritePin( Test_Toggle1_GPIO_Port, Test_Toggle1_Pin, GPIO_PIN_RESET ); 
+    bs = 0;
+  }
+  else{
+    HAL_GPIO_WritePin( Test_Toggle1_GPIO_Port, Test_Toggle1_Pin, GPIO_PIN_SET ); 
+    bs = 1;
+  }  
   /* USER CODE END DMA1_Channel7_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_e);
   /* USER CODE BEGIN DMA1_Channel7_IRQn 1 */
@@ -351,20 +403,6 @@ void HRTIM1_Master_IRQHandler(void)
   /* USER CODE BEGIN HRTIM1_Master_IRQn 1 */
 
   /* USER CODE END HRTIM1_Master_IRQn 1 */
-}
-
-/**
-  * @brief This function handles HRTIM timer B global interrupt.
-  */
-void HRTIM1_TIMB_IRQHandler(void)
-{
-  /* USER CODE BEGIN HRTIM1_TIMB_IRQn 0 */
-
-  /* USER CODE END HRTIM1_TIMB_IRQn 0 */
-  HAL_HRTIM_IRQHandler(&hhrtim1,HRTIM_TIMERINDEX_TIMER_B);
-  /* USER CODE BEGIN HRTIM1_TIMB_IRQn 1 */
-
-  /* USER CODE END HRTIM1_TIMB_IRQn 1 */
 }
 
 /**

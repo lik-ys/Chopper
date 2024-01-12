@@ -273,7 +273,7 @@ void StateMashine( void )
     case ST_ADC:
       if ( eManual == gManAvt )  
       { 
-        gState.st =  ST_SET_PHASE;  // RegOnOff( pReg, 0 );  
+        if (gState.bit.bSetPwm1 ) gState.st =  ST_SET_PHASE;  // RegOnOff( pReg, 0 );  
         RegOnOff( pReg1, 0 );  RegOnOff( pReg2, 0 );
         break;
       }
@@ -304,7 +304,10 @@ void StateMashine( void )
     case ST_SET_PHASE:
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
+      {
         SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+        gState.bit.bSetPwm1 = 0;
+      }
       break;      
       
     case ST_HIGHT_PROCESS:
@@ -527,13 +530,14 @@ void StartPWM( void )
       )
   {
     Error_Handler();
-  }else if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )
-            )
-  {
-    Error_Handler();
-  }
-  else SetStReg( BIT_ST_UNIT_ON_OFF ); 
-  
+  }else 
+//    if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_MASTER )
+//            )
+//  {
+//    Error_Handler();
+//  }
+//  else SetStReg( BIT_ST_UNIT_ON_OFF ); 
+;
   // todo HAL_HRTIM_SimplePWMStart_DMA()
   
   if ( HAL_OK != HAL_HRTIM_WaveformCounterStart_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
@@ -825,7 +829,7 @@ void HAL_HRTIM_Fault3Callback(HRTIM_HandleTypeDef *hhrtim)
 void HAL_HRTIM_Compare2EventCallback(HRTIM_HandleTypeDef *hhrtim, uint32_t TimerIdx)
 {
   SetStReg( BIT_ST_EV2_ );
-  ///HAL_HRTIM_WaveformCounterStart_DMA( hhrtim, HRTIM_TIMERID_TIMER_C );
+  HAL_HRTIM_WaveformCounterStart_DMA( hhrtim, HRTIM_TIMERID_TIMER_C );
 }
 /*
 *

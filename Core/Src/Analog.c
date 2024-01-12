@@ -73,8 +73,8 @@ extern ADC_HandleTypeDef hadc1;
 ADC_data_t AdcData;  // todo
 
 // Смещения для ЦАПов
-int16_t Dac1_Shift[NUMBERS_CELLS] = {-3,2,7,14,18,23};
-int16_t Dac2_Shift[NUMBERS_CELLS] = {4,9,14,18,24,28};
+int16_t Dac1_Shift[NUMBERS_CELLS] = {-12,-6, 0, 14,18,23};
+int16_t Dac2_Shift[NUMBERS_CELLS] = {-12, 0, 0, 18,24,28};
 
 static
 LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
@@ -162,10 +162,8 @@ shift = +3
 void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
 {
   if ( fabs(shift) >= DAC_BUFF_SIZE ) return;
-  if ( shift == 0 ) {
-    InitDacBuf();
-    return; 
-  }
+  
+  if ( 0 == shift ) return;
   
   shift = - shift;
   //uint16_t tmp[ DAC_BUFF_SIZE ] = {0,};

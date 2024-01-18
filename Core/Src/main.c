@@ -423,8 +423,8 @@ static void MX_HRTIM1_Init(void)
 
   /* USER CODE END HRTIM1_Init 1 */
   hhrtim1.Instance = HRTIM1;
-  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_FLT2|HRTIM_IT_FLT3
-                              |HRTIM_IT_SYSFLT|HRTIM_IT_DLLRDY;
+  hhrtim1.Init.HRTIMInterruptResquests = //HRTIM_IT_FLT2|HRTIM_IT_FLT3
+                              HRTIM_IT_SYSFLT|HRTIM_IT_DLLRDY;
   hhrtim1.Init.SyncOptions = HRTIM_SYNCOPTION_SLAVE;
   hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_EXTERNALEVENT;
   if (HAL_HRTIM_Init(&hhrtim1) != HAL_OK)
@@ -539,6 +539,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASize = DAC_BUFF_SIZE;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
+  pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_UPDATE;
   pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimerCfg) != HAL_OK)
   {
@@ -548,6 +549,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R1);
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_2;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_D_E_DELAYEDPROTECTION_DISABLED;
+  pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_NONE;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, &pTimerCfg) != HAL_OK)
   {
     Error_Handler();
@@ -566,11 +568,6 @@ static void MX_HRTIM1_Init(void)
     Error_Handler();
   }
   pCompareCfg.CompareValue = TIM_PERIOD_M/8;
-
-  if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, HRTIM_COMPAREUNIT_2, &pCompareCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
 
   if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_COMPAREUNIT_2, &pCompareCfg) != HAL_OK)
   {
@@ -630,15 +627,11 @@ static void MX_HRTIM1_Init(void)
   {
     Error_Handler();
   }
-  pCompareCfg.CompareValue = TIM_PERIOD_M/5;
-  if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, HRTIM_COMPAREUNIT_1, &pCompareCfg) != HAL_OK)
-  {
-    Error_Handler();
-  }
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
   }
+  pCompareCfg.CompareValue = TIM_PERIOD_M/5;
   if (HAL_HRTIM_WaveformCompareConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_E, HRTIM_COMPAREUNIT_1, &pCompareCfg) != HAL_OK)
   {
     Error_Handler();

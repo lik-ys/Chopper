@@ -282,7 +282,7 @@ void DMA1_Channel2_IRQHandler(void)
   HAL_DMA_IRQHandler(&hdma_hrtim1_m);
   /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
   //HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_MASTER );
-  HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_MASTER );
+  HAL_HRTIM_WaveformCounterStart_IT(&hhrtim1, HRTIM_TIMERID_MASTER );
   //HAL_HRTIM_SimpleBaseStart_DMA();
   /* USER CODE END DMA1_Channel2_IRQn 1 */
 }
@@ -302,10 +302,13 @@ void DMA1_Channel5_IRQHandler(void)
     HAL_GPIO_WritePin( Test_Toggle0_GPIO_Port, Test_Toggle0_Pin, GPIO_PIN_SET ); 
     bs = 1; 
   }       
+  
+  //hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CNTxR = 0;
+  hhrtim1.hdmaTimerE->Instance->CNDTR = 0;  
   /* USER CODE END DMA1_Channel5_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_c);
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
-  HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_C );
+  //HAL_HRTIM_WaveformCounterStart_IT(&hhrtim1, HRTIM_TIMERID_TIMER_C );
   /* USER CODE END DMA1_Channel5_IRQn 1 */
 }
 
@@ -324,10 +327,12 @@ void DMA1_Channel7_IRQHandler(void)
     HAL_GPIO_WritePin( Test_Toggle1_GPIO_Port, Test_Toggle1_Pin, GPIO_PIN_SET ); 
     bs = 1;
   }  
+  //hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_E].CNTxR = 0;
+  hhrtim1.hdmaTimerE->Instance->CNDTR = 0;
   /* USER CODE END DMA1_Channel7_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_hrtim1_e);
   /* USER CODE BEGIN DMA1_Channel7_IRQn 1 */
-  HAL_HRTIM_WaveformCounterStart(&hhrtim1, HRTIM_TIMERID_TIMER_E );
+  HAL_HRTIM_WaveformCounterStart_IT(&hhrtim1, HRTIM_TIMERID_TIMER_E );
   /* USER CODE END DMA1_Channel7_IRQn 1 */
 }
 

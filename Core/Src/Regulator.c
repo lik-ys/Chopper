@@ -106,7 +106,8 @@ void InitReg( void )
   pReg2->dState = 0;  pReg2->iState = 0; 
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
-  pReg->pwm_max = 0; pReg1->pwm_max = 0; pReg2->pwm_max = 0;
+  pReg->pwm_max = 100 - PH_SHIFT;  pReg1->pwm_max = 100 - PH_SHIFT;  pReg2->pwm_max = 100 - PH_SHIFT;
+  pReg->pwm_min = PH_SHIFT;   pReg1->pwm_min = PH_SHIFT;   pReg2->pwm_min = 1;  
 //  
 //  if ( EE_LastAddr >  sizeof( CoefPID) )
 //  {
@@ -183,7 +184,8 @@ void SetCurr( float cur )
 /**
   * @brief сдвиг фазы 
   * @param  phase from 0 to ADC_MAX
-  * @retval	  
+  * @retval	 
+BUG : Ошибка формирования ШИМ на 5 ячейки 
   */
 void  SetPhase( int16_t phase )
 {
@@ -212,22 +214,23 @@ void  SetPhase( int16_t phase )
   {
     if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + PH_SHIFT )
     {
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (int)floor( gPh.ph1 ); 
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (int)floor( gPh.ph1  + data ); 
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (uint16_t)floor( gPh.ph1 ); 
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (uint16_t)floor( gPh.ph1  + data ); 
       
     }else  if ( TIM_PERIOD_B < ( gPh.ph1 + data ) - PH_SHIFT)
     {
-      //hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (uint16_t)floor( gPh.ph1 ); 
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (uint16_t)floor( fabs(gPh.ph1 + data - TIM_PERIOD_B)); 
     }  
     if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + PH_SHIFT )
     { 
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (int)floor( gPh.ph2 + 0);
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + 0  + data);
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (uint16_t)floor( gPh.ph2 );
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (uint16_t)floor( gPh.ph2  + data);
       
     }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) - PH_SHIFT)
     {
-      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (int)floor( gPh.ph2 + 0 + data) - TIM_PERIOD_B;      
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (uint16_t)floor( gPh.ph2 );
+      hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (uint16_t)floor( fabs(gPh.ph2 + data - TIM_PERIOD_B));      
     }      
   }else;
   

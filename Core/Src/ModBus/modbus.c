@@ -122,6 +122,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       mbRegSet.Pwm1 = GetMBRg( REG_W_SET_OUT_PWM );
       //pReg->pwm = mbRegSet.Pwm1;
       if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm1)  mbRegSet.Pwm1 = pReg->pwm_max;
+      if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm1)  mbRegSet.Pwm1 = pReg->pwm_min;
       gState.bit.bSetPwm1 = 1;
       gState.bit.bUpdateSet = 1;
       break;

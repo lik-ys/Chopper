@@ -71,7 +71,8 @@ static struct
   uint16_t rx_init;
   uint16_t timExp;
   uint16_t tx;  
-} Cnt = {0,0,0,0,0};
+  uint16_t init;
+} Cnt = {0,0,0,0,0,0};
 /*
 __IO UCHAR *pucSndBufferCur;          // Указатель на передаваемый байт в пакете
 __IO USHORT usSndBufferCount;         // Длина передаваемого пакета
@@ -174,7 +175,7 @@ eMBRTUReceive( UCHAR * pucRcvAddress, UCHAR ** pucFrame, USHORT * pusLength )
         MB_DEBUG("Ошибка CRC !!_");
     }
 
-    //usRcvBufferPos = 0;
+    usRcvBufferPos = 0;
     EXIT_CRITICAL_SECTION(  );
     return eStatus;
 } // eMBRTUReceive()
@@ -245,10 +246,10 @@ xMBRTUReceiveFSM( void )
         vMBPortTimersEnable(  );
         
         Cnt.rx_init ++;
-        Cnt.rx = Cnt.rx_idle = Cnt.rx_init = Cnt.timExp = Cnt.tx = 0;
+        //Cnt.rx = Cnt.rx_idle  = Cnt.timExp = Cnt.tx = 0;
         
-        if ( usRcvBufferPos > MB_SER_PDU_SIZE_MIN ) 
-          eRcvState = STATE_RX_RCV;
+        ucRTUBuf[ usRcvBufferPos++] = ucByte;// if ( usRcvBufferPos > MB_SER_PDU_SIZE_MIN ) 
+        eRcvState = STATE_RX_RCV;
         
         break;
 
@@ -264,7 +265,7 @@ xMBRTUReceiveFSM( void )
          * receiver is in the state STATE_RX_RECEIVCE.
          */
     case STATE_RX_IDLE:
-        usRcvBufferPos = 0;
+        //usRcvBufferPos = 0;
         ucRTUBuf[ usRcvBufferPos ++ ] = ucByte;
         //usRcvBufferPos++;
         
@@ -288,7 +289,7 @@ xMBRTUReceiveFSM( void )
          * ignored.
          */
     case STATE_RX_RCV:
-        Cnt.rx++;
+        Cnt.rx++;   Cnt.rx_init = 0;
         if( usRcvBufferPos < MB_SER_PDU_SIZE_MAX )
         {
           ucRTUBuf[usRcvBufferPos++] = ucByte;
@@ -366,8 +367,7 @@ xMBRTUTransmitFSM( void )
         }
         break;
     default:
-      assert(usSndBufferCount == 0)
-      ;
+      assert(usSndBufferCount == 0);
     }
 
     return xNeedPoll;
@@ -400,6 +400,7 @@ xMBRTUTimerT35Expired( void )     // pxMBPortCBTimerExpired
         /* Timer t35 expired. Startup phase is finished. */
     case STATE_RX_INIT:
         xNeedPoll = xMBPortEventPost( EV_READY );
+        Cnt.init ++;
         break;
 
         /* A frame was received and t35 expired. Notify the listener that
@@ -407,6 +408,7 @@ xMBRTUTimerT35Expired( void )     // pxMBPortCBTimerExpired
     case STATE_RX_RCV: 
         
         Cnt.timExp++;
+        //usRcvBufferPos = 0;
         
         xNeedPoll = xMBPortEventPost( EV_FRAME_RECEIVED );
                 

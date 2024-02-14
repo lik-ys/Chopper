@@ -308,17 +308,6 @@ void SetChPhase( int16_t phase, NumParams_t ch )
 /**
   * @brief 
   * @param  
-  * @retval	  
-  */
-void GetPhase( void )
-{          
-  SetMBRg( REG_R_PWM1, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
-  SetMBRg( REG_R_PWM2, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR );
-} // GetPhase();
-
-/**
-  * @brief 
-  * @param  
   * @retval 
   */
 void RegOnOff( SPid_t* preg, uint16_t Enable )

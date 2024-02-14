@@ -57,7 +57,7 @@ extern  SPid_t*                 pReg2;                // структура регулятора ПИ
 void Regulator( void );
 void Regulator2ch( void );
 void SetPhase( int16_t phase );
-void GetPhase( void );
+
 void InitReg( void );
 void RegOnOff( SPid_t* preg, uint16_t Enable );
 void UpDateCom( uint32_t );

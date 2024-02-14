@@ -36,43 +36,38 @@ void UpDateReadRg( eMBReg_t numRg )
 {
   switch( numRg )    // 
   {
-    case REG_R_PWM1           : 
+    case REG_R_PWM           : 
       //SetMBRg( REG_R_PWM1, mbRegSet.Pwm1 );   
-      SetMBRg( REG_R_PWM1, 0x11); // hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
-      break;
-    case REG_R_PWM2           : 
-      //SetMBRg( REG_R_PWM2, mbRegSet.Pwm2 ); 
-      SetMBRg( REG_R_PWM2, 0x22);//hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR );
-
+      SetMBRg( REG_R_PWM, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
       break;    
     case REG_R_CURR_1:
       {
         //fVal[eCurrent1] = 1000 * ConvADCtoFloat( GetAdc( eCurrent1 ), CURR_1);
-        SetMBRg( REG_R_CURR_1, 0x55);//(uint16_t)(1*fVal[eCurrent1] ));  
+        SetMBRg( REG_R_CURR_1, (uint16_t)(1*fVal[eCurrent1] ));  
       }
       break;
     case REG_R_CURR_2:
       {
         ////fVal[eCurrent2] = 1000 * ConvADCtoFloat( GetAdc( eCurrent2 ), CURR_2);
-        SetMBRg( REG_R_CURR_2, 0x66);//(uint16_t)(1*fVal[eCurrent2] ));   
+        SetMBRg( REG_R_CURR_2, (uint16_t)(1*fVal[eCurrent2] ));   
       }
       break;
     case REG_R_IN_VOLT:
       {
         ///fVal[eVoltage ] = 1000 * ConvADCtoFloat( GetAdc( eVoltage ), VOLT);
-        SetMBRg( REG_R_IN_VOLT, 0x77);//(uint16_t)(1*fVal[eVoltage] ));
+        SetMBRg( REG_R_IN_VOLT, (uint16_t)(1*fVal[eVoltage] ));
       }
       break;
     case REG_R_STATE_UNIT:
-      SetMBRg( REG_R_STATE_UNIT,  0x88);//mbRegStatus.rg);
+      SetMBRg( REG_R_STATE_UNIT,  mbRegStatus.rg);
       break;
     case REG_R_STATE_PROCESS:
-      SetMBRg( REG_R_STATE_PROCESS,  0x99);//mbRegStatusRocess.rg);
+      SetMBRg( REG_R_STATE_PROCESS,  mbRegStatusRocess.rg);
       break;    
       
     default:
       break; 
-  } // switch(  )switch()
+  } // switch(  )switch() 
   
 } // UpDateReadRg()
 
@@ -97,7 +92,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       }
       if ( CNTRL_START == gCntrl.Cntrl )
       { 
-        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm1 );         
+        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm );         
         StartPWM( );
       }      
       break;
@@ -106,23 +101,26 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;
       
     case REG_W_PID_P:
-      pReg->pGain = (float)(GetMBRg( REG_W_PID_P )/PID_KOEFF_P);
+      mbRegSet.P = GetMBRg( REG_W_PID_P );
+      pReg->pGain = (float)(mbRegSet.P/PID_KOEFF_P);
       gState.bit.bUpdatePID_P = 1;
       break;
     case REG_W_PID_I:
-      pReg->iGain = (float)(GetMBRg( REG_W_PID_I )/PID_KOEFF_I);
+      mbRegSet.I = GetMBRg( REG_W_PID_I );
+      pReg->iGain = (float)(mbRegSet.I/PID_KOEFF_I);
       gState.bit.bUpdatePID_I = 1;
       break;
     case REG_W_PID_D:
-      pReg->dGain = (float)(GetMBRg( REG_W_PID_D )/PID_KOEFF_D);
+      mbRegSet.D = GetMBRg( REG_W_PID_D );
+      pReg->dGain = (float)(mbRegSet.D/PID_KOEFF_D);
       gState.bit.bUpdatePID_D = 1;
       break;
       
     case REG_W_SET_OUT_PWM:   
-      mbRegSet.Pwm1 = GetMBRg( REG_W_SET_OUT_PWM );
-      //pReg->pwm = mbRegSet.Pwm1;
-      if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm1)  mbRegSet.Pwm1 = pReg->pwm_max;
-      if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm1)  mbRegSet.Pwm1 = pReg->pwm_min;
+      mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
+      //pReg->pwm = mbRegSet.Pwm;
+      if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_max;
+      if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_min;
       gState.bit.bSetPwm1 = 1;
       gState.bit.bUpdateSet = 1;
       break;
@@ -134,12 +132,12 @@ void UpDateWriteRg( eMBReg_t numRg )
       gState.bit.bUpdateSet = 1;
       break;
     case REG_W_FIRST_DAC:
-      gDacLine.first = GetMBRg( REG_W_FIRST_DAC );
+      mbRegSet.Slope1 = gDacLine.first = GetMBRg( REG_W_FIRST_DAC );
       if (gDacLine.first > DAC_MAX) gDacLine.first = DAC_MAX;
       gState.bit.bFirstChange = 1;
       break;
     case REG_W_LAST_DAC:
-      gDacLine.last = GetMBRg( REG_W_LAST_DAC );
+      mbRegSet.Slope2 = gDacLine.last = GetMBRg( REG_W_LAST_DAC );
       if (gDacLine.last > DAC_MAX)  gDacLine.last = DAC_MAX;
       gState.bit.bLastChange = 1;
       break;

@@ -98,7 +98,7 @@ BOOL  xMBPortTimersInit( USHORT usTimeOut50us )
 /*
 *
 */
-void vMBTimerISR( void )// ISR_TC0_Handler(void)
+void vMBTimerISR( void )
 {   
   pxMBPortCBTimerExpired( );   // == xMBRTUTimerT35Expired()
 } // vMBTimerISR()

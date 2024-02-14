@@ -416,8 +416,8 @@ eMBPoll( void )
                 if( ( ucRcvAddress == ucMBAddress ) || ( ucRcvAddress == MB_ADDRESS_BROADCAST ) )
                 {
                     ( void )xMBPortEventPost( EV_EXECUTE ); // ?записать прошлое событие?
-                }
-            }else{}
+                } else{}// error++
+            }else{}// error++
             break;
 
         case EV_EXECUTE: // выполнение  функции
@@ -449,7 +449,7 @@ eMBPoll( void )
                     /* An exception occured. Build an error frame. */
                     usLength = 0;
                     ucMBFrame[usLength++] = ( UCHAR )( ucFunctionCode | MB_FUNC_ERROR );
-                    ucMBFrame[usLength++] = eException;
+                    ucMBFrame[usLength++] = eException; // error++
                 }
                 //vMBPortSerialEnable( RX_OFF, TX_ON );
                 //eEventState = STATE_TRANSMITTED;

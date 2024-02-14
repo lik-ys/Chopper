@@ -43,8 +43,8 @@ typedef enum _MB_REG
   REG_R_STATE_UNIT      = 3,   // (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
   REG_R_STATE_PROCESS   = 4,   // соотвествует REG_W_CNTRL_PROCESS (Ожидание, поджиг, Резка, Тушение, True Hole) или регистр режима работы
   
-  REG_R_PWM1            ,
-  REG_R_PWM2            ,
+  REG_R_PWM               ,
+  REG_R_RESERV            ,
   REW_R_RESERV0         = 7 ,
   
   REG_W_PID_P           = 40,
@@ -233,11 +233,14 @@ typedef struct _CNTRL_
 */
 typedef struct _PWM_SET
 {
-  uint16_t    Pwm1 : 12; // 0... 4095
-  uint16_t    Pwm2 : 12;
   uint32_t    Current;
-}
-RegCmdPwm_t;
+  uint16_t    Pwm : 12; // 0... 4095
+  uint16_t    Slope1: 12;
+  uint16_t    Slope2: 12;
+  uint16_t    P;
+  uint16_t    I;
+  uint16_t    D;
+}RegCmd_t;
 
 /*===============================[ EXTERN VAR ]================================*/ 
 extern    const uint16_t         usRegHoldingStart;
@@ -252,7 +255,7 @@ extern    RegStatus_t            xChangeStatus;
 
 extern    RegCntrlProces_t       mbRegCntrlRocess;
 extern    RegStatusProces_t      mbRegStatusRocess;
-extern    RegCmdPwm_t            mbRegSet;
+extern    RegCmd_t            mbRegSet;
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 

@@ -68,7 +68,7 @@ const uint16_t               usRegInputStart = REG_INPUT_START;
 RegStatus_t         mbRegStatus;        // (3)  Регистр состояния чоппера
 //RegCntrlProces_t    mbRegCntrlRocess;   // (51) Регистр задания процесса (REG_W_CNTRL_PROCESS)
 RegStatusProces_t   mbRegStatusRocess;  // (4 ) Регистр состояния процесса (REG_R_STATE_PROCESS)
-RegCmdPwm_t         mbRegSet;           // 
+RegCmd_t         mbRegSet;           // 
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  

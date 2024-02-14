@@ -305,7 +305,7 @@ void StateMashine( void )
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
-        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );  // TODO  точнось от 0 до 100%
+        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // TODO  точнось от 0 до 100%
         gState.bit.bSetPwm1 = 0;
       }
       break;      
@@ -319,7 +319,7 @@ void StateMashine( void )
       gState.st = ST_INPUT;
       break;  
     case ST_SLOW_PROCESS:
-      PhaseFailure();//GetPhase( );       
+      PhaseFailure();      
       ReadAddres( ); 
       InitPhase();
       TestWritePid();
@@ -633,9 +633,9 @@ void CompCurr2StateIrq( void )
   //gState.bit.RegBlock = 1;  
 
   StopPWM( ); // todo плавно выключать
-  pReg->pwm_max = mbRegSet.Pwm1;
+  pReg->pwm_max = mbRegSet.Pwm;
 
-  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
+  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );
 
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ) {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))
@@ -678,9 +678,9 @@ void CompCurr1StateIrq( void )
   
   StopPWM( );  
 
-  pReg->pwm_max = mbRegSet.Pwm1;
+  pReg->pwm_max = mbRegSet.Pwm;
 
-  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm1 );
+  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );
   
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State )   {
 //    if ( HAL_OK  != HAL_HRTIM_WaveformCounterStop( &hhrtim1, HRTIM_TIMERID_MASTER + HRTIM_TIMERID_TIMER_B ))

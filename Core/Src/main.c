@@ -423,8 +423,8 @@ static void MX_HRTIM1_Init(void)
 
   /* USER CODE END HRTIM1_Init 1 */
   hhrtim1.Instance = HRTIM1;
-  hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_FLT2|HRTIM_IT_FLT3
-                              |HRTIM_IT_SYSFLT|HRTIM_IT_DLLRDY;
+  hhrtim1.Init.HRTIMInterruptResquests = //HRTIM_IT_FLT2|HRTIM_IT_FLT3 |
+                              HRTIM_IT_SYSFLT|HRTIM_IT_DLLRDY;
   hhrtim1.Init.SyncOptions = HRTIM_SYNCOPTION_SLAVE;
   hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_EXTERNALEVENT;
   if (HAL_HRTIM_Init(&hhrtim1) != HAL_OK)
@@ -539,7 +539,7 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASize = DAC_BUFF_SIZE;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
-  pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_MASTER_PER;
+  pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_UPDATE;
   pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimerCfg) != HAL_OK)
   {

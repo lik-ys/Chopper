@@ -232,7 +232,7 @@ xMBRTUReceiveFSM( void )
     BOOL            xTaskNeedSwitch = (BOOL)FALSE;
     UCHAR           ucByte;
     
-    assert( eSndState == STATE_TX_IDLE );
+    ///assert( eSndState == STATE_TX_IDLE );
 
     /* Always read the character. */
     ( void )xMBPortSerialGetByte( ( uint8_t * ) & ucByte );

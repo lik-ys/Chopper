@@ -469,11 +469,15 @@ void StopDAC(void)
   Init();
 }
 
+static uint16_t cntStart = 0;
 /*
 *
 */
 void StartPWM( void )
 {
+  if ( cntStart > 0) return;
+  
+  HAL_Delay(550);
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
@@ -490,6 +494,8 @@ void StartPWM( void )
     return;
   }  
   data = 2*data;
+  
+  cntStart ++;
 
   //hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_MASTER ].CNTxR = 0;
   hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_C].CNTxR = 0;
@@ -564,6 +570,7 @@ void StartPWM( void )
 */
 void StopPWM( void )
 {
+  if ( cntStart > 0 ) cntStart--;
   //mbRegStatus.status.on_off = 0;
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  

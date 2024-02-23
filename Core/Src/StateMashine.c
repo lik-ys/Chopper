@@ -466,7 +466,7 @@ void StopDAC(void)
 
   HAL_DAC_DeInit(&hdac1);
 
-  Init();
+  Init(); // TODO Синхронность только после перезагрузки
 }
 
 static uint16_t cntStart = 0;

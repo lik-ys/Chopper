@@ -67,12 +67,13 @@ static __IO USHORT usRcvBufferPos;           // Текущая позиция обрабатываемого 
 static struct 
 {
   uint16_t rx;
+  uint16_t rx_frame;  
   uint16_t rx_idle;
   uint16_t rx_init;
   uint16_t timExp;
   uint16_t tx;  
   uint16_t init;
-} Cnt = {0,0,0,0,0,0};
+} Cnt = {0,0,0,0,0,0,0};
 /*
 __IO UCHAR *pucSndBufferCur;          // Указатель на передаваемый байт в пакете
 __IO USHORT usSndBufferCount;         // Длина передаваемого пакета
@@ -160,6 +161,7 @@ eMBRTUReceive( UCHAR * pucRcvAddress, UCHAR ** pucFrame, USHORT * pusLength )
          * and the decision if a frame is used is done there.
          */
         *pucRcvAddress = ucRTUBuf[MB_SER_PDU_ADDR_OFF];
+        Cnt.rx_frame++;
 
         /* Total length of Modbus-PDU is Modbus-Serial-Line-PDU minus
          * size of address field and CRC checksum.

@@ -327,7 +327,7 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
     preg->iState = 0;
     preg->preCom = 0;
     SaveSysTickCntEvent( EV_REGULATOR_OFF );
-    gCntrl.Cntrl =  CNTRL_STOP;
+    ///gCntrl.Cntrl =  CNTRL_STOP;
   }else
   {
     gCntrl.Cntrl = CNTRL_START;

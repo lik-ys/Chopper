@@ -38,36 +38,36 @@ void UpDateReadRg( eMBReg_t numRg )
   {
     case REG_R_PWM           : 
       //SetMBRg( REG_R_PWM1, mbRegSet.Pwm1 );   
-      SetMBRg( REG_R_PWM, 0x111); // hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
+      SetMBRg( REG_R_PWM, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
       break;
     case REG_R_RESERV           : 
       //SetMBRg( REG_R_PWM2, mbRegSet.Pwm2 ); 
-      SetMBRg( REG_R_RESERV, 0x222);//hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR );
+      SetMBRg( REG_R_RESERV, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR );
 
       break;    
     case REG_R_CURR_1:
       {
         //fVal[eCurrent1] = 1000 * ConvADCtoFloat( GetAdc( eCurrent1 ), CURR_1);
-        SetMBRg( REG_R_CURR_1, 0x555);//(uint16_t)(1*fVal[eCurrent1] ));  
+        SetMBRg( REG_R_CURR_1, (uint16_t)(1*fVal[eCurrent1] ));  
       }
       break;
     case REG_R_CURR_2:
       {
         ////fVal[eCurrent2] = 1000 * ConvADCtoFloat( GetAdc( eCurrent2 ), CURR_2);
-        SetMBRg( REG_R_CURR_2, 0x666);//(uint16_t)(1*fVal[eCurrent2] ));   
+        SetMBRg( REG_R_CURR_2, (uint16_t)(1*fVal[eCurrent2] ));   
       }
       break;
     case REG_R_IN_VOLT:
       {
         ///fVal[eVoltage ] = 1000 * ConvADCtoFloat( GetAdc( eVoltage ), VOLT);
-        SetMBRg( REG_R_IN_VOLT, 0x777);//(uint16_t)(1*fVal[eVoltage] ));
+        SetMBRg( REG_R_IN_VOLT, (uint16_t)(1*fVal[eVoltage] ));
       }
       break;
     case REG_R_STATE_UNIT:
-      SetMBRg( REG_R_STATE_UNIT,  0x888);//mbRegStatus.rg);
+      SetMBRg( REG_R_STATE_UNIT,  mbRegStatus.rg);
       break;
     case REG_R_STATE_PROCESS:
-      SetMBRg( REG_R_STATE_PROCESS,  0x999);//mbRegStatusRocess.rg);
+      SetMBRg( REG_R_STATE_PROCESS,  mbRegStatusRocess.rg);
       break;    
       
     default:

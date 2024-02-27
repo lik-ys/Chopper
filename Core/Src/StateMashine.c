@@ -477,7 +477,7 @@ void StartPWM( void )
 {
   if ( cntStart > 0) return;
   
-  HAL_Delay(550);
+  HAL_Delay(150); // TODO !!!
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
@@ -571,6 +571,7 @@ void StartPWM( void )
 void StopPWM( void )
 {
   if ( cntStart > 0 ) cntStart--;
+  ClrStReg( BIT_ST_UNIT_ON_OFF );
   //mbRegStatus.status.on_off = 0;
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  
@@ -787,7 +788,7 @@ void FaultDrv( void )
     //StopPWM( ); 
     __HAL_HRTIM_CLEAR_IT( &hhrtim1, HRTIM_IT_FLT3 );
     SetStReg( BIT_ST_DRV2_FAULT );
-    ClrStReg( BIT_ST_UNIT_ON_OFF );
+    
   }else;
 }
 

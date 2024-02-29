@@ -85,7 +85,8 @@
   
   State_t   gState = { ST_IDLE, 0, 0,};
   Mode_t    gManAvt = eManual;
-  Cntrl_t   gCntrl = { CNTRL_STOP, ePROCESS_WAITING };
+  RgCntrl_t   gCntrl = { 0,};
+  Cntrl_t   gTechn;
   
   uint32_t  gSec = 0;
   
@@ -135,9 +136,9 @@ void SetMode( Mode_t mode )
   switch( mode ) 
   {
   case eManual: 
-    SetStReg( BIT_ST_UNIT_AUTO_MANUAL ); break;
+    SetStRegComm( BIT_ST_UNIT_AUTO_MANUAL ); break;
   case eAuto: 
-    ClrStReg( BIT_ST_UNIT_AUTO_MANUAL ); break;
+    ClrStRegComm( BIT_ST_UNIT_AUTO_MANUAL ); break;
   default:;
   }
 }// SetMode();
@@ -147,7 +148,7 @@ void SetMode( Mode_t mode )
 */
 void TechProcess( void ) 
 {
-  switch( gCntrl.Process )
+  switch( gTechn.Process )
   {
   case ePROCESS_WAITING    :
     mbRegStatusRocess.bit.bWaiting = 1;
@@ -175,7 +176,7 @@ void TechProcess( void )
   */
 void GetState ( void )
 {
-  if ( 1 == gCntrl.Cntrl )
+  if ( 1 == gTechn.Cntrl )
   {
     SetMBRg( REG_R_STATE_PROCESS, 1 );
   }else
@@ -238,7 +239,7 @@ void StateMashine( void )
         eMBEnable( );
       } 
       InitReg( );  ReadAddres( ); InitPhase( );
-      ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
+      ClrStRegComm( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       break;
     case ST_ON:
@@ -289,12 +290,12 @@ void StateMashine( void )
       if ( ( 0 == pReg->Com ) &&  ( 0 == mbRegSet.Current ) )
       {
         gManAvt = eManual;
-        mbRegStatus.status.autoManual = 0;
+        mbRegStatus.bit.bAutoManualM = 0;
         RegOnOff(pReg, _OFF );
       }else 
       {
         gManAvt = eAuto;
-        mbRegStatus.status.autoManual = 1;  // set Auto mode
+        mbRegStatus.bit.bAutoManualM = 1;  // set Auto mode
         RegOnOff( pReg1,_ON );
         RegOnOff( pReg2,_ON );
       }        
@@ -481,7 +482,6 @@ void StartPWM( void )
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
-  mbRegStatus.status.on_off = 1;
   ///HAL_COMP_Init(pCompCur1);  от внутреннего компаратора перешли на внешний
   ///HAL_COMP_Init(pCompCur2);
   ClrInputFault();
@@ -564,6 +564,7 @@ void StartPWM( void )
     RegOnOff(pReg2, _OFF );
   }
   //HAL_ADC_Start(&hadc1);
+  mbRegStatus.bit.bOnOffPwr = 1;
 } // StartPWM();
 /*
 *
@@ -571,7 +572,7 @@ void StartPWM( void )
 void StopPWM( void )
 {
   if ( cntStart > 0 ) cntStart--;
-  ClrStReg( BIT_ST_UNIT_ON_OFF );
+  ClrStRegComm( BIT_ST_UNIT_ON_OFF );
   //mbRegStatus.status.on_off = 0;
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  
@@ -588,7 +589,7 @@ void StopPWM( void )
     {
       Error_Handler();
     }
-    else ClrStReg( BIT_ST_UNIT_ON_OFF ); 
+    else ClrStRegComm( BIT_ST_UNIT_ON_OFF ); 
     
     if ( HAL_OK != HAL_HRTIM_WaveformCounterStop_DMA(&hhrtim1, HRTIM_TIMERID_TIMER_C ))
     {
@@ -651,7 +652,7 @@ void CompCurr2StateIrq( void )
 //      Error_Handler();
 //    }else
 //    {
-      ClrStReg( BIT_ST_UNIT_ON_OFF );
+      ClrStRegComm( BIT_ST_UNIT_ON_OFF );
       SaveSysTickCntEvent( EV_CURR_PROTECT_2 );
       gState.bit.RegBlock = 1;        
 //    }
@@ -696,7 +697,7 @@ void CompCurr1StateIrq( void )
 //      Error_Handler();
 //    }else
 //    {
-      ClrStReg( BIT_ST_UNIT_ON_OFF );
+      ClrStRegComm( BIT_ST_UNIT_ON_OFF );
       SaveSysTickCntEvent( EV_CURR_PROTECT_1 );
       gState.bit.RegBlock = 1;  
 //    }
@@ -720,15 +721,15 @@ void PhaseFailure( void )
   static uint16_t cntF = 0;
   if ( GPIO_PIN_SET == HAL_GPIO_ReadPin( InPhaseFailure_GPIO_Port, InPhaseFailure_Pin ) )
   {
-      if ( ++cntF > 10 && ( 0 == TstStReg( BIT_ST_UNIT_PHASE_FAILURE) ) ) 
+      if ( ++cntF > 10 && ( 0 == TstStRegComm( BIT_ST_UNIT_PHASE_FAILURE) ) ) 
       {
-        SetStReg( BIT_ST_UNIT_PHASE_FAILURE );
+        SetStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
         cntF = 0;
       }
   }else{
-      if ( ++cntF > 10 &&  (0 != TstStReg( BIT_ST_UNIT_PHASE_FAILURE) ) )
+      if ( ++cntF > 10 &&  (0 != TstStRegComm( BIT_ST_UNIT_PHASE_FAILURE) ) )
       {
-        ClrStReg( BIT_ST_UNIT_PHASE_FAILURE );
+        ClrStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
         cntF = 0;
       }
   }    
@@ -752,16 +753,16 @@ void ThermoFault( void )
   static uint16_t cntF = 0;
   if ( GPIO_PIN_SET == HAL_GPIO_ReadPin( OverHeatEEV7_GPIO_Port, OverHeatEEV7_Pin ) )
   {
-      if ( ++cntF > 10 && ( 0 == TstStReg(BIT_ST_UNIT_OVERHEAT) ) ) 
+      if ( ++cntF > 10 && ( 0 == TstStRegComm(BIT_ST_UNIT_OVERHEAT) ) ) 
       {
-        SetStReg( BIT_ST_UNIT_OVERHEAT );
+        SetStRegComm( BIT_ST_UNIT_OVERHEAT );
         cntF = 0;
         StopPWM( );
       }
   }else{
-      if ( ++cntF > 10 &&  (0 != TstStReg( BIT_ST_UNIT_OVERHEAT) ) )
+      if ( ++cntF > 10 &&  (0 != TstStRegComm( BIT_ST_UNIT_OVERHEAT) ) )
       {
-        ClrStReg( BIT_ST_UNIT_OVERHEAT );
+        ClrStRegComm( BIT_ST_UNIT_OVERHEAT );
         cntF = 0;
       }
   }    
@@ -780,7 +781,7 @@ void FaultDrv( void )
     //StartPWM();
     __HAL_HRTIM_CLEAR_IT( &hhrtim1, HRTIM_IT_FLT1 );
     SetStReg( BIT_ST_DRV1_FAULT );
-    ClrStReg( BIT_ST_UNIT_ON_OFF );
+    ClrStRegComm( BIT_ST_UNIT_ON_OFF );
   }else;
   if ( hhrtim1.Instance->sCommonRegs.ISR & HRTIM_ISR_FLT3 ) 
   {
@@ -803,8 +804,8 @@ void ClrInputFault( void )
   
   ClrStReg( BIT_ST_DRV1_FAULT );
   ClrStReg( BIT_ST_DRV2_FAULT );  
-  ClrStReg( BIT_ST_UNIT_OVERHEAT );
-  ClrStReg( BIT_ST_UNIT_PHASE_FAILURE );   
+  ClrStRegComm( BIT_ST_UNIT_OVERHEAT );
+  ClrStRegComm( BIT_ST_UNIT_PHASE_FAILURE );   
 } // ClrInputFault()
 
 /*

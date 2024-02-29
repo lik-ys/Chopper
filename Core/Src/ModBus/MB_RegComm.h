@@ -40,7 +40,7 @@ typedef enum _MB_REG
   REG_R_CURR_1          = 0,   // Токи двух каналов
   REG_R_CURR_2          ,      // Уставка тока  REG_W_SET_OUT_CURRENT должна быть равна сумме токов вв двух каналах
   REG_R_IN_VOLT         ,
-  REG_R_STATE_UNIT      = 3,   // (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
+  REG_R_STATE_UNIT      = 3,   // == REG_W_CONTROL (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
   REG_R_STATE_PROCESS   = 4,   // соотвествует REG_W_CNTRL_PROCESS (Ожидание, поджиг, Резка, Тушение, True Hole) или регистр режима работы
   
   REG_R_PWM               ,
@@ -53,7 +53,7 @@ typedef enum _MB_REG
   
   REG_W_SET_OUT_PWM     = 48,  // 0-100%
   REG_W_SET_OUT_CURRENT = 49,  // 0..300 А 
-  REG_W_CONTROL         = 50,
+  REG_W_CONTROL         = 50,  // == REG_R_STATE_UNIT
   REG_W_CNTRL_PROCESS   = 51,  // соотвествует REG_R_STATE_PROCESS
   REG_W_CURRENT0        = 80,  // Таблица ID 80..92 Значение тока (12 значений) 
   REG_W_CURRENT1          ,    // 
@@ -90,28 +90,10 @@ typedef enum _MB_REG
 #define REG_INPUT_NREGS     1
 #define REG_COILS_SIZE      8
 
-/*
-* REG_R_STATE_UNIT
-*/
-typedef enum __STATE_UNIT
-{  
-  BIT_ST_UNIT_ON_OFF        ,   // 0: 1- ON генерация ШИМ
-  BIT_ST_UNIT_PHASE_FAILURE ,   // 1: 1 - phase break 
-  BIT_ST_UNIT_OVERHEAT      ,   // 2: 1 - overheat
-  BIT_ST_UNIT_AUTO_MANUAL   ,   // 3: 1 - auto  0- manual
-  BIT_ST_COM_CUR1           ,   // 4: статус комаратора 1   OverCur1
-  BIT_ST_COM_CUR2           ,   // 5: статус комаратора 2   OverCur2
-  BIT_ST_DRV1_FAULT         ,   // 6: driver protection status 1
-  BIT_ST_DRV2_FAULT         ,   // 7: driver protection status 2
-  BIT_ST_EV2_               ,   // 8:
-  BIT_ST_EV3_               ,   // 9:
-  BIT_ST_EV4_               ,   // 10: (PB6)EEV4 - KN_ON
-  BIT_ST_EV7_THERMO         ,   // 11: 
-  BIT_ST_ERROR_JMP_CFG      ,   // 12: Error of JMP configuration
-  
-  BIT_ST_UNIT_LAST  
-} eMBcntrlStatus_t;
 
+/*
+* REG_W_CONTROL
+*/
 typedef union
 {
   uint16_t rg;
@@ -133,9 +115,6 @@ typedef union
   }status;                           
 }RegStatus_t;                        
 
-/*
-* REG_W_CONTROL
-*/
 typedef enum __CONTROL
 {
   BIT_CNTRL_STOP    = 0  ,
@@ -184,6 +163,7 @@ typedef union
   uint16_t rg;
   Process_t bit;
 }RegStatusProces_t;
+
 /*
 * REG_R_STATE_UNIT
 */
@@ -196,6 +176,83 @@ typedef struct STATE_UNIT
 
 } sMBcntrlProces_t;
 
+/*
+* Internal status
+*/
+typedef enum __INTERNAL_ST
+{  
+  BIT_ST_COM_CUR1           ,   // 6: статус комаратора 1   OverCur1
+  BIT_ST_COM_CUR2           ,   // 7: статус комаратора 2   OverCur2
+  BIT_ST_DRV1_FAULT         ,   // 8: driver protection status 1
+  BIT_ST_DRV2_FAULT         ,   // 9: driver protection status 2
+  BIT_ST_EV2_               ,   // 10:
+  BIT_ST_EV3_               ,   // 11:
+  BIT_ST_EV4_               ,   // 12: (PB6)EEV4 - KN_ON
+  BIT_ST_EV7_THERMO         ,   // 13: 
+  
+  BIT_ST_ERROR_JMP_CFG      ,   // 15: Error of JMP configuration\  
+  BIT_ST_UNIT_LAST  
+} eIntStatus_t;
+
+typedef union 
+{  
+  uint16_t reg;
+  struct {
+    uint16_t bCOMPAR_1  : 1;
+    uint16_t bCOMPAR_2  : 1;
+    uint16_t bDRV1_FLT  : 1;
+    uint16_t bDRV2_FLT  : 1;
+    uint16_t bST_EV2    : 1;
+    uint16_t bST_EV3    : 1;
+    uint16_t bST_EV4    : 1;
+    uint16_t bST_EV7    : 1;
+    uint16_t bST_ERR_JPM  : 1;
+  }bit;
+}IntStatus_t;
+
+/*
+* REG_R_STATE_UNIT   COMMON REG STATUS
+*/
+typedef enum 
+{  
+  BIT_ST_UNIT_ON_OFF        ,   // 0: 1- ON генерация ШИМ
+  BIT_PILOT_ARC            ,   // 1
+  BIT_FIRE_START            ,   // 2
+  BIT_ST_UNIT_AUTO_MANUAL   ,   // 3: 1 - auto  0- manual
+  BIT_ST_UNIT_OVERHEAT      ,   // 4: 1 - overheat  
+  BIT_ST_UNIT_PHASE_FAILURE ,   // 5: 1 - phase break 
+  BIT_CHILLER_FAIL          ,   // 6: 
+  BIT_START_CNC             ,   // 7:  
+  BIT_CHOPPER_START         ,   // 8:
+
+  BIT_WRITE_EEPROM         = 15
+
+} eRgStatus_t;
+
+// REG_S_CNTRL == REG_R_STATE_UNIT
+typedef union 
+{  
+  uint16_t reg;
+  struct {
+    uint16_t bOnOffPwr      : 1;    // 0 - вкл-выкл источника
+    uint16_t bPilotArc      : 1;    // 1 - вкл-выкл дежурной дуги     
+    uint16_t bFireStart     : 1;    // 2 - вкл-выкл поджига
+    uint16_t bAutoManualM   : 1;    // 3 - 1 - автомат 0 - ручной TODO
+    uint16_t bOverHeat_t    : 1;    // 4 – перегрев
+    uint16_t bFaseFail_t    : 1;    // 5 – обрыв фазы
+    uint16_t bChillerFail_t : 1;    // 6 – ошибка чиллера           
+    uint16_t bStartCNC      : 1;    // 7 - 1 - Start, 0 - Stop CNC
+   
+    uint16_t bChopperStart  : 1;    // 8 - синхронное выключение ячеек от команды  bit0 в  REG_W_CNTRL_START  
+    uint16_t bFireIn        : 1;    // 9 - todo внешний поджиг     
+    uint16_t bReserv10      : 1;
+    uint16_t bReserv11      : 1;
+    uint16_t bReserv12      : 1;
+    uint16_t bReserv13      : 1;
+    uint16_t bReserv14      : 1;
+    uint16_t bWriteEEPROM   : 1;      // 15 - EEprom write TODO
+  }bit;   
+}RgCntrl_t;
 /*
 * REG_W_CNTRL
 */
@@ -234,7 +291,7 @@ typedef struct _CNTRL_
 typedef struct _PWM_SET
 {
   uint32_t    Current;
-  uint16_t    Pwm : 12; // 0... 4095
+  uint16_t    Pwm   : 12; // 0... 4095
   uint16_t    Slope1: 12;
   uint16_t    Slope2: 12;
   uint16_t    P;
@@ -250,8 +307,7 @@ extern    const uint16_t         usRegInputStart;
 extern    uint16_t               usRegInputBuf[ REG_INPUT_NREGS ];
 extern    uint8_t                ucRegCoilsBuf[ REG_COILS_SIZE / 8 ];
 
-extern    RegStatus_t            mbRegStatus;
-extern    RegStatus_t            xChangeStatus;
+extern    RgCntrl_t            mbRegStatus;
 
 extern    RegCntrlProces_t       mbRegCntrlRocess;
 extern    RegStatusProces_t      mbRegStatusRocess;
@@ -266,9 +322,13 @@ extern    RegCmd_t            mbRegSet;
 void     SetMBRg( eMBReg_t numMBReg, uint16_t data );
 uint16_t GetMBRg( eMBReg_t numMBReg );
 
-void     SetStReg( eMBcntrlStatus_t bit_mask );
-void     ClrStReg( eMBcntrlStatus_t bit_mask );
-uint16_t TstStReg( eMBcntrlStatus_t bit_mask );
+void     SetStReg( eIntStatus_t bit_mask );
+void     ClrStReg( eIntStatus_t bit_mask );
+uint16_t TstStReg( eIntStatus_t bit_mask );
+
+void     SetStRegComm( eRgStatus_t bit );
+void     ClrStRegComm( eRgStatus_t bit );
+uint16_t TstStRegComm( eRgStatus_t bit );
 
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла

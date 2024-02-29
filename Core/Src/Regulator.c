@@ -248,6 +248,7 @@ void  SetPhase( int16_t phase )
     }else
       if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 0; 
   }  
+  
 } // SetPhase()
 
 /**
@@ -330,7 +331,7 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
     ///gCntrl.Cntrl =  CNTRL_STOP;
   }else
   {
-    gCntrl.Cntrl = CNTRL_START;
+    ///gCntrl.bit.bOnOffPwr = CNTRL_START;  ???
     SaveSysTickCntEvent( EV_REGULATOR_START ); 
   }
 } // RegOnOff()
@@ -345,7 +346,7 @@ void Regulator( void )
   if ( NULL == pReg ) return;
   
   if //( 0 == pReg->reg.bit.bEnDis ||
-      (0 == mbRegStatus.status.on_off ) return;
+      (0 == mbRegStatus.bit.bOnOffPwr ) return;
   
   int32_t static tmpf1 = 0;
   int32_t data;
@@ -365,9 +366,9 @@ void Regulator( void )
   
   float out = CalcPID( pReg );
   
-  if ( 0 == mbRegStatus.status.autoManual )
+  if ( 0 == mbRegStatus.bit.bAutoManualM )
   {
-    mbRegStatus.status.autoManual = 1;    
+    mbRegStatus.bit.bAutoManualM = 1;    
   }
   if ( 1 == ModeIs( eManual) )
   {
@@ -398,7 +399,7 @@ void Regulator2ch( void )
   if ( NULL == pReg ) return;
   
   if //( 0 == pReg->reg.bit.bEnDis ||
-      (0 == mbRegStatus.status.on_off ) return;
+      (0 == mbRegStatus.bit.bOnOffPwr ) return;
   
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
@@ -426,9 +427,9 @@ void Regulator2ch( void )
   float out1 = CalcPID( pReg1 );
   float out2 = CalcPID( pReg2 );
   
-  if ( 0 == mbRegStatus.status.autoManual )
+  if ( 0 == mbRegStatus.bit.bAutoManualM )
   {
-    mbRegStatus.status.autoManual = 1;    
+    mbRegStatus.bit.bAutoManualM = 1;    
   }
   if ( 1 == ModeIs( eManual) )
   {
@@ -578,17 +579,17 @@ void  RegErrorProcess( void )
   }
   
   if (//(mbRegStatus.status.autoManual == 1)&&
-      ( gState.bit.bEv3Comp6 || gState.bit.bEv1Comp2 || mbRegStatus.status.on_off )
+      ( gState.bit.bEv3Comp6 || gState.bit.bEv1Comp2 || mbRegStatus.bit.bOnOffPwr )
         )
   {
     if ( ProcessSysTickCntEvent( REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_1, _OFF) || ProcessSysTickCntEvent(REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_2, _OFF) )
     {
-      if (mbRegStatus.status.autoManual == 1)RegOnOff(pReg, _ON );
+      if (mbRegStatus.bit.bAutoManualM == 1)RegOnOff(pReg, _ON );
       gState.bit.bEv3Comp6 = 0;
       gState.bit.bEv1Comp2 = 0;
       gState.bit.RegBlock = 0;
       ////SetPhase( pReg->pwm/2 );
-      if (0 == mbRegStatus.status.on_off) StartPWM();
+      if (0 == mbRegStatus.bit.bOnOffPwr) StartPWM();
     }
   } 
   

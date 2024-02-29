@@ -60,7 +60,8 @@ uint16_t gAddr  = 0; // Адресс модбас-модуля. Номера Ячеек 1,2,..6
 
 extern uint16_t gPhase;
 extern Mode_t   gManAvt;
-extern RegStatus_t  mbRegStatus;
+extern RgCntrl_t  mbRegStatus;
+extern IntStatus_t intStatus; //  internal status
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
@@ -83,26 +84,7 @@ uint8_t ReadAddres( void )
 { 
   static uint8_t bst = 0;
   uint32_t time0, time1;
-  
-  //static uint16_t  cntManAvto = 0;
-  static uint16_t  stAddr = 0;
-  
-//  if ( 0 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) 
-//  {
-//    while( 0 ==  HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) );
-//    HAL_Delay( 100 );
-//    if ( 1 == HAL_GPIO_ReadPin( KYE_MAN_AVT_GPIO_Port, KYE_MAN_AVT_Pin) ) cntManAvto++;
-//    if ( 1 == cntManAvto ){
-//      gManAvt = eAuto;
-//      SetStReg( BIT_ST_UNIT_AUTO_MANUAL );      
-//    }
-//    if ( 2 == cntManAvto ){
-//      cntManAvto = 0;
-//      gManAvt = eManual;      
-//      ClrStReg( BIT_ST_UNIT_AUTO_MANUAL );
-//    }
-//  }else;
-  
+  static uint16_t  stAddr = 0;  
   if ( 0 == bst ) 
   {
     bst = 1;
@@ -128,10 +110,6 @@ uint8_t ReadAddres( void )
       gState.bit.bDac1Shift = 0;
       stAddr = gAddr;
     }else;
-    
-//#if ( TEST_PHASE == 1  )  
-   // if ( gAddr > 3 ) gAddr -=3;
-//#endif
     
     time0 = HAL_GetTick( );
     

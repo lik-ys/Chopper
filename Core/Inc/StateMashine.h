@@ -190,7 +190,8 @@ extern    InitPhase_t   gPh;
 extern    State_t       gState;
 
 extern    uint16_t      ProcessTable[ 24 ];
-extern    Cntrl_t       gCntrl;
+extern    RgCntrl_t     gCntrl;
+extern    Cntrl_t       gTechn;
 
 extern    uint32_t cntAdcDma;
 

@@ -64,11 +64,11 @@ const uint16_t               usRegInputStart = REG_INPUT_START;
       uint16_t               usRegInputBuf[ REG_INPUT_NREGS    ];
       uint8_t                ucRegCoilsBuf[ REG_COILS_SIZE / 8 ];
       
-//RegStatus_t         xChangeStatus;      
-RegStatus_t         mbRegStatus;        // (3)  Регистр состояния чоппера
+IntStatus_t    intStatus; //  internal status
+RgCntrl_t           mbRegStatus;        // (3)  Регистр состояния чоппера
 //RegCntrlProces_t    mbRegCntrlRocess;   // (51) Регистр задания процесса (REG_W_CNTRL_PROCESS)
 RegStatusProces_t   mbRegStatusRocess;  // (4 ) Регистр состояния процесса (REG_R_STATE_PROCESS)
-RegCmd_t         mbRegSet;           // 
+RegCmd_t            mbRegSet;           // Все уставки
 
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
@@ -83,37 +83,44 @@ RegCmd_t         mbRegSet;           //
 /*===============================[ PUBLIC FUNCTIONS ]==========================*/
 // Все экспортируемые фукнции.
 
-
 /**
-  * @brief
+  * @brief Common Reg Status 
   * @param  
   * @retval 
   */
-void SetStReg( eMBcntrlStatus_t bit )
+void SetStRegComm( eRgStatus_t bit )
 {  
-  mbRegStatus.rg |= 1<<bit;
-  SetMBRg( REG_R_STATE_UNIT, mbRegStatus.rg );
+  mbRegStatus.reg |= 1<<bit;
+  SetMBRg( REG_R_STATE_UNIT, mbRegStatus.reg );
+}
+void ClrStRegComm( eRgStatus_t bit )
+{  
+  mbRegStatus.reg &= ~(1<<bit);
+  SetMBRg( REG_R_STATE_UNIT, mbRegStatus.reg );
+}
+uint16_t TstStRegComm( eRgStatus_t bit )
+{  
+  return (mbRegStatus.reg & (1<<bit));  
 }
 
 /**
-  * @brief
+  * @brief  Внутренний регистр статуса
   * @param  
   * @retval 
   */
-void ClrStReg( eMBcntrlStatus_t bit )
+void SetStReg( eIntStatus_t bit )
 {  
-  mbRegStatus.rg &= ~(1<<bit);
-  SetMBRg( REG_R_STATE_UNIT, mbRegStatus.rg );
+  intStatus.reg |= 1<<bit;
+  SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
 }
-
-/**
-  * @brief
-  * @param  
-  * @retval 
-  */
-uint16_t TstStReg( eMBcntrlStatus_t bit )
+void ClrStReg( eIntStatus_t bit )
 {  
-  return (mbRegStatus.rg & (1<<bit));  
+  intStatus.reg &= ~(1<<bit);
+  SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
+}
+uint16_t TstStReg( eIntStatus_t bit )
+{  
+  return (intStatus.reg & (1<<bit));  
 }
 /**
   * @brief

@@ -64,7 +64,7 @@ void UpDateReadRg( eMBReg_t numRg )
       }
       break;
     case REG_R_STATE_UNIT:
-      SetMBRg( REG_R_STATE_UNIT,  mbRegStatus.rg);
+      SetMBRg( REG_R_STATE_UNIT,  mbRegStatus.reg);
       break;
     case REG_R_STATE_PROCESS:
       SetMBRg( REG_R_STATE_PROCESS,  mbRegStatusRocess.rg);
@@ -89,19 +89,19 @@ void UpDateWriteRg( eMBReg_t numRg )
 {
   switch( numRg )
   {
-    case REG_W_CONTROL        : gCntrl.Cntrl = (sMBcntrl_t)GetMBRg( REG_W_CONTROL );    
-      if ( CNTRL_STOP  == gCntrl.Cntrl )
+    case REG_W_CONTROL        : gCntrl.reg = (sMBcntrl_t)GetMBRg( REG_W_CONTROL );    
+      if ( CNTRL_STOP  == gCntrl.bit.bOnOffPwr )
       {
         StopPWM();
         //SetMBRg(REG_W_SET_OUT_CURRENT, mbRegSet.Current = 0);
       }
-      if ( CNTRL_START == gCntrl.Cntrl )
+      if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
         SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm );         
         StartPWM( );
       }      
       break;
-    case REG_W_CNTRL_PROCESS  : gCntrl.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
+    case REG_W_CNTRL_PROCESS  : gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
       gState.bit.bSetProcess = 1;
       break;
       

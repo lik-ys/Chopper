@@ -66,6 +66,7 @@ extern DAC_HandleTypeDef hdac2;
 /* Exported macro ------------------------------------------------------------*/
 /* USER CODE BEGIN EM */
 void Init(void);
+void  HRTIM1_Init();
 /* USER CODE END EM */
 
 void HAL_HRTIM_MspPostInit(HRTIM_HandleTypeDef *hhrtim);

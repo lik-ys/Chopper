@@ -91,6 +91,15 @@ static void MX_DAC2_Init(void);
 static void MX_HRTIM1_Init(void);
 /* USER CODE BEGIN PFP */
 
+void  HRTIM1_Init()
+{
+  MX_HRTIM1_Init();
+  MX_DAC1_Init();
+  MX_DAC2_Init();
+  MX_DMA_Init();
+}
+
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/

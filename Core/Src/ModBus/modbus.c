@@ -38,13 +38,14 @@ void UpDateReadRg( eMBReg_t numRg )
   {
     case REG_R_PWM           : 
       //SetMBRg( REG_R_PWM1, mbRegSet.Pwm1 );   
-      SetMBRg( REG_R_PWM, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR );
+      SetMBRg( REG_R_PWM, GetMBRg(REG_W_SET_OUT_PWM) );
       break;
     case REG_R_RESERV           : 
-      //SetMBRg( REG_R_PWM2, mbRegSet.Pwm2 ); 
-      SetMBRg( REG_R_RESERV, hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR );
-
-      break;    
+      SetMBRg( REG_R_RESERV, GetMBRg(REG_W_FIRST_DAC ));
+      break;
+    case REW_R_RESERV0:
+      SetMBRg( REW_R_RESERV0, GetMBRg(REG_W_LAST_DAC));
+      break;
     case REG_R_CURR_1:
       {
         //fVal[eCurrent1] = 1000 * ConvADCtoFloat( GetAdc( eCurrent1 ), CURR_1);

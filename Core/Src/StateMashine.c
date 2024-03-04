@@ -465,9 +465,10 @@ void StopDAC(void)
     Error_Handler();
   }
 
-  HAL_DAC_DeInit(&hdac1);
-
-  Init(); // TODO Синхронность только после перезагрузки
+  //HAL_DAC_DeInit(&hdac1);
+  //__HAL_RCC_DAC1_RELEASE_RESET();
+  //__HAL_RCC_DAC1_CLK_DISABLE();  
+  Init(); // TODO Синхронность пилы и ШИМ только после перезагрузки  !!! 
 }
 
 static uint16_t cntStart = 0;
@@ -478,7 +479,8 @@ void StartPWM( void )
 {
   if ( cntStart > 0) return;
   
-  HAL_Delay(150); // TODO !!!
+  //HRTIM1_Init();
+  HAL_Delay(15); // TODO !!!
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
@@ -565,6 +567,7 @@ void StartPWM( void )
   }
   //HAL_ADC_Start(&hadc1);
   mbRegStatus.bit.bOnOffPwr = 1;
+  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );
 } // StartPWM();
 /*
 *

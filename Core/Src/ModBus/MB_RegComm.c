@@ -111,12 +111,12 @@ uint16_t TstStRegComm( eRgStatus_t bit )
 void SetStReg( eIntStatus_t bit )
 {  
   intStatus.reg |= 1<<bit;
-  SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
+  //SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
 }
 void ClrStReg( eIntStatus_t bit )
 {  
   intStatus.reg &= ~(1<<bit);
-  SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
+  //SetMBRg( REG_R_STATE_UNIT, intStatus.reg );
 }
 uint16_t TstStReg( eIntStatus_t bit )
 {  

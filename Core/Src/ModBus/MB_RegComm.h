@@ -38,7 +38,7 @@
 typedef enum _MB_REG
 {
   REG_R_CURR_1          = 0,   // Токи двух каналов
-  REG_R_CURR_2          ,      // Уставка тока  REG_W_SET_OUT_CURRENT должна быть равна сумме токов вв двух каналах
+  REG_R_CURR_2          ,      // Уставка тока  REG_W_SET_OUT_CURRENT должна быть равна сумме токов в двух каналах
   REG_R_IN_VOLT         ,
   REG_R_STATE_UNIT      = 3,   // == REG_W_CONTROL (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
   REG_R_STATE_PROCESS   = 4,   // соотвествует REG_W_CNTRL_PROCESS (Ожидание, поджиг, Резка, Тушение, True Hole) или регистр режима работы

@@ -446,9 +446,7 @@ void StartDAC(void)
   {
     /* Start Error */
     Error_Handler();
-  }
-  
-     
+  }     
 }
 
 void StopDAC(void)

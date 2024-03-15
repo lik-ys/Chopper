@@ -37,7 +37,7 @@ void UpDateReadRg( eMBReg_t numRg )
   switch( numRg )    // 
   {
     case REG_R_PWM           : 
-      //SetMBRg( REG_R_PWM1, mbRegSet.Pwm1 );   
+      // -- «аписываем прочитанное из €чеек, далее сравниваем    
       SetMBRg( REG_R_PWM, GetMBRg(REG_W_SET_OUT_PWM) );
       break;
     case REG_R_RESERV           : 

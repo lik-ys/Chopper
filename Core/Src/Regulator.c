@@ -67,6 +67,8 @@
 
   SPid_t*   pReg;                // структура регулятора ПИД  
   
+  extern Mode_t   gManAvt;
+  
 /*===============================[ PRIVATE PSEUDO FUNCTIONS ]==================*/ 
 // Все макросы должны быть объявлены в этом разделе.  
 /*===============================[ PRIVATE FUNCTIONS ]=========================*/ 
@@ -555,7 +557,7 @@ void  RegErrorProcess( void )
     
   if ( 1 == gState.bit.bUpdateCom && (0!= mbRegSet.Current))
   {
-    SetMode( eAuto );    
+    if ( eAuto != gManAvt) SetMode( eAuto );    
   }else{}
   
   if ( (1 == gState.bit.RegError) && (1== pReg->reg.bit.bEnDis) )  // Ошибка регуляторв - выключаем

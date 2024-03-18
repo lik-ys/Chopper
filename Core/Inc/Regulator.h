@@ -35,8 +35,8 @@
 #include   "Config.h"
 /*===============================[ PUBLIC CONSTANTS ]=======================*/ 
 // Все частные #defines и constants должны быть объявлены в данном разделе. 
-#define PID_P   50
-#define PID_I   5
+#define PID_P   500
+#define PID_I   50
 #define PID_D   0
 #define PID_KOEFF_P   (float)1000.0
 #define PID_KOEFF_I   (float)100000.0
@@ -56,7 +56,7 @@ extern  SPid_t*                 pReg2;                // структура регулятора ПИ
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 void Regulator( void );
 void Regulator2ch( void );
-void SetPhase( int16_t phase );
+void SetPhase( int32_t phase );
 
 void InitReg( void );
 void RegOnOff( SPid_t* preg, uint16_t Enable );

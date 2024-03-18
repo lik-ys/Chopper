@@ -27,12 +27,13 @@ typedef struct _SPID
   int32_t    relErr;              // relative Error
   int32_t    preErr;
   uint32_t   Pos;                 // Posision - текущие измерение
-  uint32_t   pwm; ///
-  uint32_t   pwm_max; ///
-  uint32_t   pwm_min;   
-  volatile uint32_t   Com;                 // команда, уставка  // 0 - 4095
+  volatile   uint32_t   Com;                 // команда, уставка  // 0 - 4095
   uint32_t   preCom;              // предыдущая команда
   int32_t    dCom;                // (preCom - Com)
+
+  uint32_t   pwm; ///
+  uint32_t   pwm_max; ///
+  uint32_t   pwm_min;                
 //  uint32_t   initPos;             // начальная позиция  (измерение, записывается в момент получения очередной команды)
   float      step;                // Шаг интерполяции 
 

@@ -393,8 +393,11 @@ void  getADC1( void )
 void  getADC( void )
 {
   fVal[ eVoltage  ]  = 10*ConvADCtoFloat( AvAdc.Voltage,  VOLT  );
+  /// test regulator
+  ///fVal[ eCurrent1 ]  = 10*usRegHoldingBuf[0];/// 10*ConvADCtoFloat( AvAdc.Current1, CURR_1);
+  ///fVal[ eCurrent2 ]  = 10*usRegHoldingBuf[1];/// 10*ConvADCtoFloat( AvAdc.Current2, CURR_2);  
   fVal[ eCurrent1 ]  = 10*ConvADCtoFloat( AvAdc.Current1, CURR_1);
-  fVal[ eCurrent2 ]  = 10*ConvADCtoFloat( AvAdc.Current2, CURR_2);  
+  fVal[ eCurrent2 ]  = 10*ConvADCtoFloat( AvAdc.Current2, CURR_2); 
   //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual,  V_MANUAL);
 
 } // getADC()

@@ -170,6 +170,16 @@ void UpDateCom( uint32_t com )
   pReg->reg.bit.bUpdateCom = 1;
   pReg->reg.bit.bSetReached  = 0;
   pReg->reg.bit.bSetTimeOut  = 0;
+  pReg->reg.bit.bSaturOut = 0;
+  
+  pReg1->reg.bit.bSetReached  = 0;
+  pReg1->reg.bit.bSetTimeOut  = 0;
+  pReg1->reg.bit.bSaturOut = 0;
+  
+  pReg2->reg.bit.bSetReached  = 0;
+  pReg2->reg.bit.bSetTimeOut  = 0;
+  pReg2->reg.bit.bSaturOut = 0;
+  
   
 }// UpDateCom()
 
@@ -189,7 +199,7 @@ void SetCurr( float cur )
   * @retval	 
 BUG : Ошибка формирования ШИМ на 5 ячейки 
   */
-void  SetPhase( int16_t phase )
+void  SetPhase( int32_t phase )
 {
   ///if ( NULL == pReg ) return;
   
@@ -234,23 +244,7 @@ void  SetPhase( int16_t phase )
       hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (uint16_t)floor( gPh.ph2 );
       hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (uint16_t)floor( fabs(gPh.ph2 + data - TIM_PERIOD_B));      
     }      
-  }else;
-  
-  if ( phase > TIM_PERIOD_B  )  
-  {
-    phase = TIM_PERIOD_B;
-    if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 1; 
-  }
-  else 
-  {
-    if ( phase < PH_SHIFT )  
-    {
-      phase = PH_SHIFT;
-      if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 1; 
-    }else
-      if ( pReg->reg.bit.bEnDis ) pReg->reg.bit.bSaturOut = 0; 
-  }  
-  
+  }else;  
 } // SetPhase()
 
 /**
@@ -258,7 +252,7 @@ void  SetPhase( int16_t phase )
   * @param  
   * @retval	  
   */
-void SetChPhase( int16_t phase, NumParams_t ch )
+void SetChPhase( int32_t phase, NumParams_t ch )
 {  
   if ( NULL == pReg ) return;
   
@@ -277,7 +271,10 @@ void SetChPhase( int16_t phase, NumParams_t ch )
   if ( phase > TIM_PERIOD_B)  {
     WR_DEBUG("error");
     phase = TIM_PERIOD_B - 5;
-  }
+    pReg->reg.bit.bSaturOut  = 1; 
+    pReg1->reg.bit.bSaturOut = 1; 
+    pReg2->reg.bit.bSaturOut = 1;    
+  }else;
   
   data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;
   
@@ -288,21 +285,26 @@ void SetChPhase( int16_t phase, NumParams_t ch )
     case CURR_1:
       if ( TIM_PERIOD_B >= ( gPh.ph1 + data ) + PH_SHIFT )
       {
-        hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data );  
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (uint16_t)floor( gPh.ph1 ); 
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (uint16_t)floor( gPh.ph1  + data ); 
         
       }else  if ( TIM_PERIOD_B < ( gPh.ph1 + data ) - PH_SHIFT)
       {
-        hhrtim1.Instance->sTimerxRegs[ 1 ].CMP1xR  = (int)floor( gPh.ph1  + data) - TIM_PERIOD_B; 
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP1xR  = (uint16_t)floor( gPh.ph1 ); 
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP2xR  = (uint16_t)floor( fabs(gPh.ph1 + data - TIM_PERIOD_B)); 
       }       
       break;
     case CURR_2:
       if ( TIM_PERIOD_B >= ( gPh.ph2 + data ) + PH_SHIFT )
       { 
-        hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2  + data);
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (uint16_t)floor( gPh.ph2 );
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (uint16_t)floor( gPh.ph2  + data);
+        
       }else  if ( TIM_PERIOD_B < ( gPh.ph2 + data ) - PH_SHIFT)
       {
-        hhrtim1.Instance->sTimerxRegs[ 1 ].CMP2xR  = (int)floor( gPh.ph2 + PH_SHIFT/2 + data) - TIM_PERIOD_B;      
-      }        
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP3xR  = (uint16_t)floor( gPh.ph2 );
+        hhrtim1.Instance->sTimerxRegs[ HRTIM_TIMERINDEX_TIMER_B ].CMP4xR  = (uint16_t)floor( fabs(gPh.ph2 + data - TIM_PERIOD_B));      
+      }       
       break;
     }
   }
@@ -440,9 +442,57 @@ void Regulator2ch( void )
   
   int pwm1 = (int)floor( out1 );
   int pwm2 = (int)floor( out2 );
+  if ( pwm1 < 0 ) pwm1 = 0;
+  if ( pwm2 < 0 ) pwm2 = 0;
   
-  SetChPhase( pwm1, CURR_1 ); pReg1->pwm = pwm1;
-  SetChPhase( pwm2, CURR_2 ); pReg2->pwm = pwm2;
+  if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 
+  {
+    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
+    {
+      pReg->reg.bit.bSaturOut  = 1; 
+      pReg1->reg.bit.bSaturOut = 1; 
+      pReg2->reg.bit.bSaturOut = 1;       
+    }    
+    pwm1 = pReg1->pwm_max *(TIM_PERIOD_B / 100 ); 
+  }
+  if ( pwm2 > (TIM_PERIOD_B / 100 )* pReg2->pwm_max) 
+  {
+    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
+    {
+      pReg->reg.bit.bSaturOut  = 1; 
+      pReg1->reg.bit.bSaturOut = 1; 
+      pReg2->reg.bit.bSaturOut = 1;       
+    }    
+      pwm2 = pReg2->pwm_max *(TIM_PERIOD_B / 100 );   
+  }  
+  if (pwm1 < (TIM_PERIOD_B / 100 )* pReg1->pwm_min ) 
+  {
+    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
+    {
+      pReg->reg.bit.bSaturOut  = 1; 
+      pReg1->reg.bit.bSaturOut = 1; 
+      pReg2->reg.bit.bSaturOut = 1;       
+    }    
+    pwm1 = pReg1->pwm_min *(TIM_PERIOD_B / 100 ); 
+  }
+  if (pwm2 < (TIM_PERIOD_B / 100 )* pReg2->pwm_min ) 
+  {
+    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
+    {
+      pReg->reg.bit.bSaturOut  = 1; 
+      pReg1->reg.bit.bSaturOut = 1; 
+      pReg2->reg.bit.bSaturOut = 1;       
+    }    
+    pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
+  }
+  
+  
+  
+  SetPhase(pwm1);//SetChPhase( pwm1, CURR_1 ); 
+  pReg1->pwm = pwm1;
+  //SetPhase(pwm2);
+  //SetChPhase( pwm2, CURR_2 ); 
+  pReg2->pwm = pwm2;
   
   HAL_GPIO_TogglePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin );
   

@@ -49,21 +49,21 @@ void UpDateReadRg( eMBReg_t numRg )
     case REG_R_CURR_1:
       {
         // comment for testing Reg.
-        fVal[eCurrent1] = 1000 * ConvADCtoFloat( GetAdc( eCurrent1 ), CURR_1);
+        //fVal[eCurrent1] = 1000 * ConvADCtoFloat( GetAdc( eCurrent1 ), CURR_1);
         SetMBRg( REG_R_CURR_1, (uint16_t)(1*fVal[eCurrent1] ));  
       }
       break;
     case REG_R_CURR_2:
       {
         // comment for testing Reg.
-        fVal[eCurrent2] = 1000 * ConvADCtoFloat( GetAdc( eCurrent2 ), CURR_2);
+        ///fVal[eCurrent2] = 1000 * ConvADCtoFloat( GetAdc( eCurrent2 ), CURR_2);
         SetMBRg( REG_R_CURR_2, (uint16_t)(1*fVal[eCurrent2] ));   
       }
       break;
     case REG_R_IN_VOLT:
       {
         // comment for testing Reg.
-        fVal[eVoltage ] = 1000 * ConvADCtoFloat( GetAdc( eVoltage ), VOLT);
+        //fVal[eVoltage ] = 1000 * ConvADCtoFloat( GetAdc( eVoltage ), VOLT);
         SetMBRg( REG_R_IN_VOLT, (uint16_t)(1*fVal[eVoltage] ));
       }
       break;

@@ -59,6 +59,8 @@ static uint32_t    gTime_ms = 0;
 
 float  fCom = 0; 
 static StSlope_t   gStateSlope;
+
+// TODO Плавный разворот за 500 мс уставки ШИМ от старта поджига до устаки ШИМ
  
 /*===============================[ PUBLIC  VARIABLES ]=========================*/ 
 // Все глобальные переменные должны быть заданы в этом разделе.  
@@ -83,7 +85,7 @@ static StSlope_t   gStateSlope;
 void SlopeStart( SPid_t*   p_reg )
 {
   if ( SLOPE_IDLE != gStateSlope) return;  // 
-  
+  // TODO плавный развор ШИМ
   p_reg->dCom = p_reg->Com - p_reg->Pos;
   p_reg->step = p_reg->dCom / (float)SLOPE_TIME;
   fCom = p_reg->Com = p_reg->Pos;

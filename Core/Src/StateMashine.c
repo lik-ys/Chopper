@@ -727,13 +727,13 @@ void PhaseFailure( void )
   {
       if ( ++cntF > 10 && ( 0 == TstStRegComm( BIT_ST_UNIT_PHASE_FAILURE) ) ) 
       {
-        SetStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
+        //SetStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
         cntF = 0;
       }
   }else{
       if ( ++cntF > 10 &&  (0 != TstStRegComm( BIT_ST_UNIT_PHASE_FAILURE) ) )
       {
-        ClrStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
+        //ClrStRegComm( BIT_ST_UNIT_PHASE_FAILURE );
         cntF = 0;
       }
   }    

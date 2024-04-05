@@ -36,7 +36,7 @@ typedef struct _SPID
   uint32_t   pwm_min;                
 //  uint32_t   initPos;             // начальна€ позици€  (измерение, записываетс€ в момент получени€ очередной команды)
   float      step;                // Ўаг интерпол€ции 
-
+  float      fCom;
   union REG_REGUL{
     uint16_t word;
     struct BITS {

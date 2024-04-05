@@ -56,8 +56,6 @@ void vMBTimerISR( void );
 
 
 static uint32_t    gTime_ms = 0;
-
-float  fCom = 0; 
 static StSlope_t   gStateSlope;
 
 // TODO Плавный разворот за 500 мс уставки ШИМ от старта поджига до устаки ШИМ
@@ -88,7 +86,7 @@ void SlopeStart( SPid_t*   p_reg )
   // TODO плавный развор ШИМ
   p_reg->dCom = p_reg->Com - p_reg->Pos;
   p_reg->step = p_reg->dCom / (float)SLOPE_TIME;
-  fCom = p_reg->Com = p_reg->Pos;
+  p_reg->fCom = p_reg->Com = p_reg->Pos;
   gTime_ms = 0;
   
   gStateSlope = SLOPE_START;
@@ -112,7 +110,7 @@ void SlopeEnd( void )
   * @param  
   * @retval 
   */
-void SlopeInc( void )
+void SlopeInc( SPid_t*   p_reg )
 {  
   if ( ++gTime_ms > SLOPE_TIME )  
   {
@@ -121,16 +119,16 @@ void SlopeInc( void )
   }
   else
   { 
-    fCom += pReg->step;
+    p_reg->fCom += p_reg->step;
     gStateSlope = SLOPE_RUN;
-    if ( fCom < 0 ) 
-      fCom = 0;
-    if ( fCom < 2*ADC_MAX )
+    if ( p_reg->fCom < 0 ) 
+      p_reg->fCom = 0;
+    if ( p_reg->fCom < 2*ADC_MAX )
     {
-      pReg->Com  = (int)floor(fCom);
+      p_reg->Com  = (int)floor(p_reg->fCom);
     }else
     {
-      fCom = 2*ADC_MAX;
+      p_reg->fCom = 2*ADC_MAX;
     }
 
   }  
@@ -143,7 +141,11 @@ void SlopeInc( void )
   */
 void HAL_TIM_PeriodElapsedCallback( TIM_HandleTypeDef *htim )
 {
-  if ( htim == pSlopeTim )  SlopeInc( );
+  if ( htim == pSlopeTim )  
+  {
+    SlopeInc( pReg1 );
+    SlopeInc( pReg2 );
+  }else;
   if ( htim == pMBTim    )  vMBTimerISR( );
   
 }//HAL_TIM_PeriodElapsedCallback()

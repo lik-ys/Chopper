@@ -106,6 +106,7 @@ void InitReg( void )
   pReg->dState  = 0;  pReg->iState  = 0;  
   pReg1->dState = 0;  pReg1->iState = 0;    
   pReg2->dState = 0;  pReg2->iState = 0; 
+  pReg1->fCom = 0.0;  pReg2->fCom = 0.0;
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
   pReg->pwm_max = 100 - PH_SHIFT;  pReg1->pwm_max = 100 - PH_SHIFT;  pReg2->pwm_max = 100 - PH_SHIFT;
@@ -419,8 +420,7 @@ void Regulator2ch( void )
   tmpf1  = data1;
   pReg2->Pos = data2;
   tmpf2  = data2;  
-  
-  
+    
   pReg1->Err = pReg1->Com - pReg1->Pos;
   pReg1->relErr = (int)floor( 100.0 * ((float)pReg1->Err / (float)pReg1->Com ) );
   pReg2->Err = pReg2->Com - pReg2->Pos;
@@ -485,9 +485,6 @@ void Regulator2ch( void )
     }    
     pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
   }
-  
-  
-  
   SetPhase(pwm1);//SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
   //SetPhase(pwm2);
@@ -514,7 +511,7 @@ void FixCommand( SPid_t* preg )
     if ( preg->iState >= preg->iMax ) preg->iState -= 2;
     if ( preg->iState == preg->iMin ) preg->iState += 2;   
     
-    //SlopeStart( );
+    SlopeStart( preg );
     
     preg->preCom =  preg->Com;    
   }else{
@@ -524,11 +521,11 @@ void FixCommand( SPid_t* preg )
       SaveSysTickCntEvent( EV_REGULATOR_START );
       if ( SLOPE_THRESHOLD < abs( preg->Com - preg->preCom ) )
       { 
-        //SlopeStart( preg );
+        SlopeStart( preg );
       }
     }
   }
-  
+  // —брос бит, при смене знака ошибки
   if ( ((preg->Err > 0) && (preg->preErr < 0 )) || ((preg->Err < 0) && (preg->preErr > 0)) )
   {
     preg->reg.bit.bSaturOut     = 0;

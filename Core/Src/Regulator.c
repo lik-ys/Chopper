@@ -181,7 +181,16 @@ void UpDateCom( uint32_t com )
   pReg2->reg.bit.bSetTimeOut  = 0;
   pReg2->reg.bit.bSaturOut = 0;
   
-  
+  if ( 0 != mbRegSet.I && 0 != mbRegSet.P) 
+  {
+    pReg1->pGain = mbRegSet.P / PID_KOEFF_P;
+    pReg1->iGain = mbRegSet.I / PID_KOEFF_I;    
+    pReg1->dGain = mbRegSet.D / PID_KOEFF_D;
+    
+    pReg2->pGain = mbRegSet.P / PID_KOEFF_P;
+    pReg2->iGain = mbRegSet.I / PID_KOEFF_I;  
+    pReg2->dGain = mbRegSet.D / PID_KOEFF_D;
+  }
 }// UpDateCom()
 
 /**
@@ -255,7 +264,13 @@ void  SetPhase( int32_t phase )
   */
 void SetChPhase( int32_t phase, NumParams_t ch )
 {  
-  if ( NULL == pReg ) return;
+  SPid_t*   p_reg;
+  
+  if ( ch == CURR_1)  p_reg = pReg1;
+  if ( ch == CURR_2)  p_reg = pReg2;
+  
+  
+  if ( NULL == p_reg ) return;
   
   float   data;
   
@@ -272,14 +287,13 @@ void SetChPhase( int32_t phase, NumParams_t ch )
   if ( phase > TIM_PERIOD_B)  {
     WR_DEBUG("error");
     phase = TIM_PERIOD_B - 5;
-    pReg->reg.bit.bSaturOut  = 1; 
-    pReg1->reg.bit.bSaturOut = 1; 
-    pReg2->reg.bit.bSaturOut = 1;    
+    p_reg->reg.bit.bSaturOut  = 1; 
+  
   }else;
   
   data = (TIM_PERIOD_B - PH_SHIFT) * phase / TIM_PERIOD_B;
   
-  if ( ( 0 == pReg->reg.bit.bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
+  if ( ( 0 == p_reg->reg.bit.bSaturOut) /*&& (data > 5)*/ && (data < TIM_PERIOD_B) )
   {  
     switch( ch )
     {
@@ -397,7 +411,7 @@ void Regulator( void )
 /**
   * @brief стабилизация
   * @param  
-  * @retval 
+  * @retval  BUG при включении автокол режим
   */
 void Regulator2ch( void )
 {  
@@ -422,9 +436,9 @@ void Regulator2ch( void )
   tmpf2  = data2;  
     
   pReg1->Err = pReg1->Com - pReg1->Pos;
-  pReg1->relErr = (int)floor( 100.0 * ((float)pReg1->Err / (float)pReg1->Com ) );
+  if (0 != pReg1->Com) pReg1->relErr = (int)floor( 100.0 * ((float)pReg1->Err / (float)pReg1->Com ) );
   pReg2->Err = pReg2->Com - pReg2->Pos;
-  pReg2->relErr = (int)floor( 100.0 * ((float)pReg2->Err / (float)pReg2->Com ) );  
+  if (0 != pReg2->Com) pReg2->relErr = (int)floor( 100.0 * ((float)pReg2->Err / (float)pReg2->Com ) );  
   
   if ( ( 1 == IsRegStable( pReg1 ) )&& ( 1 == IsRegStable( pReg2 ) )) return;
   
@@ -444,7 +458,7 @@ void Regulator2ch( void )
   int pwm2 = (int)floor( out2 );
   if ( pwm1 < 0 ) pwm1 = 0;
   if ( pwm2 < 0 ) pwm2 = 0;
-  
+  /*
   if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 
   {
     if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
@@ -485,10 +499,12 @@ void Regulator2ch( void )
     }    
     pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
   }
-  SetPhase(pwm1);//SetChPhase( pwm1, CURR_1 ); 
+*/
+  //SetPhase(pwm1);//
+  SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
   //SetPhase(pwm2);
-  //SetChPhase( pwm2, CURR_2 ); 
+  SetChPhase( pwm2, CURR_2 ); 
   pReg2->pwm = pwm2;
   
   HAL_GPIO_TogglePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin );
@@ -511,7 +527,7 @@ void FixCommand( SPid_t* preg )
     if ( preg->iState >= preg->iMax ) preg->iState -= 2;
     if ( preg->iState == preg->iMin ) preg->iState += 2;   
     
-    SlopeStart( preg );
+    //SlopeStart( preg );
     
     preg->preCom =  preg->Com;    
   }else{
@@ -521,7 +537,7 @@ void FixCommand( SPid_t* preg )
       SaveSysTickCntEvent( EV_REGULATOR_START );
       if ( SLOPE_THRESHOLD < abs( preg->Com - preg->preCom ) )
       { 
-        SlopeStart( preg );
+        //SlopeStart( preg );
       }
     }
   }

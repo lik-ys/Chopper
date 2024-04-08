@@ -62,7 +62,7 @@ extern    uint16_t gAddr;
     
 uint16_t DataADC[ eChanMax ] = {0,0,};
 
-ADC_data_t ADCdata[ ADC_BUF_LENGHT ] = {0,0,};
+ADC_data_t ADCdata[ SIZE_CUR_BUF ] = {0,0,};
 
 SumAdc_t AvAdc = {0,0,};
 
@@ -100,7 +100,7 @@ LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
   { 4.41263675E-1 , -0   }},            // Voltage
 
   {{ 1.2099E-1,     -0.0 },             // current 1
-  { 1.10259898E-1,  -0.0 },             // current 2
+  { 1.10259898E-1,  -0.0 },             // current 2   TODO CALIBTATING
   { 4.12678271E-1 , -0   }},            // Voltage
 };                                    
                                        
@@ -264,7 +264,7 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
 static ADC_data_t min = { 10000, 10000, 10000 };
 static ADC_data_t max = { 0,0,   };
 
-#define     SIZE_CUR_BUF    16
+
 float32_t        Cur1Buf[ SIZE_CUR_BUF ] = { 0,0, };
 float32_t        Cur2Buf[ SIZE_CUR_BUF ] = { 0,0, };
 FifoBuf_t        Cur1_Fifo = { FIFO_EMPTY, 0, sizeof(Cur1Buf), 0,0, sizeof(float32_t), Cur1Buf, SIZE_CUR_BUF - 1 };
@@ -291,15 +291,15 @@ void ADC_Process( void )
   if ( gState.bit.Adc )
   {  
     gState.bit.Adc = 0;
-    for ( uint16_t i = 0; i < ADC_BUF_LENGHT; i++ )
+    for ( uint16_t i = 0; i < SIZE_CUR_BUF; i++ )
     {
       SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  
       SumAdc.Current1  += ADCdata[ i ].Current1>>2;
       SumAdc.Current2  += ADCdata[ i ].Current2>>2; 
     }   
-    SumAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
-    SumAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
-    SumAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
+    SumAdc.Voltage   = SumAdc.Voltage  / (SIZE_CUR_BUF >>2);  //возращаем 2 бита
+    SumAdc.Current1  = SumAdc.Current1 / (SIZE_CUR_BUF >>2);  
+    SumAdc.Current2  = SumAdc.Current2 / (SIZE_CUR_BUF >>2);  
     Cur_1 =  SumAdc.Current1;
     Cur_2 =  SumAdc.Current2;
     
@@ -333,17 +333,17 @@ void ADC_Process( void )
   
   if ( FIFO_FREE != Cur1_Fifo.state )
   {
-    AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));        
-    arm_rms_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1rms );
-    arm_std_f32( Cur1_Fifo.pBuf, ADC_BUF_LENGHT, &Cur1Std );
+    AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, SIZE_CUR_BUF, SIZE_CUR_BUF / 4 ));        
+    arm_rms_f32( Cur1_Fifo.pBuf, SIZE_CUR_BUF, &Cur1rms );
+    arm_std_f32( Cur1_Fifo.pBuf, SIZE_CUR_BUF, &Cur1Std );
     FlushFIFO( &Cur1_Fifo );
     DBG_ITM_Event(ITM_CH1, AvAdc.Current1 ); // не смог запустить графики    
   }else{} 
   if ( FIFO_FREE != Cur2_Fifo.state )
   {
-    AvAdc.Current2 = (uint32_t)floor(AverageN_DeleteX_f( (float32_t*)Cur2_Fifo.pBuf, ADC_BUF_LENGHT, ADC_BUF_LENGHT / 4 ));
-    arm_rms_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));
-    arm_std_f32( Cur2_Fifo.pBuf, ADC_BUF_LENGHT, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
+    AvAdc.Current2 = (uint32_t)floor(AverageN_DeleteX_f( (float32_t*)Cur2_Fifo.pBuf, SIZE_CUR_BUF, SIZE_CUR_BUF / 4 ));
+    arm_rms_f32( Cur2_Fifo.pBuf, SIZE_CUR_BUF, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));
+    arm_std_f32( Cur2_Fifo.pBuf, SIZE_CUR_BUF, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
     FlushFIFO( &Cur2_Fifo );
     DBG_ITM_Event(ITM_CH2, AvAdc.Current2 );
   }else{}   

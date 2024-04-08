@@ -251,7 +251,7 @@ void RCC_IRQHandler(void)
 void DMA1_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
- //// cntAdcDma++;    gState.bit.Adc = 1;
+  cntAdcDma++;    gState.bit.Adc = 1;
 //  if (cntAdcDma % 2 ) HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_RESET );//led_togle
 //  else HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
   /* USER CODE END DMA1_Channel1_IRQn 0 */

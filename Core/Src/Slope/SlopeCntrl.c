@@ -121,8 +121,7 @@ void SlopeInc( SPid_t*   p_reg )
   { 
     p_reg->fCom += p_reg->step;
     gStateSlope = SLOPE_RUN;
-    if ( p_reg->fCom < 0 ) 
-      p_reg->fCom = 0;
+    //if ( p_reg->fCom < 0 )  p_reg->fCom = 0;
     if ( p_reg->fCom < 2*ADC_MAX )
     {
       p_reg->Com  = (int)floor(p_reg->fCom);

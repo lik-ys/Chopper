@@ -62,7 +62,7 @@ extern    uint16_t gAddr;
     
 uint16_t DataADC[ eChanMax ] = {0,0,};
 
-ADC_data_t ADCdata[ SIZE_CUR_BUF ] = {0,0,};
+ADC_data_t ADCdata[ ADC_BUF_LENGHT ] = {0,0,};
 
 SumAdc_t AvAdc = {0,0,};
 
@@ -291,15 +291,15 @@ void ADC_Process( void )
   if ( gState.bit.Adc )
   {  
     gState.bit.Adc = 0;
-    for ( uint16_t i = 0; i < SIZE_CUR_BUF; i++ )
+    for ( uint16_t i = 0; i < ADC_BUF_LENGHT; i++ )
     {
       SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  
       SumAdc.Current1  += ADCdata[ i ].Current1>>2;
       SumAdc.Current2  += ADCdata[ i ].Current2>>2; 
     }   
-    SumAdc.Voltage   = SumAdc.Voltage  / (SIZE_CUR_BUF >>2);  //возращаем 2 бита
-    SumAdc.Current1  = SumAdc.Current1 / (SIZE_CUR_BUF >>2);  
-    SumAdc.Current2  = SumAdc.Current2 / (SIZE_CUR_BUF >>2);  
+    SumAdc.Voltage   = SumAdc.Voltage  / (ADC_BUF_LENGHT >>2);  //возращаем 2 бита
+    SumAdc.Current1  = SumAdc.Current1 / (ADC_BUF_LENGHT >>2);  
+    SumAdc.Current2  = SumAdc.Current2 / (ADC_BUF_LENGHT >>2);  
     Cur_1 =  SumAdc.Current1;
     Cur_2 =  SumAdc.Current2;
     

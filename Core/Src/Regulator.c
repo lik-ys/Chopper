@@ -507,7 +507,7 @@ void Regulator2ch( void )
   SetChPhase( pwm2, CURR_2 ); 
   pReg2->pwm = pwm2;
   
-  HAL_GPIO_TogglePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin );
+  HAL_GPIO_TogglePin( Test_Toggle2_GPIO_Port, Test_Toggle2_Pin );
   
   FixCommand( pReg1 );
   FixCommand( pReg2 );      

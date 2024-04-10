@@ -90,6 +90,8 @@
   
   uint32_t  gSec = 0;
   
+  uint16_t StSync = 0;
+  
   HAL_StatusTypeDef  HAL_st;  
     
   uint16_t ProcessTable[ 24 ];  
@@ -904,6 +906,12 @@ void HAL_HRTIM_Output2ResetCallback( HRTIM_HandleTypeDef *hhrtim,uint32_t TimerI
   //if (hhrtim == HRTIM_TIMERID_TIMER_B)   {
     HAL_HRTIM_WaveformCounterStop_DMA( hhrtim, HRTIM_TIMERID_MASTER);  
   //}
+}
+
+// TODO Проверить есть ли прерывание на выключение синхронизации
+void HAL_HRTIM_SynchronizationEventCallback(HRTIM_HandleTypeDef * hhrtim)
+{
+   StSync++;// TODO
 }
 /**
   * @}

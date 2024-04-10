@@ -44,9 +44,9 @@ typedef enum _MB_REG
   REG_R_STATE_PROCESS   = 4,   // соотвествует REG_W_CNTRL_PROCESS (Ожидание, поджиг, Резка, Тушение, True Hole) или регистр режима работы
   
   REG_R_PWM               ,
-  REG_R_RESERV            ,
-  REW_R_RESERV0         = 7 ,
-  
+  REG_R_FIRST_DAC            ,
+  REG_R_LAST_DAC         = 7 ,
+    
   REG_W_PID_P           = 40,
   REG_W_PID_I           = 41,
   REG_W_PID_D           = 42,
@@ -81,7 +81,10 @@ typedef enum _MB_REG
   REG_W_TIME12            ,//104  
 
   REG_W_FIRST_DAC         ,//105 точки начала и конца пилы ЦАП
-  REG_W_LAST_DAC          ,//104
+  REG_W_LAST_DAC          ,//106
+
+  REG_W_TIME_CUR_SLOPE_R   ,// Rise: 200...2000 ms
+  REG_W_TIME_CUR_SLOPE_F   ,// Fall: 200...2000 ms 
   
   REG_LAST = REG_W_LAST_DAC + 40         //
 } eMBReg_t;// _MB_REG

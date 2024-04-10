@@ -40,11 +40,11 @@ void UpDateReadRg( eMBReg_t numRg )
       // -- Записываем прочитанное из ячеек, далее сравниваем    
       SetMBRg( REG_R_PWM, GetMBRg(REG_W_SET_OUT_PWM) );
       break;
-    case REG_R_RESERV           : 
-      SetMBRg( REG_R_RESERV, GetMBRg(REG_W_FIRST_DAC ));
+    case REG_R_FIRST_DAC           : 
+      SetMBRg( REG_R_FIRST_DAC, GetMBRg(REG_W_FIRST_DAC ));
       break;
-    case REW_R_RESERV0:
-      SetMBRg( REW_R_RESERV0, GetMBRg(REG_W_LAST_DAC));
+    case REG_R_LAST_DAC:
+      SetMBRg( REG_R_LAST_DAC, GetMBRg(REG_W_LAST_DAC));
       break;
     case REG_R_CURR_1:
       {
@@ -93,18 +93,28 @@ void UpDateWriteRg( eMBReg_t numRg )
 {
   switch( numRg )
   {
-    case REG_W_CONTROL        : gCntrl.reg = (sMBcntrl_t)GetMBRg( REG_W_CONTROL );    
+    case REG_W_CONTROL        : 
+      gCntrl.reg = (sMBcntrl_t)GetMBRg( REG_W_CONTROL );    
       if ( CNTRL_STOP  == gCntrl.bit.bOnOffPwr )
       {
-        StopPWM();
-        //SetMBRg(REG_W_SET_OUT_CURRENT, mbRegSet.Current = 0);
-      }
+        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_F );
+        if ( Pwm.time > 100 ) 
+        {
+          Pwm.slope = 0 - mbRegSet.Pwm; // спад до нуля
+          SlopeStartPwm();       
+        }
+        else StopPWM( );
+      };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
+        Pwm.slope = mbRegSet.Pwm - DEF_PWM_START;  // TODO DEBUG
+        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
+        if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;
+        SlopeStartPwm();
+        mbRegSet.Pwm = DEF_PWM_START; 
         SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
-        StartPWM( );
-        if (gPwmSlope) SlopeStartPwm();
-      }      
+        StartPWM( );        
+      };      
       break;
     case REG_W_CNTRL_PROCESS  : gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
       gState.bit.bSetProcess = 1;
@@ -128,15 +138,15 @@ void UpDateWriteRg( eMBReg_t numRg )
       
     case REG_W_SET_OUT_PWM:
       // фиксируем разницу
-      gPwm_n  = GetMBRg( REG_W_SET_OUT_PWM );
-      if (abs( gPwm_n - mbRegSet.Pwm ) > 5 ) 
+      Pwm.newSet  = GetMBRg( REG_W_SET_OUT_PWM );
+      if (abs( Pwm.newSet - mbRegSet.Pwm ) > 5 ) 
       {
-        gPwmSlope = gPwm_n- mbRegSet.Pwm;
+        Pwm.slope = Pwm.newSet - mbRegSet.Pwm;
         SlopeStartPwm();
       }
       else {
-        gPwmSlope = 0;
-        mbRegSet.Pwm = gPwm_n;
+        Pwm.slope = 0;
+        mbRegSet.Pwm = Pwm.newSet;
       }
         
       //pReg->pwm = mbRegSet.Pwm;

@@ -51,10 +51,21 @@ typedef  enum
   SLOPE_ERR_STABLE  ,     // Ошибка поддержания режима  -> ?
   SLOPE_UPDATE            // Изменение амлидуды или частоты
 } StSlope_t;
+
+typedef struct
+{
+  uint32_t           tick  ; // count ticks
+  uint16_t           time  ; // time delta 
+  int16_t            slope ; // value delta 
+  uint16_t           newSet; // new set of PWM
+  float              step  ; // increment step 
+  float              acc   ; // accumulator value
+} Slope_t;
+
 /*===============================[ EXTERN VAR ]================================*/ 
 
 extern int16_t   gPwmSlope;
-extern uint16_t  gPwm_n;
+extern Slope_t   Pwm;
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 //inline                 // Inline функции (методы класса)

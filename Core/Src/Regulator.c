@@ -268,8 +268,7 @@ void SetChPhase( int32_t phase, NumParams_t ch )
   
   if ( ch == CURR_1)  p_reg = pReg1;
   if ( ch == CURR_2)  p_reg = pReg2;
-  
-  
+    
   if ( NULL == p_reg ) return;
   
   float   data;

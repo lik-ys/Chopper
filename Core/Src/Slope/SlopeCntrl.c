@@ -58,10 +58,8 @@ void vMBTimerISR( void );
 
 static uint32_t    gTime_ms = 0;
 static StSlope_t   gStateSlope;
-int16_t            gPwmSlope = 0;
-uint16_t           gPwm_n = 0;
-static float       stepPwm =0.0;
-static float       accPwm  =0.0;
+
+Slope_t Pwm = {0,0,0, 0.0, 0.0};
 
 // TODO Плавный разворот за 500 мс уставки ШИМ от старта поджига до устаки ШИМ
  
@@ -90,7 +88,7 @@ void SlopeStart( SPid_t*   p_reg )
   if ( SLOPE_IDLE != gStateSlope) return;  // 
   // TODO плавный развор ШИМ
   p_reg->dCom = p_reg->Com - p_reg->Pos;
-  p_reg->step = p_reg->dCom / (float)SLOPE_TIME;
+  p_reg->step = p_reg->dCom / (float)DEF_SLOPE_TIME;
   p_reg->fCom = p_reg->Com = p_reg->Pos;
   gTime_ms = 0;
   
@@ -112,8 +110,9 @@ void SlopeEnd( void )
     Error_Handler();
   }  
   gStateSlope = SLOPE_IDLE;
-  accPwm = 0.0;
-  stepPwm = 0.0;
+  Pwm.acc = 0.0;
+  Pwm.step = 0.0;
+  Pwm.slope = 0;
 }
 /**
   * @brief
@@ -122,7 +121,7 @@ void SlopeEnd( void )
   */
 void SlopeInc( SPid_t*   p_reg )
 {  
-  if ( ++gTime_ms > SLOPE_TIME )  
+  if ( ++gTime_ms > DEF_SLOPE_TIME )  
   {
     gStateSlope = SLOPE_END;
     SlopeEnd( );   
@@ -139,7 +138,6 @@ void SlopeInc( SPid_t*   p_reg )
     {
       p_reg->fCom = 2*ADC_MAX;
     }
-
   }  
 }//SlopeInc()
 
@@ -152,9 +150,9 @@ void HAL_TIM_PeriodElapsedCallback( TIM_HandleTypeDef *htim )
 {
   if ( htim == pSlopeTim )  
   {
-    //SlopeInc( pReg1 );
+    //SlopeInc( pReg1 ); // todo - переключение на плавнй разворот регулятором
     //SlopeInc( pReg2 );
-    SlopeIncPwm();
+    SlopeIncPwm(); // разворот ШИМом
     
   }else;
   if ( htim == pMBTim    )  vMBTimerISR( );
@@ -171,12 +169,14 @@ void SlopeStartPwm( void )
 {
   if ( SLOPE_IDLE != gStateSlope) return;  //
 
-  if ( gPwmSlope != 0 ) 
+  if ( Pwm.slope != 0 ) // Pwm.slope TODO
   {
-    accPwm      = mbRegSet.Pwm;
-    gStateSlope = SLOPE_START; 
-    gTime_ms    = 0;
-    stepPwm     = ( gPwm_n - mbRegSet.Pwm ) / (float)SLOPE_TIME;
+    gStateSlope = SLOPE_START;
+    
+    Pwm.acc  = mbRegSet.Pwm; // начинаем от текущей уставки
+    Pwm.tick = 0;
+    if ( Pwm.time > 0 )Pwm.step = Pwm.slope / (float)Pwm.time;    
+    else gStateSlope = SLOPE_IDLE;
   }else;
   
   if ( HAL_TIM_Base_Start_IT(&htim3) != HAL_OK )
@@ -185,25 +185,30 @@ void SlopeStartPwm( void )
   }   
 }// SlopeStart()
 
+/**
+*
+*/
 void SlopeIncPwm( void )
 {  
-  if ( ++gTime_ms > SLOPE_TIME )  
+  if ( ++Pwm.tick > Pwm.time ) //
   {
     gStateSlope = SLOPE_END;
     SlopeEnd( );   
   }
   else
   { 
-    accPwm += stepPwm ;
-    mbRegSet.Pwm = (int)floor(accPwm);
+    Pwm.acc += Pwm.step;    
+    mbRegSet.Pwm = (int)floor(Pwm.acc); //
     gState.bit.bSetPwm1 = 1;
     gStateSlope = SLOPE_RUN;
 
     if ( mbRegSet.Pwm > pReg->pwm_max )
     {
+      mbRegSet.Pwm = pReg->pwm_max;
     }else;
   }   
-}
+}// SlopeIncPwm()
+
 /**
   * @}
   */

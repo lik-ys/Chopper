@@ -44,6 +44,7 @@
 #include    "main.h"    // 
 #include    "SlopeCntrl.h"          //
 #include    "Regulator.h"
+#include    "StateMashine.h"    
 
 void vMBTimerISR( void );  
 
@@ -57,6 +58,10 @@ void vMBTimerISR( void );
 
 static uint32_t    gTime_ms = 0;
 static StSlope_t   gStateSlope;
+int16_t            gPwmSlope = 0;
+uint16_t           gPwm_n = 0;
+static float       stepPwm =0.0;
+static float       accPwm  =0.0;
 
 // TODO Плавный разворот за 500 мс уставки ШИМ от старта поджига до устаки ШИМ
  
@@ -97,6 +102,9 @@ void SlopeStart( SPid_t*   p_reg )
   }   
 }// SlopeStart()
 
+/*
+*
+*/
 void SlopeEnd( void )
 {
   if (HAL_TIM_Base_Stop_IT(&htim3) != HAL_OK )
@@ -104,6 +112,8 @@ void SlopeEnd( void )
     Error_Handler();
   }  
   gStateSlope = SLOPE_IDLE;
+  accPwm = 0.0;
+  stepPwm = 0.0;
 }
 /**
   * @brief
@@ -142,14 +152,58 @@ void HAL_TIM_PeriodElapsedCallback( TIM_HandleTypeDef *htim )
 {
   if ( htim == pSlopeTim )  
   {
-    SlopeInc( pReg1 );
-    SlopeInc( pReg2 );
+    //SlopeInc( pReg1 );
+    //SlopeInc( pReg2 );
+    SlopeIncPwm();
+    
   }else;
   if ( htim == pMBTim    )  vMBTimerISR( );
   
 }//HAL_TIM_PeriodElapsedCallback()
 
 
+/**
+  * @brief
+  * @param  
+  * @retval 
+  */
+void SlopeStartPwm( void )
+{
+  if ( SLOPE_IDLE != gStateSlope) return;  //
+
+  if ( gPwmSlope != 0 ) 
+  {
+    accPwm      = mbRegSet.Pwm;
+    gStateSlope = SLOPE_START; 
+    gTime_ms    = 0;
+    stepPwm     = ( gPwm_n - mbRegSet.Pwm ) / (float)SLOPE_TIME;
+  }else;
+  
+  if ( HAL_TIM_Base_Start_IT(&htim3) != HAL_OK )
+  {
+    Error_Handler();
+  }   
+}// SlopeStart()
+
+void SlopeIncPwm( void )
+{  
+  if ( ++gTime_ms > SLOPE_TIME )  
+  {
+    gStateSlope = SLOPE_END;
+    SlopeEnd( );   
+  }
+  else
+  { 
+    accPwm += stepPwm ;
+    mbRegSet.Pwm = (int)floor(accPwm);
+    gState.bit.bSetPwm1 = 1;
+    gStateSlope = SLOPE_RUN;
+
+    if ( mbRegSet.Pwm > pReg->pwm_max )
+    {
+    }else;
+  }   
+}
 /**
   * @}
   */

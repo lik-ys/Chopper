@@ -52,12 +52,17 @@ typedef  enum
   SLOPE_UPDATE            // Изменение амлидуды или частоты
 } StSlope_t;
 /*===============================[ EXTERN VAR ]================================*/ 
-//extern    int ext_var;
+
+extern int16_t   gPwmSlope;
+extern uint16_t  gPwm_n;
+
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 //inline                 // Inline функции (методы класса)
                        
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 void SlopeStart( SPid_t*   p_reg );
+void SlopeStartPwm( );
+void SlopeIncPwm( );
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла
                        

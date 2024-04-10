@@ -56,7 +56,7 @@
 #define REG_COM_DIFF        10
 
 #define PH_SHIFT        3
-#define N_FILTERS_      (16.0)
+#define N_FILTERS_      (6.0)
 
 #define SLOPE_THRESHOLD 300 
 
@@ -66,7 +66,7 @@
 #define MB_TIME_OUT_NO_FRAME 2000 // sec
 
 ///--- Slope ------------------------------------------
-#define SLOPE_TIME      20.0 //ms
+#define SLOPE_TIME      500.0 //ms
 ///--- ------------------------------------------
 ///--- ------------------------------------------
 #define TEST_PHASE 1    //  јдреса 4-6 делаем 1-3 провере€м симметричность токов на €ч 4-6

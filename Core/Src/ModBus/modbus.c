@@ -24,7 +24,7 @@
 #include  "StateMashine.h"
 #include  "Analog.h"
 #include  "Regulator.h"
-
+#include  "../Slope/SlopeCntrl.h"
 /* ----------------------- Static variables - ModBus Data -------------------*/
 
 /**
@@ -101,8 +101,9 @@ void UpDateWriteRg( eMBReg_t numRg )
       }
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
-        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm );         
+        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
         StartPWM( );
+        if (gPwmSlope) SlopeStartPwm();
       }      
       break;
     case REG_W_CNTRL_PROCESS  : gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
@@ -111,22 +112,33 @@ void UpDateWriteRg( eMBReg_t numRg )
       
     case REG_W_PID_P:
       mbRegSet.P = GetMBRg( REG_W_PID_P );
-      pReg->pGain = (float)(mbRegSet.P/PID_KOEFF_P);
+      pReg1->pGain=pReg2->pGain=pReg->pGain = (float)(mbRegSet.P/PID_KOEFF_P);
       gState.bit.bUpdatePID_P = 1;
       break;
     case REG_W_PID_I:
       mbRegSet.I = GetMBRg( REG_W_PID_I );
-      pReg->iGain = (float)(mbRegSet.I/PID_KOEFF_I);
+      pReg1->iGain=pReg2->iGain=pReg->iGain = (float)(mbRegSet.I/PID_KOEFF_I);
       gState.bit.bUpdatePID_I = 1;
       break;
     case REG_W_PID_D:
       mbRegSet.D = GetMBRg( REG_W_PID_D );
-      pReg->dGain = (float)(mbRegSet.D/PID_KOEFF_D);
+      pReg1->dGain=pReg2->dGain=pReg->dGain = (float)(mbRegSet.D/PID_KOEFF_D);
       gState.bit.bUpdatePID_D = 1;
       break;
       
-    case REG_W_SET_OUT_PWM:   
-      mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
+    case REG_W_SET_OUT_PWM:
+      // фиксируем разницу
+      gPwm_n  = GetMBRg( REG_W_SET_OUT_PWM );
+      if (abs( gPwm_n - mbRegSet.Pwm ) > 5 ) 
+      {
+        gPwmSlope = gPwm_n- mbRegSet.Pwm;
+        SlopeStartPwm();
+      }
+      else {
+        gPwmSlope = 0;
+        mbRegSet.Pwm = gPwm_n;
+      }
+        
       //pReg->pwm = mbRegSet.Pwm;
       if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_max;
       if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_min;

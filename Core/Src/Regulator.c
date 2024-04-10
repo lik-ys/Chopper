@@ -424,8 +424,8 @@ void Regulator2ch( void )
   int32_t static tmpf2 = 0;
   int32_t data1, data2;
   
-  data1 = pReg1->Pos = (int)floor( fVal[ eCurrent1 ]);
-  data2 = pReg2->Pos = (int)floor( fVal[ eCurrent2 ]);
+  data1 = (int)floor( fVal[ eCurrent1 ]);
+  data2 = (int)floor( fVal[ eCurrent2 ]);
   
   data1 = (uint32_t) (((1/N_FILTERS_)  * data1 ) + ((N_FILTERS_ - 1) * (tmpf1 / N_FILTERS_)));
   data2 = (uint32_t) (((1/N_FILTERS_)  * data2 ) + ((N_FILTERS_ - 1) * (tmpf2 / N_FILTERS_)));

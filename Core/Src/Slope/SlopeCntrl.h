@@ -57,7 +57,7 @@ typedef struct
   uint32_t           tick  ; // count ticks
   uint16_t           time  ; // time delta 
   int16_t            slope ; // value delta 
-  uint16_t           newSet; // new set of PWM
+  uint16_t           oldSet; // new set of PWM
   float              step  ; // increment step 
   float              acc   ; // accumulator value
 } Slope_t;

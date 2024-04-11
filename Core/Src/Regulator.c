@@ -209,9 +209,14 @@ void SetCurr( float cur )
   * @retval	 
 BUG : Ошибка формирования ШИМ на 5 ячейки 
   */
+int gamma[ 10 ] = {0, 0};
+
 void  SetPhase( int32_t phase )
 {
   ///if ( NULL == pReg ) return;
+  
+  static int si = 0;
+  if (si < 10) gamma[si++] = phase;
   
   float   data;
   

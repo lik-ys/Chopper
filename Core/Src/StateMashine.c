@@ -421,14 +421,14 @@ void InitPhase( void )
   if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
       gPh.ph1 = (addr-1)* grad30 + 2;
-      gPh.ph2 = (addr  )* grad30;      
+      gPh.ph2 = gPh.ph1;// = (addr  )* grad30;      
       //hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       //hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 
-        ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] );  
-        ShiftDacBuf( DacOut2,Dac2_Shift [gAddr-1] ); 
+        ShiftDacBuf( DacOut1,25);////Dac1_Shift [gAddr-1] );  
+        ShiftDacBuf( DacOut2,25);////Dac2_Shift [gAddr-1] ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 
@@ -483,7 +483,7 @@ void StartPWM( void )
   if ( cntStart > 0) return;
   
   //HRTIM1_Init();
-  HAL_Delay(15); // TODO !!!
+  ////HAL_Delay(15); // TODO !!!
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();
@@ -583,7 +583,7 @@ void StopPWM( void )
 //  HAL_COMP_Init(pCompCur1);
 //  HAL_COMP_Init(pCompCur2);  
   //ClrInputFault();
-  StopDAC();
+
   if ( HAL_HRTIM_STATE_RESET != hhrtim1.State ){ 
     if ( HAL_OK != HAL_HRTIM_WaveformOutputStop( &hhrtim1, HRTIM_OUTPUT_TB1 + HRTIM_OUTPUT_TB2 ) //+ HRTIM_OUTPUT_TC1 + HRTIM_OUTPUT_TC2); 
         )
@@ -624,7 +624,7 @@ void StopPWM( void )
   RegOnOff( pReg1, _OFF);
   RegOnOff( pReg2, _OFF);
   //HAL_ADC_Stop(&hadc1);
-  
+  StopDAC();
   ///HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 0);  
   ///HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_2, DAC_ALIGN_12B_R, 0);   
 }

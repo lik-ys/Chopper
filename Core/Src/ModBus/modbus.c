@@ -107,13 +107,16 @@ void UpDateWriteRg( eMBReg_t numRg )
       };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
+        /*
         Pwm.slope = mbRegSet.Pwm - DEF_PWM_START;  // TODO DEBUG
         Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
         if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;
-        SlopeStartPwm();
-        mbRegSet.Pwm = DEF_PWM_START; 
+        mbRegSet.Pwm = DEF_PWM_START;
+        */
         SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
-        StartPWM( );        
+        StartPWM( );    
+        //SlopeStartPwm();
+                 
       };      
       break;
     case REG_W_CNTRL_PROCESS  : gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
@@ -138,15 +141,17 @@ void UpDateWriteRg( eMBReg_t numRg )
       
     case REG_W_SET_OUT_PWM:
       // фиксируем разницу
-      Pwm.newSet  = GetMBRg( REG_W_SET_OUT_PWM );
-      if (abs( Pwm.newSet - mbRegSet.Pwm ) > 5 ) 
+      Pwm.oldSet  = mbRegSet.Pwm;
+      mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
+      Pwm.slope = mbRegSet.Pwm - Pwm.oldSet;
+      if ( abs( Pwm.slope ) > 15 ) 
       {
-        Pwm.slope = Pwm.newSet - mbRegSet.Pwm;
-        SlopeStartPwm();
+        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
+        if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;  
+        //SlopeStartPwm();
       }
       else {
         Pwm.slope = 0;
-        mbRegSet.Pwm = Pwm.newSet;
       }
         
       //pReg->pwm = mbRegSet.Pwm;

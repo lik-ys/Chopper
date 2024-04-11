@@ -198,6 +198,9 @@ void SlopeIncPwm( void )
   else
   { 
     Pwm.acc += Pwm.step;    
+    if (Pwm.acc < 0  ) Pwm.acc = 0;
+    if (Pwm.acc > 99 ) Pwm.acc = 95;
+    
     mbRegSet.Pwm = (int)floor(Pwm.acc); //
     gState.bit.bSetPwm1 = 1;
     gStateSlope = SLOPE_RUN;

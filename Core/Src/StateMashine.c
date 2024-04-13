@@ -577,6 +577,8 @@ void StartPWM( void )
 */
 void StopPWM( void )
 {
+  if (0 == mbRegStatus.bit.bOnOffPwr ) return;
+  
   if ( cntStart > 0 ) cntStart--;
   ClrStRegComm( BIT_ST_UNIT_ON_OFF );
   //mbRegStatus.status.on_off = 0;
@@ -623,6 +625,7 @@ void StopPWM( void )
   RegOnOff( pReg,  _OFF);
   RegOnOff( pReg1, _OFF);
   RegOnOff( pReg2, _OFF);
+  mbRegStatus.bit.bOnOffPwr = 0;
   //HAL_ADC_Stop(&hadc1);
   StopDAC();
   ///HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, 0);  

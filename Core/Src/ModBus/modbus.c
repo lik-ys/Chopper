@@ -103,22 +103,24 @@ void UpDateWriteRg( eMBReg_t numRg )
         }else;
         Pwm.slope = 0 - mbRegSet.Pwm; // спад до нуля
         if (0 != Pwm.slope ) SlopeStartPwm();
+        else {StopPWM();}
       };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
         Pwm.slope = mbRegSet.Pwm - DEF_PWM_START;  // TODO DEBUG
         Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
         if ( 0 == Pwm.time ) Pwm.time = DEF_SLOPE_TIME;
-        mbRegSet.Pwm = DEF_PWM_START;
-
+        //mbRegSet.Pwm = DEF_PWM_START;
+        mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
         SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
         StartPWM( );    
-        SlopeStartPwm();     
+        ///SlopeStartPwm();     
       };      
       break;
     case REG_W_CNTRL_PROCESS  : 
       gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
       gState.bit.bSetProcess = 1;
+      //TODO if (P_CURR_MONITOR) {}  ///SlopeStartPwm(); 50 -> 95     
       break;
       
     case REG_W_PID_P:
@@ -143,11 +145,11 @@ void UpDateWriteRg( eMBReg_t numRg )
         Pwm.oldSet  = mbRegSet.Pwm;
         mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
         Pwm.slope = mbRegSet.Pwm - Pwm.oldSet;
-        if ( abs( Pwm.slope ) > 15 ) 
+        if ( abs( Pwm.slope ) > 25 ) 
         {
           Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
           if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;  
-          SlopeStartPwm();
+          if (gTechn.Process!=P_TEST_SHORT_CURR) SlopeStartPwm();
         }
         else {
           Pwm.slope = 0;

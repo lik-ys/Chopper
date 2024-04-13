@@ -83,7 +83,6 @@ void UpDateReadRg( eMBReg_t numRg )
 /*--------------[ ќбработка регистров записи и управлени€ ]-------------------*/
 #define  SIZE_MBR_FIFO 128
 
-       
 /**
   * @brief  апдейт регистров записи
   * @param
@@ -95,31 +94,30 @@ void UpDateWriteRg( eMBReg_t numRg )
   {
     case REG_W_CONTROL        : 
       gCntrl.reg = (sMBcntrl_t)GetMBRg( REG_W_CONTROL );    
-      if ( CNTRL_STOP  == gCntrl.bit.bOnOffPwr )
-      {
-        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_F );
-        if ( Pwm.time > 100 ) 
+      if ( CNTRL_STOP == gCntrl.bit.bOnOffPwr )
+      {        
+        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_F );        
+        if ( Pwm.time == 0 ) 
         {
-          Pwm.slope = 0 - mbRegSet.Pwm; // спад до нул€
-          SlopeStartPwm();       
-        }
-        else StopPWM( );
+          Pwm.time = DEF_SLOPE_TIME;          
+        }else;
+        Pwm.slope = 0 - mbRegSet.Pwm; // спад до нул€
+        if (0 != Pwm.slope ) SlopeStartPwm();
       };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
-        /*
         Pwm.slope = mbRegSet.Pwm - DEF_PWM_START;  // TODO DEBUG
         Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
-        if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;
+        if ( 0 == Pwm.time ) Pwm.time = DEF_SLOPE_TIME;
         mbRegSet.Pwm = DEF_PWM_START;
-        */
+
         SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот Ў»ћа        
         StartPWM( );    
-        //SlopeStartPwm();
-                 
+        SlopeStartPwm();     
       };      
       break;
-    case REG_W_CNTRL_PROCESS  : gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
+    case REG_W_CNTRL_PROCESS  : 
+      gTechn.Process = (sMBprocess_t)GetMBRg( REG_W_CNTRL_PROCESS ); 
       gState.bit.bSetProcess = 1;
       break;
       
@@ -140,27 +138,27 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;
       
     case REG_W_SET_OUT_PWM:
-      // фиксируем разницу
-      Pwm.oldSet  = mbRegSet.Pwm;
-      mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
-      Pwm.slope = mbRegSet.Pwm - Pwm.oldSet;
-      if ( abs( Pwm.slope ) > 15 ) 
-      {
-        Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
-        if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;  
-        //SlopeStartPwm();
+      if ( 1 == gCntrl.bit.bOnOffPwr ){
+        // фиксируем разницу
+        Pwm.oldSet  = mbRegSet.Pwm;
+        mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
+        Pwm.slope = mbRegSet.Pwm - Pwm.oldSet;
+        if ( abs( Pwm.slope ) > 15 ) 
+        {
+          Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
+          if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;  
+          SlopeStartPwm();
+        }
+        else {
+          Pwm.slope = 0;
+        }         
+        if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_max;
+        if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_min;
       }
-      else {
-        Pwm.slope = 0;
-      }
-        
-      //pReg->pwm = mbRegSet.Pwm;
-      if (pReg->pwm_max > 0 ) if ( pReg->pwm_max < mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_max;
-      if (pReg->pwm_min > 0 ) if ( pReg->pwm_min > mbRegSet.Pwm)  mbRegSet.Pwm = pReg->pwm_min;
       gState.bit.bSetPwm1 = 1;
       gState.bit.bUpdateSet = 1;
-      break;
-    
+      break;    
+
     case REG_W_SET_OUT_CURRENT: 
       mbRegSet.Current = (uint32_t)floor( CURR_SET_COEFF/(float)NUMBERS_CELLS * GetMBRg( REG_W_SET_OUT_CURRENT ) ); // уставка тока 1/6 дл€ одной €чейки от общего тока
       UpDateCom( mbRegSet.Current ); 

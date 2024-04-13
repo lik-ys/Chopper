@@ -41,7 +41,7 @@ typedef enum _MB_REG
   REG_R_CURR_2          ,      // Уставка тока  REG_W_SET_OUT_CURRENT должна быть равна сумме токов в двух каналах
   REG_R_IN_VOLT         ,
   REG_R_STATE_UNIT      = 3,   // == REG_W_CONTROL (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
-  REG_R_STATE_PROCESS   = 4,   // соотвествует REG_W_CNTRL_PROCESS (Ожидание, поджиг, Резка, Тушение, True Hole) или регистр режима работы
+  REG_R_STATE_PROCESS   = 4,   // 
   
   REG_R_PWM               ,
   REG_R_FIRST_DAC            ,
@@ -268,17 +268,23 @@ typedef enum
 } sMBcntrl_t;
 
 /*
-* REG_R_STATE_PROCESS
+* REG_R_STATE_PROCESS - тоже что и в МБ
 */
 typedef enum PROCESS_STATE_BITS
 {  
-  ePROCESS_WAITING    ,
-  ePROCESS_BURN       ,
-  ePROCESS_CUTTING    ,
-  ePROCESS_EXTINCTION ,
-  ePROCESS_TRUE_HOLLE ,
-
-  ePROCESS_Last
+  // P_TEST_SHORT_CURR , // Проверка короткого замыкания 
+  P_PILOT_ARC_START , // 0
+  P_PILOT_ARC       , // 1
+  P_TIME_OUT_0      , // 2
+  P_TEST_SHORT_CURR , // 3
+  //P_START_PWM       , // 4  
+  P_FIRE_START      , // 5
+  P_WAIT_CURR       , // 6
+  P_TIME_OUT_1      , // 7   
+  P_CMD_REPEAT      , // 8
+  P_CURR_MONITOR    , // 9 - процесс реза, мониторим ток, через 1сек выключаем дежурку, если обрыв тока - выключаем ШИМ
+  P_STOP_PWM        , // 10
+  P_END               // 11
 } sMBprocess_t;
 
 

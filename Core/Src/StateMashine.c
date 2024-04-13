@@ -145,31 +145,31 @@ void SetMode( Mode_t mode )
   }
 }// SetMode();
 
-/*
-*
-*/
-void TechProcess( void ) 
-{
-  switch( gTechn.Process )
-  {
-  case ePROCESS_WAITING    :
-    mbRegStatusRocess.bit.bWaiting = 1;
-    break;
-  case ePROCESS_BURN       :
-    mbRegStatusRocess.bit.bBurn  = 1;
-    break;
-  case ePROCESS_CUTTING    :
-    mbRegStatusRocess.bit.bCutting = 1;
-    break;
-  case ePROCESS_EXTINCTION :
-    mbRegStatusRocess.bit.bExtinguishing = 1;
-    break;
-  case ePROCESS_TRUE_HOLLE :
-    mbRegStatusRocess.bit.bTrueHole = 1;
-    break;
-  default:;
-  }
-} //TechProcess()
+///*
+//*
+//*/
+//void TechProcess( void ) 
+//{
+//  switch( gTechn.Process )
+//  {
+//  case ePROCESS_WAITING    :
+//    mbRegStatusRocess.bit.bWaiting = 1;
+//    break;
+//  case ePROCESS_BURN       :
+//    mbRegStatusRocess.bit.bBurn  = 1;
+//    break;
+//  case ePROCESS_CUTTING    :
+//    mbRegStatusRocess.bit.bCutting = 1;
+//    break;
+//  case ePROCESS_EXTINCTION :
+//    mbRegStatusRocess.bit.bExtinguishing = 1;
+//    break;
+//  case ePROCESS_TRUE_HOLLE :
+//    mbRegStatusRocess.bit.bTrueHole = 1;
+//    break;
+//  default:;
+//  }
+//} //TechProcess()
 
 /**
   * @brief
@@ -421,14 +421,14 @@ void InitPhase( void )
   if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
       gPh.ph1 = (addr-1)* grad30 + 2;
-      gPh.ph2 = gPh.ph1;// = (addr  )* grad30;      
+      gPh.ph2 = (addr  )* grad30;      
       //hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       //hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 
-        ShiftDacBuf( DacOut1,25);////Dac1_Shift [gAddr-1] );  
-        ShiftDacBuf( DacOut2,25);////Dac2_Shift [gAddr-1] ); 
+        ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] );  
+        ShiftDacBuf( DacOut2,Dac2_Shift [gAddr-1] ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 
@@ -471,7 +471,7 @@ void StopDAC(void)
   //HAL_DAC_DeInit(&hdac1);
   //__HAL_RCC_DAC1_RELEASE_RESET();
   //__HAL_RCC_DAC1_CLK_DISABLE();  
-  Init(); // TODO Синхронность пилы и ШИМ только после перезагрузки  !!! 
+  Init_dac(); // TODO Синхронность пилы и ШИМ только после перезагрузки  !!! 
 }
 
 static uint16_t cntStart = 0;

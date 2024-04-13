@@ -175,14 +175,17 @@ void SlopeStartPwm( void )
     
     Pwm.acc  = mbRegSet.Pwm; // начинаем от текущей уставки
     Pwm.tick = 0;
-    if ( Pwm.time > 0 )Pwm.step = Pwm.slope / (float)Pwm.time;    
-    else gStateSlope = SLOPE_IDLE;
-  }else;
-  
-  if ( HAL_TIM_Base_Start_IT(&htim3) != HAL_OK )
-  {
-    Error_Handler();
-  }   
+    if ( Pwm.time > 0 )
+    {
+      Pwm.step = Pwm.slope / (float)Pwm.time;    
+      if ( HAL_TIM_Base_Start_IT(&htim3) != HAL_OK ){
+        Error_Handler();
+      }      
+    }
+    else{
+      gStateSlope = SLOPE_IDLE; SlopeEnd();   
+    }
+  }else;     
 }// SlopeStart()
 
 /**
@@ -192,8 +195,9 @@ void SlopeIncPwm( void )
 {  
   if ( ++Pwm.tick > Pwm.time ) //
   {
-    gStateSlope = SLOPE_END;
-    SlopeEnd( );   
+    gStateSlope = SLOPE_END;  
+    if ( Pwm.slope < 0 ) {StopPWM(); }
+    SlopeEnd( );
   }
   else
   { 

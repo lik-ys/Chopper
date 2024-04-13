@@ -104,10 +104,23 @@ void  HRTIM1_Init()
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void Init(void)
+void Init_dac(void)
 {
   HAL_NVIC_SystemReset();
-  //MX_TIM6_Init();  MX_DAC1_Init();MX_DAC1_Init();   MX_HRTIM1_Init();  MX_DMA_Init();
+//  __HAL_RCC_DMA1_CLK_DISABLE();
+//  __HAL_RCC_DAC1_CLK_DISABLE();
+//  __HAL_RCC_DAC2_CLK_DISABLE();
+//  __HAL_RCC_HRTIM1_CLK_DISABLE();
+//  
+//  HAL_Init();
+//  SystemClock_Config();
+//  
+//  __HAL_RCC_DMA1_CLK_ENABLE();
+//  __HAL_RCC_DAC1_CLK_ENABLE();
+//  __HAL_RCC_DAC2_CLK_ENABLE();
+//  __HAL_RCC_HRTIM1_CLK_ENABLE();  
+//
+//  MX_DMA_Init(); MX_ADC1_Init();  MX_TIM6_Init();  MX_HRTIM1_Init(); MX_DAC1_Init();MX_DAC2_Init();  InitDacBuf();
 }
 /* USER CODE END 0 */
 

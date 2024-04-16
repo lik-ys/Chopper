@@ -183,6 +183,8 @@ int main(void)
   }
   
   InitReg();
+  StartPWM();
+  SetPhase( (TIM_PERIOD_B / 100 ) * 70); 
 
   /* USER CODE END 2 */
 
@@ -448,7 +450,7 @@ static void MX_HRTIM1_Init(void)
   hhrtim1.Init.HRTIMInterruptResquests = HRTIM_IT_FLT2|HRTIM_IT_FLT3
                               |HRTIM_IT_SYSFLT|HRTIM_IT_DLLRDY;
   hhrtim1.Init.SyncOptions = HRTIM_SYNCOPTION_SLAVE;
-  hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_EXTERNALEVENT;
+  hhrtim1.Init.SyncInputSource = HRTIM_SYNCINPUTSOURCE_NONE;
   if (HAL_HRTIM_Init(&hhrtim1) != HAL_OK)
   {
     Error_Handler();
@@ -530,7 +532,6 @@ static void MX_HRTIM1_Init(void)
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
-  pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT_RETRIGGERABLE;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
@@ -540,14 +541,16 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASrcAddress = 0x0000;
   pTimerCfg.DMADstAddress = 0x0000;
   pTimerCfg.DMASize = 0x1;
+  pTimerCfg.StartOnSync = HRTIM_SYNCSTART_DISABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_NONE;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_DISABLED;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_INDEPENDENT;
   pTimerCfg.PushPull = HRTIM_TIMPUSHPULLMODE_DISABLED;
   pTimerCfg.FaultEnable = HRTIM_TIMFAULTENABLE_NONE;
   pTimerCfg.FaultLock = HRTIM_TIMFAULTLOCK_READWRITE;
   pTimerCfg.DeadTimeInsertion = HRTIM_TIMDEADTIMEINSERTION_DISABLED;
   pTimerCfg.DelayedProtectionMode = HRTIM_TIMER_A_B_C_DELAYEDPROTECTION_DISABLED;
-  pTimerCfg.UpdateTrigger = HRTIM_TIMUPDATETRIGGER_TIMER_B;
+  pTimerCfg.UpdateTrigger = HRTIM_TIMUPDATETRIGGER_MASTER;
   pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_NONE;
   pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_ENABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, &pTimerCfg) != HAL_OK)
@@ -559,8 +562,11 @@ static void MX_HRTIM1_Init(void)
   pTimerCfg.DMASrcAddress = (uint32_t)DacOut2;
   pTimerCfg.DMADstAddress = (uint32_t)(&hdac1.Instance->DHR12R2);
   pTimerCfg.DMASize = DAC_BUFF_SIZE;
+  pTimerCfg.StartOnSync = HRTIM_SYNCSTART_ENABLED;
   pTimerCfg.DACSynchro = HRTIM_DACSYNC_DACTRIGOUT_1;
   pTimerCfg.PreloadEnable = HRTIM_PRELOAD_ENABLED;
+  pTimerCfg.UpdateGating = HRTIM_UPDATEGATING_DMABURST;
+  pTimerCfg.UpdateTrigger = HRTIM_TIMUPDATETRIGGER_TIMER_B;
   pTimerCfg.ResetTrigger = HRTIM_TIMRESETTRIGGER_UPDATE;
   pTimerCfg.ResetUpdate = HRTIM_TIMUPDATEONRESET_DISABLED;
   if (HAL_HRTIM_WaveformTimerConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimerCfg) != HAL_OK)
@@ -643,7 +649,6 @@ static void MX_HRTIM1_Init(void)
   }
   pTimeBaseCfg.Period = TIM_PERIOD_M;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_MUL32;
-  pTimeBaseCfg.Mode = HRTIM_MODE_CONTINUOUS;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();

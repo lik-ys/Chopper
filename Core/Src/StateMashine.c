@@ -85,7 +85,7 @@
   
   State_t   gState = { ST_IDLE, 0, 0,};
   Mode_t    gManAvt = eManual;
-  RgCntrl_t   gCntrl = { 0,};
+  RgCntrl_t gCntrl = { 0,};
   Cntrl_t   gTechn;
   
   uint32_t  gSec = 0;
@@ -309,7 +309,7 @@ void StateMashine( void )
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
         if ( 0 == isSlopeMode( SLOPE_START )) 
-          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // TODO  точнось от 0 до 100%
+          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
         gState.bit.bSetPwm1 = 0;
       }
       break;      
@@ -424,14 +424,14 @@ void InitPhase( void )
   if ( addr >= 1 && addr <= NUMBERS_CELLS )
   {
       gPh.ph1 = (addr-1)* grad30 + 2;
-      gPh.ph2 = (addr  )* grad30;      
+      gPh.ph2 = gPh.ph1;// = (addr  )* grad30;gPh.ph2 = (addr  )* grad30;      
       //hhrtim1.Instance->sMasterRegs.MCMP1R = (int)floor( gPh.ph1 );
       //hhrtim1.Instance->sMasterRegs.MCMP2R = (int)floor( gPh.ph2 + 1 );      
       ClrStReg( BIT_ST_ERROR_JMP_CFG ); 
       
       if ( 0 == gState.bit.bDac1Shift ) { 
         ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] );  
-        ShiftDacBuf( DacOut2,Dac2_Shift [gAddr-1] ); 
+        ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 

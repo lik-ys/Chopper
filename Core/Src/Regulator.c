@@ -58,9 +58,9 @@
 /*===============================[ PUBLIC  VARIABLES ]=========================*/ 
 // Все глобальные переменные должны быть заданы в этом разделе. 
     
-  static    SPid_t  PID =  { 0, 0, 0, 10000*4095 };
-  static    SPid_t  PID1 = { 0, 0, 0, 100000*4095 };
-  static    SPid_t  PID2 = { 0, 0, 0, 100000*4095 };
+  static    SPid_t  PID =  { 0, 0, -10000*4095, 10000*4095 };
+  static    SPid_t  PID1 = { 0, 0, -100000*4095, 100000*4095 };
+  static    SPid_t  PID2 = { 0, 0, -100000*4095, 100000*4095 };
   
   SPid_t*   pReg1;
   SPid_t*   pReg2;
@@ -439,6 +439,7 @@ void Regulator2ch( void )
   pReg2->Pos = data2;
   tmpf2  = data2;  
     
+  pReg1->preErr = pReg1->Err;   pReg2->preErr = pReg2->Err;
   pReg1->Err = pReg1->Com - pReg1->Pos;
   if (0 != pReg1->Com) pReg1->relErr = (int)floor( 100.0 * ((float)pReg1->Err / (float)pReg1->Com ) );
   pReg2->Err = pReg2->Com - pReg2->Pos;
@@ -551,6 +552,7 @@ void FixCommand( SPid_t* preg )
     preg->reg.bit.bSaturOut     = 0;
     preg->reg.bit.bIdSaturation = 0;
     preg->reg.bit.bSaturation   = 0;    
+    preg->iState =  0.0;
   }else;    
 }// FixCommand()
 

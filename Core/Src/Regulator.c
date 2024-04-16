@@ -504,10 +504,10 @@ void Regulator2ch( void )
     pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
   }
 */
-  //SetPhase(pwm1);//
+  //SetPhase( pwm1 );//
   SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
-  //SetPhase(pwm2);
+  //SetPhase( //pwm2);
   SetChPhase( pwm2, CURR_2 ); 
   pReg2->pwm = pwm2;
   

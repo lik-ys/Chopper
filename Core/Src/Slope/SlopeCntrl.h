@@ -74,6 +74,8 @@ extern Slope_t   Pwm;
 void SlopeStart( SPid_t*   p_reg );
 void SlopeStartPwm( );
 void SlopeIncPwm( );
+uint16_t isSlopeMode( StSlope_t mode );
+
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
                          // Окончание однократно включаемого h-файла
                        

@@ -78,6 +78,11 @@ Slope_t Pwm = {0,0,0, 0.0, 0.0};
 /*===============================[ PUBLIC FUNCTIONS ]==========================*/
 // Все экспортируемые фукнции.
 
+uint16_t isSlopeMode(StSlope_t mode)    
+{
+  if ( gStateSlope == mode ) return 1;
+  else return 0;
+}
 /**
   * @brief
   * @param  
@@ -173,7 +178,7 @@ void SlopeStartPwm( void )
   {
     gStateSlope = SLOPE_START;
     
-    Pwm.acc  = mbRegSet.Pwm; // начинаем от текущей уставки
+    Pwm.acc  = Pwm.oldSet; // начинаем от текущей уставки
     Pwm.tick = 0;
     if ( Pwm.time > 0 )
     {

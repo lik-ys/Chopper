@@ -308,7 +308,8 @@ void StateMashine( void )
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
-        SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // TODO  точнось от 0 до 100%
+        if ( 0 == isSlopeMode( SLOPE_START )) 
+          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // TODO  точнось от 0 до 100%
         gState.bit.bSetPwm1 = 0;
       }
       break;      
@@ -395,11 +396,13 @@ void  getADC1( void )
 void  getADC( void )
 {
   fVal[ eVoltage  ]  = 10*ConvADCtoFloat( AvAdc.Voltage,  VOLT  );
-  /// test regulator
-  ///fVal[ eCurrent1 ]  = 10*usRegHoldingBuf[0];/// 10*ConvADCtoFloat( AvAdc.Current1, CURR_1);
-  ///fVal[ eCurrent2 ]  = 10*usRegHoldingBuf[1];/// 10*ConvADCtoFloat( AvAdc.Current2, CURR_2);  
+  #if (1 == REG_DEBUG )/// test regulator
+  fVal[ eCurrent1 ]  = 10*usRegHoldingBuf[0];
+  fVal[ eCurrent2 ]  = 10*usRegHoldingBuf[1];
+  #else
   fVal[ eCurrent1 ]  = 10*ConvADCtoFloat( AvAdc.Current1, CURR_1);
   fVal[ eCurrent2 ]  = 10*ConvADCtoFloat( AvAdc.Current2, CURR_2); 
+  #endif
   //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual,  V_MANUAL);
 
 } // getADC()

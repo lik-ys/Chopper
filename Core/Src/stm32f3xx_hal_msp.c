@@ -29,8 +29,6 @@ extern DMA_HandleTypeDef hdma_hrtim1_m;
 
 extern DMA_HandleTypeDef hdma_hrtim1_c;
 
-extern DMA_HandleTypeDef hdma_hrtim1_e;
-
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
 
@@ -380,22 +378,6 @@ void HAL_HRTIM_MspInit(HRTIM_HandleTypeDef* hhrtim)
 
     __HAL_LINKDMA(hhrtim,hdmaTimerC,hdma_hrtim1_c);
 
-    /* HRTIM1_E Init */
-    hdma_hrtim1_e.Instance = DMA1_Channel7;
-    hdma_hrtim1_e.Init.Direction = DMA_MEMORY_TO_PERIPH;
-    hdma_hrtim1_e.Init.PeriphInc = DMA_PINC_DISABLE;
-    hdma_hrtim1_e.Init.MemInc = DMA_MINC_ENABLE;
-    hdma_hrtim1_e.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
-    hdma_hrtim1_e.Init.MemDataAlignment = DMA_MDATAALIGN_HALFWORD;
-    hdma_hrtim1_e.Init.Mode = DMA_CIRCULAR;
-    hdma_hrtim1_e.Init.Priority = DMA_PRIORITY_HIGH;
-    if (HAL_DMA_Init(&hdma_hrtim1_e) != HAL_OK)
-    {
-      Error_Handler();
-    }
-
-    __HAL_LINKDMA(hhrtim,hdmaTimerE,hdma_hrtim1_e);
-
     /* HRTIM1 interrupt Init */
     HAL_NVIC_SetPriority(HRTIM1_Master_IRQn, 0, 0);
     HAL_NVIC_EnableIRQ(HRTIM1_Master_IRQn);
@@ -417,21 +399,11 @@ void HAL_HRTIM_MspPostInit(HRTIM_HandleTypeDef* hhrtim)
 
   /* USER CODE END HRTIM1_MspPostInit 0 */
 
-    __HAL_RCC_GPIOC_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
     /**HRTIM1 GPIO Configuration
-    PC8     ------> HRTIM1_CHE1
-    PC9     ------> HRTIM1_CHE2
     PA10     ------> HRTIM1_CHB1
     PA11     ------> HRTIM1_CHB2
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
-    GPIO_InitStruct.Alternate = GPIO_AF3_HRTIM1;
-    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
     GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_11;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -464,8 +436,6 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     /**HRTIM1 GPIO Configuration
     PB2     ------> HRTIM1_SCIN
     PB10     ------> HRTIM1_FLT3
-    PC8     ------> HRTIM1_CHE1
-    PC9     ------> HRTIM1_CHE2
     PA10     ------> HRTIM1_CHB1
     PA11     ------> HRTIM1_CHB2
     PA15     ------> HRTIM1_FLT2
@@ -473,14 +443,11 @@ void HAL_HRTIM_MspDeInit(HRTIM_HandleTypeDef* hhrtim)
     */
     HAL_GPIO_DeInit(GPIOB, GPIO_PIN_2|DRV2_FLT3_Pin|OverHeatEEV7_Pin);
 
-    HAL_GPIO_DeInit(GPIOC, GPIO_PIN_8|GPIO_PIN_9);
-
     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_10|GPIO_PIN_11|DRV1_FLT2_Pin);
 
     /* HRTIM1 DMA DeInit */
     HAL_DMA_DeInit(hhrtim->hdmaMaster);
     HAL_DMA_DeInit(hhrtim->hdmaTimerC);
-    HAL_DMA_DeInit(hhrtim->hdmaTimerE);
 
     /* HRTIM1 interrupt DeInit */
     HAL_NVIC_DisableIRQ(HRTIM1_Master_IRQn);

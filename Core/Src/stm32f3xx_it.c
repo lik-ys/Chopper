@@ -63,7 +63,6 @@ extern DMA_HandleTypeDef hdma_adc1;
 extern DAC_HandleTypeDef hdac1;
 extern DMA_HandleTypeDef hdma_hrtim1_m;
 extern DMA_HandleTypeDef hdma_hrtim1_c;
-extern DMA_HandleTypeDef hdma_hrtim1_e;
 extern HRTIM_HandleTypeDef hhrtim1;
 extern TIM_HandleTypeDef htim3;
 extern TIM_HandleTypeDef htim6;
@@ -310,30 +309,6 @@ void DMA1_Channel5_IRQHandler(void)
   /* USER CODE BEGIN DMA1_Channel5_IRQn 1 */
   //HAL_HRTIM_WaveformCounterStart_IT(&hhrtim1, HRTIM_TIMERID_TIMER_C );
   /* USER CODE END DMA1_Channel5_IRQn 1 */
-}
-
-/**
-  * @brief This function handles DMA1 channel7 global interrupt.
-  */
-void DMA1_Channel7_IRQHandler(void)
-{
-  /* USER CODE BEGIN DMA1_Channel7_IRQn 0 */
-  static uint8_t bs = 0;
-  if ( 1 == bs ) {
-    HAL_GPIO_WritePin( Test_Toggle1_GPIO_Port, Test_Toggle1_Pin, GPIO_PIN_RESET ); 
-    bs = 0;
-  }
-  else{
-    HAL_GPIO_WritePin( Test_Toggle1_GPIO_Port, Test_Toggle1_Pin, GPIO_PIN_SET ); 
-    bs = 1;
-  }  
-  //hhrtim1.Instance->sTimerxRegs[HRTIM_TIMERINDEX_TIMER_E].CNTxR = 0;
-  hhrtim1.hdmaTimerE->Instance->CNDTR = 0;
-  /* USER CODE END DMA1_Channel7_IRQn 0 */
-  HAL_DMA_IRQHandler(&hdma_hrtim1_e);
-  /* USER CODE BEGIN DMA1_Channel7_IRQn 1 */
-  //HAL_HRTIM_WaveformCounterStart_IT(&hhrtim1, HRTIM_TIMERID_TIMER_E );
-  /* USER CODE END DMA1_Channel7_IRQn 1 */
 }
 
 /**

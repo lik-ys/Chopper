@@ -73,7 +73,7 @@ extern ADC_HandleTypeDef hadc1;
 ADC_data_t AdcData;  // todo
 
 // Смещения для ЦАПов
-int16_t Dac1_Shift[NUMBERS_CELLS] = {-6,-6, 0, 5,10,15};
+int16_t Dac1_Shift[NUMBERS_CELLS] = {-8,-6, 0, 5,10,15};
 int16_t Dac2_Shift[NUMBERS_CELLS] = {-6, 0, 6, 11,16,21};
 
 static

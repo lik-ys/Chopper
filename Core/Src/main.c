@@ -119,7 +119,10 @@ void Init_dac(void)
 //  __HAL_RCC_DAC2_CLK_ENABLE();
 //  __HAL_RCC_HRTIM1_CLK_ENABLE();  
 //
-//  MX_DMA_Init(); MX_ADC1_Init();  MX_TIM6_Init();  MX_HRTIM1_Init(); MX_DAC1_Init();MX_DAC2_Init();  InitDacBuf();
+//  MX_DMA_Init();  
+//  MX_HRTIM1_Init(); 
+//  MX_DAC1_Init();
+//  InitDacBuf();
 }
 /* USER CODE END 0 */
 

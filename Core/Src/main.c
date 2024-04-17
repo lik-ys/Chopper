@@ -105,7 +105,7 @@ void  HRTIM1_Init()
 /* USER CODE BEGIN 0 */
 void Init_dac(void)
 {
-  HAL_NVIC_SystemReset();
+  //HAL_NVIC_SystemReset();
 //  __HAL_RCC_DMA1_CLK_DISABLE();
 //  __HAL_RCC_DAC1_CLK_DISABLE();
 //  __HAL_RCC_DAC2_CLK_DISABLE();
@@ -163,9 +163,6 @@ int main(void)
   /* USER CODE BEGIN 2 */
   
   InitDacBuf();
-  //StartPWM();
-  //StopPWM();
-  //StartDAC();
 
   if ( HAL_OK != HAL_ADCEx_Calibration_Start( &hadc1, ADC_SINGLE_ENDED ) )
   {
@@ -179,21 +176,14 @@ int main(void)
   if  ( ee_init( ) == false )
   {
     gState.bit.bEepromFormat = ee_format( 0 );
-  }
-  
-  InitReg();
-  mbRegSet.Pwm = 70;
-  StartPWM();  
-
+  } 
   /* USER CODE END 2 */
-
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
   while ( 1 )
   {
     /* USER CODE END WHILE */
-
     /* USER CODE BEGIN 3 */
     StateMashine( );   
   }
@@ -531,7 +521,6 @@ static void MX_HRTIM1_Init(void)
   }
   pTimeBaseCfg.Period = TIM_PERIOD_B;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_DIV1;
-  pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_B, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
@@ -617,6 +606,7 @@ static void MX_HRTIM1_Init(void)
   }
   pTimeBaseCfg.Period = TIM_PERIOD_M;
   pTimeBaseCfg.PrescalerRatio = HRTIM_PRESCALERRATIO_MUL32;
+  pTimeBaseCfg.Mode = HRTIM_MODE_SINGLESHOT;
   if (HAL_HRTIM_TimeBaseConfig(&hhrtim1, HRTIM_TIMERINDEX_TIMER_C, &pTimeBaseCfg) != HAL_OK)
   {
     Error_Handler();
@@ -808,9 +798,9 @@ static void MX_USART3_UART_Init(void)
   /* USER CODE END USART3_Init 1 */
   huart3.Instance = USART3;
   huart3.Init.BaudRate = MB_BUAD_RATE;
-  huart3.Init.WordLength = UART_WORDLENGTH_9B;
-  huart3.Init.StopBits = UART_STOPBITS_2;
-  huart3.Init.Parity = UART_PARITY_EVEN;
+  huart3.Init.WordLength = UART_WORDLENGTH_8B;
+  huart3.Init.StopBits = UART_STOPBITS_1;
+  huart3.Init.Parity = UART_PARITY_NONE;
   huart3.Init.Mode = UART_MODE_TX_RX;
   huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart3.Init.OverSampling = UART_OVERSAMPLING_16;

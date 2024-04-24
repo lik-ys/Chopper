@@ -431,7 +431,7 @@ void InitPhase( void )
       
       if ( 0 == gState.bit.bDac1Shift ) { 
         ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] );  
-        ShiftDacBuf( DacOut1,Dac1_Shift [gAddr-1] ); 
+        ShiftDacBuf( DacOut2,Dac2_Shift [gAddr-1] ); 
         gState.bit.bDac1Shift = 1;
       }
   }else 

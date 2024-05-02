@@ -83,7 +83,7 @@
   
   uint16_t  gPhase;     // TODO
   
-  State_t   gState = { ST_IDLE, 0, 0,};
+  State_t   gState = { ST_IDLE, 1, 0,};
   Mode_t    gManAvt = eManual;
   RgCntrl_t gCntrl = { 0,};
   Cntrl_t   gTechn;
@@ -217,6 +217,7 @@ void GetState ( void )
   }
 } //GetState();
 
+static uint32_t cntPH = 0;
 /**
   * @brief
   * @param  
@@ -229,6 +230,8 @@ void StateMashine( void )
   GetState( );
   
   RegErrorProcess(); 
+  
+  if (gState.bit.bIdle ) gState.st = ST_IDLE; 
   
   switch( gState.st )    // 
   {
@@ -243,10 +246,13 @@ void StateMashine( void )
       InitReg( );  ReadAddres( ); InitPhase( );
       ClrStRegComm( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
+      gState.bit.bIdle = 0;
+      gState.bit.Input = 1;
       break;
     case ST_ON:
       gState.st = ST_INPUT;break;
     case ST_OFF:
+      cntPH = 0;
       gState.st = ST_INPUT;break;
       
     case ST_PID_WRITE: // TODO TESTING
@@ -285,26 +291,26 @@ void StateMashine( void )
         if ( 0 == gState.bit.RegBlock ) gState.st =  ST_REGULATOR;  
       }
     case ST_REGULATOR:
-    case ST_REGULATOR_ERROR:     
-      //if ( CNTRL_START == gCntrl.Cntrl ) 
-        //Regulator( );
-      Regulator2ch( );
-      if ( ( 0 == pReg->Com ) &&  ( 0 == mbRegSet.Current ) )
+    case ST_REGULATOR_ERROR:      
+      if ( ( 0 == mbRegSet.Current ) )
       {
         gManAvt = eManual;
         mbRegStatus.bit.bAutoManualM = 0;
-        RegOnOff(pReg, _OFF );
+        //RegOnOff(pReg, _OFF );
+        RegOnOff( pReg1, _OFF);  RegOnOff( pReg2, _OFF );
       }else 
       {
         gManAvt = eAuto;
         mbRegStatus.bit.bAutoManualM = 1;  // set Auto mode
         RegOnOff( pReg1,_ON );
         RegOnOff( pReg2,_ON );
-      }        
+      }  
+      Regulator2ch( );      
       gState.st = ST_INPUT;
       break;      
   
     case ST_SET_PHASE:
+      cntPH++;
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
@@ -346,47 +352,6 @@ void StateMashine( void )
       break;
   } // switch(  )   
 } // StateMashine()
-
-/**
-  * @brief  
-  * @param  
-  * @retval	  
-  */
-void  getADC1( void )
-{
-//  HAL_GPIO_WritePin( LED1_GPIO_Port , LED1_Pin, GPIO_PIN_SET );
-  HAL_ADC_Start(&hadc1);
-  HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );
-  DataADC[ eVoltage ] = HAL_ADC_GetValue(&hadc1);
-  fVal[ eVoltage  ]  = ConvADCtoFloat( AvAdc.Voltage, VOLT);
-  //HAL_ADC_Stop( &hadc1 );
-  
-  HAL_ADC_Start(&hadc1);
-  HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );
-  DataADC[ eCurrent1 ] = HAL_ADC_GetValue(&hadc1);
-  fVal[ eCurrent1  ]  = ConvADCtoFloat( AvAdc.Current1, CURR_1);
-
-  
-  HAL_ADC_Start(&hadc1);
-  HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );
-  DataADC[ eCurrent1 ] = HAL_ADC_GetValue(&hadc1); 
-  fVal[ eCurrent2  ]  = ConvADCtoFloat( AvAdc.Current2, CURR_2);
-
-  
-  HAL_ADC_Start(&hadc1);
-  HAL_st = HAL_ADC_PollForConversion( &hadc1,10 );   
-  //DataADC[ eVManual ] = HAL_ADC_GetValue(&hadc1);    
-  //fVal[ eVManual  ]  = ConvADCtoFloat( AvAdc.VManual, V_MANUAL);
-
-//  HAL_GPIO_WritePin( LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET );
-  
-  if ( HAL_TIMEOUT == HAL_st ) {
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_SET );
-      HAL_Delay(2000);
-      HAL_GPIO_WritePin( ZUM_GPIO_Port, ZUM_Pin, GPIO_PIN_RESET );    
-  }
-  else;
-} // getADC()
 
 /**
   * @brief  
@@ -486,7 +451,7 @@ void StartPWM( void )
   if ( cntStart > 0) return;
   
   //HRTIM1_Init();
-  ////HAL_Delay(15); // TODO !!!
+  HAL_Delay(15); // TODO !!!
   StartDAC();
   gState.cntExtIrq0 = gState.cntExtIrq1 = 0;
   //MX_HRTIM1_Init();

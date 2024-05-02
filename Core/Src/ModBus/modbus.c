@@ -105,8 +105,11 @@ void UpDateWriteRg( eMBReg_t numRg )
           Pwm.time = DEF_SLOPE_TIME;          
         }else;
         Pwm.slope = 0 - mbRegSet.Pwm; // спад до нул€
-        if (0 != Pwm.slope ) SlopeStartPwm();
-        else {StopPWM();}
+        if (0 != Pwm.slope ) 
+          SlopeStartPwm();
+        else {
+          StopPWM();
+        }
       };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
@@ -166,8 +169,11 @@ void UpDateWriteRg( eMBReg_t numRg )
 
     case REG_W_SET_OUT_CURRENT: 
       mbRegSet.Current = (uint32_t)floor( CURR_SET_COEFF/(float)NUMBERS_CELLS * GetMBRg( REG_W_SET_OUT_CURRENT ) ); // уставка тока 1/6 дл€ одной €чейки от общего тока
-      UpDateCom( mbRegSet.Current ); 
-      SetMode( eAuto ); 
+      if (mbRegSet.Current)
+      {
+        UpDateCom( mbRegSet.Current ); 
+        SetMode( eAuto ); 
+      }
       gState.bit.bUpdateSet = 1;
       break;
     case REG_W_FIRST_DAC:

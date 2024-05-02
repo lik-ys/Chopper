@@ -201,7 +201,9 @@ void SlopeIncPwm( void )
   if ( ++Pwm.tick > Pwm.time ) //
   {
     gStateSlope = SLOPE_END;  
-    if ( Pwm.slope < 0 ) {StopPWM(); }
+    if ( Pwm.slope < 0 ) {
+      StopPWM(); 
+    }
     SlopeEnd( );
   }
   else

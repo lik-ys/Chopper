@@ -59,8 +59,8 @@
 // Все глобальные переменные должны быть заданы в этом разделе. 
     
   static    SPid_t  PID =  { 0, 0, -10000*4095, 10000*4095 };
-  static    SPid_t  PID1 = { 0, 0, -100000*4095, 100000*4095 };
-  static    SPid_t  PID2 = { 0, 0, -100000*4095, 100000*4095 };
+  static    SPid_t  PID1 = { 0, 0, -1000*4095, 1000*4095 };
+  static    SPid_t  PID2 = { 0, 0, -1000*4095, 1000*4095 };
   
   SPid_t*   pReg1;
   SPid_t*   pReg2;
@@ -209,14 +209,17 @@ void SetCurr( float cur )
   * @retval	 
 BUG : Ошибка формирования ШИМ на 5 ячейки 
   */
-int gamma[ 10 ] = {0, 0};
+int gamma[ 30 ] = {0, 0};
 
 void  SetPhase( int32_t phase )
 {
   ///if ( NULL == pReg ) return;
   
   static int si = 0;
-  if (si < 10) gamma[si++] = phase;
+  if (gCntrl.bit.bOnOffPwr){
+  if (si < 30) gamma[si++] = phase;
+  else si = 0;
+  }
   
   float   data;
   
@@ -290,8 +293,8 @@ void SetChPhase( int32_t phase, NumParams_t ch )
   }
   if ( phase > TIM_PERIOD_B)  {
     WR_DEBUG("error");
-    phase = TIM_PERIOD_B - 5;
-    p_reg->reg.bit.bSaturOut  = 1; 
+    phase = TIM_PERIOD_B - 100;
+    //p_reg->reg.bit.bSaturOut  = 1; 
   
   }else;
   
@@ -412,6 +415,7 @@ void Regulator( void )
   FixCommand( pReg );   
 } // Regulator()
 
+#define MINUS_PWM 500
 /**
   * @brief стабилизация
   * @param  
@@ -421,8 +425,9 @@ void Regulator2ch( void )
 {  
   if ( NULL == pReg ) return;
   
-  if //( 0 == pReg->reg.bit.bEnDis ||
-      (0 == mbRegStatus.bit.bOnOffPwr ) return;
+  if ( gManAvt != eAuto) return;
+  if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
+      (0 == mbRegStatus.bit.bOnOffPwr )) return;
   
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
@@ -463,6 +468,10 @@ void Regulator2ch( void )
   int pwm2 = (int)floor( out2 );
   if ( pwm1 < 0 ) pwm1 = 0;
   if ( pwm2 < 0 ) pwm2 = 0;
+  if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
+    pwm1 =   TIM_PERIOD_B - MINUS_PWM;
+  if (pwm2 > TIM_PERIOD_B-MINUS_PWM) 
+    pwm2 =   TIM_PERIOD_B-MINUS_PWM;
   /*
   if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 
   {
@@ -504,7 +513,7 @@ void Regulator2ch( void )
     }    
     pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
   }
-*/
+//*/
   //SetPhase( pwm1 );//
   SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
@@ -547,12 +556,13 @@ void FixCommand( SPid_t* preg )
     }
   }
   // Сброс бит, при смене знака ошибки
+  if (0 == preg->reg.bit.bSetReached)
   if ( ((preg->Err > 0) && (preg->preErr < 0 )) || ((preg->Err < 0) && (preg->preErr > 0)) )
   {
     preg->reg.bit.bSaturOut     = 0;
     preg->reg.bit.bIdSaturation = 0;
     preg->reg.bit.bSaturation   = 0;    
-    preg->iState =  0.0;
+    //preg->iState =  0.0;
   }else;    
 }// FixCommand()
 

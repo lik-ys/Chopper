@@ -88,6 +88,7 @@ typedef  enum
 */
 typedef struct
 {
+  uint16_t bIdle             : 1;
   uint16_t Input             : 1;
   uint16_t Otput             : 1;
   uint16_t Adc               : 1; // 

@@ -118,6 +118,8 @@ LineFloat_t DefaultLineCoefSet( NumParams_t  n_param );
 LineFloat_t DefaultLineCoefMeas( NumParams_t  n_param );
 
 float ConvADCtoFloat( int32_t adc, NumParams_t Channel );
+uint16_t ConvSetToCurrent(float set, NumParams_t Channel);
+
 void ADC_Process( void );
 
 void InitDacBuf( void );

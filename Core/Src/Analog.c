@@ -105,11 +105,25 @@ LineFloat_t      DefLineCoefMes[NUMBERS_CELLS][ CntLineFloat ] = {
 };                                    
                                        
 static
-LineFloat_t      DefLineCoefSet[ CntLineFloat ] = {
-
-  { 1,  0.0 },                   //  current 1
-  { 1,  0.0 },                   //  current 2
-  { 1,  0.0 }                    //  Voltage
+LineFloat_t      DefLineCoefSet[NUMBERS_CELLS][ CntLineFloat ] = {
+  {{2.71, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }},                  //  Voltage
+  {{3.27, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }},                  //  Voltage
+  {{3, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }},                  //  Voltage
+  {{2.8, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }},                  //  Voltage
+  {{3, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }},                  //  Voltage
+  {{3, 0.0 },                   //  current 1
+  { 1, 0.0 },                   //  current 2
+  { 1, 0.0 }}                   //  Voltage  
 };
 
 uint16_t DacOut1[ DAC_BUFF_SIZE ] = {0,};
@@ -201,11 +215,11 @@ void ShiftDacBuf( uint16_t* pBuf, int16_t shift )
   * @param  
   * @retval	  
   */
-LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
-{
-
-  return DefLineCoefSet[ n_param ];  
-} // DefaultLineCoefSet()
+//LineFloat_t DefaultLineCoefSet( NumParams_t  n_param )
+//{
+//
+//  return DefLineCoefSet[ n_param ];  
+//} // DefaultLineCoefSet()
 
 /**
   * @brief Установить значения коэф.. поумолчанию из набора конфигурационных констант ...  
@@ -260,6 +274,12 @@ float ConvADCtoFloat( int32_t adc, NumParams_t Channel )
   return data;
 } // ConvADCtoFloat()
 
+uint16_t ConvSetToCurrent(float set, NumParams_t Channel)
+{
+  uint16_t data = 0;
+  data = (uint16_t)floor((DefLineCoefSet[gAddr-1][Channel].kp * set +  DefLineCoefSet[gAddr-1][Channel].b)/(float)NUMBERS_CELLS);
+  return  data;
+}                                       
 
 static ADC_data_t min = { 10000, 10000, 10000 };
 static ADC_data_t max = { 0,0,   };

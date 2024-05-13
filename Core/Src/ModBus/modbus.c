@@ -168,7 +168,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;    
 
     case REG_W_SET_OUT_CURRENT: 
-      mbRegSet.Current = (uint32_t)floor( CURR_SET_COEFF/(float)NUMBERS_CELLS * GetMBRg( REG_W_SET_OUT_CURRENT ) ); // уставка тока 1/6 для одной ячейки от общего тока
+      mbRegSet.Current = (uint32_t)floor( ConvSetToCurrent((CURR_SET_COEFF/(float)NUMBERS_CELLS) * GetMBRg( REG_W_SET_OUT_CURRENT ) , CURR_1 )); // уставка тока 1/6 для одной ячейки от общего тока
       if (mbRegSet.Current)
       {
         UpDateCom( mbRegSet.Current ); 

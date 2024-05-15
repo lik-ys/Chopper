@@ -104,8 +104,8 @@ void InitReg( void )
 {
   pReg  = &PID; pReg1  = &PID1; pReg2  = &PID2;
   pReg->dState  = 0;  pReg->iState  = 0;  
-  pReg1->dState = 0;  pReg1->iState = 0;    
-  pReg2->dState = 0;  pReg2->iState = 0; 
+  pReg1->dState = 0;  pReg1->iState = PID1.iMax;    
+  pReg2->dState = 0;  pReg2->iState = PID2.iMax; // start from maximum pwm
   pReg1->fCom = 0.0;  pReg2->fCom = 0.0;
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
@@ -417,7 +417,7 @@ void Regulator( void )
 
 #define MINUS_PWM 500
 /**
-  * @brief стабилизация
+  * @brief стабилизация TODO влючить регулятор после выключения дежурной дуги и начинать с максимума ШИМ
   * @param  
   * @retval  BUG при включении автокол режим
   */
@@ -428,6 +428,8 @@ void Regulator2ch( void )
   if ( gManAvt != eAuto) return;
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
+  
+  if ( gTechn.Process !=  P_CURR_MONITOR ) return ; // TODO
   
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;

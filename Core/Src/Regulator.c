@@ -59,8 +59,8 @@
 // Все глобальные переменные должны быть заданы в этом разделе. 
     
   static    SPid_t  PID =  { 0, 0, -10000*4095, 10000*4095 };
-  static    SPid_t  PID1 = { 0, 0, -1000*4095, 1000*4095 };
-  static    SPid_t  PID2 = { 0, 0, -1000*4095, 1000*4095 };
+  static    SPid_t  PID1 = { 0, 0, -100000*4095, 100000*4095 };
+  static    SPid_t  PID2 = { 0, 0, -100000*4095, 100000*4095 };
   
   SPid_t*   pReg1;
   SPid_t*   pReg2;
@@ -104,8 +104,8 @@ void InitReg( void )
 {
   pReg  = &PID; pReg1  = &PID1; pReg2  = &PID2;
   pReg->dState  = 0;  pReg->iState  = 0;  
-  pReg1->dState = 0;  pReg1->iState = PID1.iMax;    
-  pReg2->dState = 0;  pReg2->iState = PID2.iMax; // start from maximum pwm
+  pReg1->dState = 0;  pReg1->iState = 0;//PID1.iMax;    
+  pReg2->dState = 0;  pReg2->iState = 0;//PID2.iMax; // start from maximum pwm
   pReg1->fCom = 0.0;  pReg2->fCom = 0.0;
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
@@ -227,7 +227,7 @@ void  SetPhase( int32_t phase )
       
   if ( fabs( phase -  pre_data ) > 15 ) 
        pre_data =  phase;
-  else;// return;  
+  else;// return;                                        939
   
   if ( PH_SHIFT >= phase )    {
     phase = PH_SHIFT;
@@ -359,6 +359,7 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
   {
     ///gCntrl.bit.bOnOffPwr = CNTRL_START;  ???
     SaveSysTickCntEvent( EV_REGULATOR_START ); 
+    //preg->iState = preg->iMax/100;
   }
 } // RegOnOff()
 
@@ -429,7 +430,7 @@ void Regulator2ch( void )
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
   
-  if ( gTechn.Process !=  P_CURR_MONITOR ) return ; // TODO
+  //if ( gTechn.Process !=  P_CURR_MONITOR ) return ; // TODO
   
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
@@ -468,12 +469,17 @@ void Regulator2ch( void )
   
   int pwm1 = (int)floor( out1 );
   int pwm2 = (int)floor( out2 );
+  
+  ///pwm1 = TIM_PERIOD_B-MINUS_PWM + pwm1; обратный регулятор
+  ///pwm2 = TIM_PERIOD_B-MINUS_PWM + pwm2;
+  
   if ( pwm1 < 0 ) pwm1 = 0;
   if ( pwm2 < 0 ) pwm2 = 0;
   if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
     pwm1 =   TIM_PERIOD_B - MINUS_PWM;
   if (pwm2 > TIM_PERIOD_B-MINUS_PWM) 
     pwm2 =   TIM_PERIOD_B-MINUS_PWM;
+  
   /*
   if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 
   {

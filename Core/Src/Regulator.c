@@ -59,8 +59,8 @@
 // Все глобальные переменные должны быть заданы в этом разделе. 
     
   static    SPid_t  PID =  { 0, 0, -10000*4095, 10000*4095 };
-  static    SPid_t  PID1 = { 0, 0, -100000*4095, 100000*4095 };
-  static    SPid_t  PID2 = { 0, 0, -100000*4095, 100000*4095 };
+  static    SPid_t  PID1 = { 0, 0, -10000*4095, 10000*4095 };
+  static    SPid_t  PID2 = { 0, 0, -10000*4095, 10000*4095 };
   
   SPid_t*   pReg1;
   SPid_t*   pReg2;
@@ -111,6 +111,11 @@ void InitReg( void )
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
   pReg->pwm_max = 100 - PH_SHIFT;  pReg1->pwm_max = 100 - PH_SHIFT;  pReg2->pwm_max = 100 - PH_SHIFT;
   pReg->pwm_min = PH_SHIFT;   pReg1->pwm_min = PH_SHIFT;   pReg2->pwm_min = 1;  
+  
+  pReg1->min_Err = MIN_REGULATOR_ERROR;
+  pReg2->min_Err = MIN_REGULATOR_ERROR;
+  pReg1->pwm = 0; 
+  pReg2->pwm = 0;
 //  
 //  if ( EE_LastAddr >  sizeof( CoefPID) )
 //  {
@@ -278,7 +283,7 @@ void SetChPhase( int32_t phase, NumParams_t ch )
   if ( ch == CURR_2)  p_reg = pReg2;
     
   if ( NULL == p_reg ) return;
-  
+                                                          
   float   data;
   
   static  int16_t pre_data = 0; 
@@ -345,6 +350,8 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
   gState.bit.RegBlock  = 0;
   if ( _OFF == Enable )
   {
+    //InitReg();
+    preg->pwm = 0;
     preg->reg.bit.bIdSaturation = 0;
     preg->reg.bit.bUpdateCom  = 0;
     preg->reg.bit.bSaturation = 0;
@@ -453,7 +460,13 @@ void Regulator2ch( void )
   pReg2->Err = pReg2->Com - pReg2->Pos;
   if (0 != pReg2->Com) pReg2->relErr = (int)floor( 100.0 * ((float)pReg2->Err / (float)pReg2->Com ) );  
   
-  if ( ( 1 == IsRegStable( pReg1 ) )&& ( 1 == IsRegStable( pReg2 ) )) return;
+  if ( ( 1 == IsRegStable( pReg1 ) )&& ( 1 == IsRegStable( pReg2 ) ))
+  {
+    pReg2->Err = 0;
+    //SetChPhase( pReg1->pwm, CURR_1 ); 
+    //SetChPhase( pReg2->pwm, CURR_2 ); 
+    return;
+  }
   
   float out1 = CalcPID( pReg1 );
   float out2 = CalcPID( pReg2 );
@@ -473,8 +486,16 @@ void Regulator2ch( void )
   ///pwm1 = TIM_PERIOD_B-MINUS_PWM + pwm1; обратный регулятор
   ///pwm2 = TIM_PERIOD_B-MINUS_PWM + pwm2;
   
-  if ( pwm1 < 0 ) pwm1 = 0;
-  if ( pwm2 < 0 ) pwm2 = 0;
+  if ( pwm1 < 0 ) {
+    pwm1 += pReg1->pwm;
+    if (pwm1 < 0) 
+      pwm1 = 0;
+  }
+  if ( pwm2 < 0 ){ 
+    pwm2 += pReg1->pwm;
+    if (pwm2 < 0) 
+      pwm2 = 0;
+  }
   if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
     pwm1 =   TIM_PERIOD_B - MINUS_PWM;
   if (pwm2 > TIM_PERIOD_B-MINUS_PWM) 
@@ -581,14 +602,10 @@ bool IsRegStable( SPid_t* p_reg )
 {
   if ( NULL == p_reg ) return 0;
   
-  uint16_t min_Err;
-  
-  min_Err = MIN_REGULATOR_ERROR;
-  
   uint32_t static time_reg = 0;
   if ( 1 == p_reg->reg.bit.bUpdateCom  ) time_reg = GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_START );
   
-  if ( fabs( p_reg->Err ) <=  min_Err )
+  if ( fabs( p_reg->Err ) <=  p_reg->min_Err )
   {
     if ( 0 == p_reg->reg.bit.bSetReached )
     {
@@ -600,7 +617,7 @@ bool IsRegStable( SPid_t* p_reg )
     return 1;    
   }else
   {
-    if ( ( 2*min_Err > p_reg->Com ) && ( fabs( p_reg->relErr ) <= 2*min_Err ) && ( time_reg > 500 ) )
+    if ( ( 2*p_reg->min_Err > p_reg->Com ) && ( fabs( p_reg->relErr ) <= 2*p_reg->min_Err ) && ( time_reg > 500 ) )
     {
       p_reg->reg.bit.bUpdateCom  = 0;
       p_reg->reg.bit.bSetReached   = 1;

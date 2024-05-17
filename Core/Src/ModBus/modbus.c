@@ -106,10 +106,10 @@ void UpDateWriteRg( eMBReg_t numRg )
         }else;
         Pwm.slope = 0 - mbRegSet.Pwm; // спад до нуля
         if (0 != Pwm.slope ) 
-          SlopeStartPwm();
-        else {
-          StopPWM();
+          //SlopeStartPwm();
+        ;else {  
         }
+        StopPWM();
       };
       if ( CNTRL_START == gCntrl.bit.bOnOffPwr )
       { 
@@ -118,7 +118,7 @@ void UpDateWriteRg( eMBReg_t numRg )
         if ( 0 == Pwm.time ) Pwm.time = DEF_SLOPE_TIME;
         //mbRegSet.Pwm = DEF_PWM_START;
         mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
-        SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
+        if (0 == ( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
         StartPWM( );    
         ///SlopeStartPwm();     
       };      
@@ -155,7 +155,7 @@ void UpDateWriteRg( eMBReg_t numRg )
         {
           Pwm.time = GetMBRg( REG_W_TIME_CUR_SLOPE_R );
           if ( 0 == Pwm.time ) Pwm.time  = DEF_SLOPE_TIME;  
-          if (gTechn.Process!=P_TEST_SHORT_CURR) SlopeStartPwm();
+          //if (gTechn.Process!=P_TEST_SHORT_CURR) SlopeStartPwm();
         }
         else {
           Pwm.slope = 0;

@@ -24,6 +24,7 @@ typedef struct _SPID
              cProp;               // коэффициент пропорциональности в обход всего звена ПИД
 
   int32_t    Err;                 // Ошибкка
+  uint32_t   min_Err;
   int32_t    relErr;              // relative Error
   int32_t    preErr;
   uint32_t   Pos;                 // Posision - текущие измерение

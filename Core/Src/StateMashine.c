@@ -315,7 +315,7 @@ void StateMashine( void )
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
         if ( 0 == isSlopeMode( SLOPE_START )) 
-          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
+        if (0==( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
         gState.bit.bSetPwm1 = 0;
       }
       break;      
@@ -520,7 +520,7 @@ void StartPWM( void )
   }
   //HAL_ADC_Start(&hadc1);
   mbRegStatus.bit.bOnOffPwr = 1;
-  SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // BUG: CMP1 = CMP3 = 0 !!!
+  if ( ( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )== 0) SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );  // BUG: CMP1 = CMP3 = 0 !!!
 } // StartPWM();
 /*
 *
@@ -600,7 +600,7 @@ void CompCurr2StateIrq( void )
   SaveSysTickCntEvent( EV_CURR_PROTECT_2 ); SaveSysTickCntEvent( EV_CURR_PROTECT_1 );   
   //gState.bit.RegBlock = 1;  
 
-  StopPWM( ); // todo плавно выключать
+  ///StopPWM( ); // todo плавно выключать
   pReg->pwm_max = mbRegSet.Pwm;
 
   SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );
@@ -644,7 +644,7 @@ void CompCurr1StateIrq( void )
   SaveSysTickCntEvent( EV_CURR_PROTECT_1 );  SaveSysTickCntEvent( EV_CURR_PROTECT_2 );  
   //gState.bit.RegBlock = 1;   
   
-  StopPWM( );  
+///StopPWM( );  
 
   pReg->pwm_max = mbRegSet.Pwm;
 

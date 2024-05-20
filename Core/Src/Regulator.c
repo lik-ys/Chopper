@@ -436,7 +436,7 @@ void Regulator2ch( void )
   if ( gManAvt != eAuto) return;
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
-  
+ 
   //if ( gTechn.Process !=  P_CURR_MONITOR ) return ; // TODO
   
   int32_t static tmpf1 = 0;
@@ -489,17 +489,35 @@ void Regulator2ch( void )
   if ( pwm1 < 0 ) {
     pwm1 += pReg1->pwm;
     if (pwm1 < 0) 
+    {
       pwm1 = 0;
-  }
+      pReg1->reg.bit.bSaturOut = 1;
+    }
+  }else
+    pReg1->reg.bit.bSaturOut = 0;
   if ( pwm2 < 0 ){ 
     pwm2 += pReg1->pwm;
-    if (pwm2 < 0) 
+    if (pwm2 < 0)
+    {
       pwm2 = 0;
-  }
+      pReg2->reg.bit.bSaturOut = 1;
+    }
+  }else
+    pReg2->reg.bit.bSaturOut = 1;
+  
   if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
+  {
+    pReg1->reg.bit.bSaturOut = 1;
     pwm1 =   TIM_PERIOD_B - MINUS_PWM;
-  if (pwm2 > TIM_PERIOD_B-MINUS_PWM) 
+  }
+  else
+    pReg1->reg.bit.bSaturOut = 0;
+  if (pwm2 > TIM_PERIOD_B-MINUS_PWM)
+  {
+    pReg2->reg.bit.bSaturOut = 1;
     pwm2 =   TIM_PERIOD_B-MINUS_PWM;
+  }else 
+    pReg2->reg.bit.bSaturOut = 0;
   
   /*
   if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 

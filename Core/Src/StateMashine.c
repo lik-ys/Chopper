@@ -288,7 +288,13 @@ void StateMashine( void )
       }
       else if ( eAuto == gManAvt )
       { 
-        if ( 0 == gState.bit.RegBlock ) gState.st =  ST_REGULATOR;  
+        if ( gTechn.Process == P_CURR_MONITOR )
+        {
+          if ( 0 == gState.bit.RegBlock ) 
+            gState.st =  ST_REGULATOR;  
+        }else; 
+        if ( gTechn.Process < P_CURR_MONITOR )  
+          gState.st =  ST_SET_PHASE;
       }
     case ST_REGULATOR:
     case ST_REGULATOR_ERROR:      

@@ -311,6 +311,7 @@ void ADC_Process( void )
   if ( gState.bit.Adc )
   {  
     gState.bit.Adc = 0;
+    gState.bit.Regul = 1;
     for ( uint16_t i = 0; i < ADC_BUF_LENGHT; i++ )
     {
       SumAdc.Voltage   += ADCdata[ i ].Voltage >>2; // выкидываем 2 бита  

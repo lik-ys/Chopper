@@ -32,6 +32,7 @@ typedef struct _SPID
   uint32_t   preCom;              // предыдущая команда
   int32_t    dCom;                // (preCom - Com)
 
+  uint32_t   start_pwm;
   uint32_t   pwm; ///
   uint32_t   pwm_max; ///
   uint32_t   pwm_min;                

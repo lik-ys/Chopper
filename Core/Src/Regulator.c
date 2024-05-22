@@ -115,7 +115,9 @@ void InitReg( void )
   pReg1->min_Err = MIN_REGULATOR_ERROR;
   pReg2->min_Err = MIN_REGULATOR_ERROR;
   pReg1->pwm = 0; 
-  pReg2->pwm = 0;
+  pReg2->pwm = 0;  
+  pReg1->start_pwm = 0;
+  pReg2->start_pwm = 0;
 //  
 //  if ( EE_LastAddr >  sizeof( CoefPID) )
 //  {
@@ -351,6 +353,7 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
   if ( _OFF == Enable )
   {
     //InitReg();
+    preg->start_pwm = 0;
     preg->pwm = 0;
     preg->reg.bit.bIdSaturation = 0;
     preg->reg.bit.bUpdateCom  = 0;
@@ -437,14 +440,14 @@ void Regulator2ch( void )
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
   
-  static uint16_t start_pwm1 = 0;
-  static uint16_t start_pwm2 = 0;
+  if (0 == gState.bit.Regul) return;// устанавливаем при завершении измерений
+  gState.bit.Regul = 0;
   
-  if (start_pwm1 == 0)
+  if (0 == pReg1->start_pwm)
   {
     if ( mbRegSet.Pwm )  {
-      start_pwm1 = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
-      start_pwm2 = start_pwm1;
+      pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
+      pReg2->start_pwm = start_pwm1;
     }
   }
   int32_t static tmpf1 = 0;
@@ -491,10 +494,8 @@ void Regulator2ch( void )
   int pwm1 = (int)floor( out1 );
   int pwm2 = (int)floor( out2 );
   
-  pwm1 +=start_pwm1;
-  pwm2 +=start_pwm2;
-  ///pwm1 = TIM_PERIOD_B-MINUS_PWM + pwm1; обратный регулятор
-  ///pwm2 = TIM_PERIOD_B-MINUS_PWM + pwm2;
+  pwm1 += pReg1->start_pwm;
+  pwm2 += pReg2->start_pwm;
   
   if ( pwm1 < 0 ) {
     pwm1 += pReg1->pwm;

@@ -437,6 +437,16 @@ void Regulator2ch( void )
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
   
+  static uint16_t start_pwm1 = 0;
+  static uint16_t start_pwm2 = 0;
+  
+  if (start_pwm1 == 0)
+  {
+    if ( mbRegSet.Pwm )  {
+      start_pwm1 = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
+      start_pwm2 = start_pwm1;
+    }
+  }
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
   int32_t data1, data2;
@@ -481,6 +491,8 @@ void Regulator2ch( void )
   int pwm1 = (int)floor( out1 );
   int pwm2 = (int)floor( out2 );
   
+  pwm1 +=start_pwm1;
+  pwm2 +=start_pwm2;
   ///pwm1 = TIM_PERIOD_B-MINUS_PWM + pwm1; обратный регулятор
   ///pwm2 = TIM_PERIOD_B-MINUS_PWM + pwm2;
   

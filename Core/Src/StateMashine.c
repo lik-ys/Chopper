@@ -296,33 +296,52 @@ void StateMashine( void )
         }else; 
         if ( gTechn.Process < P_CURR_MONITOR )  
           gState.st =  ST_SET_PHASE;
+        //break;
       }
     case ST_REGULATOR:
     case ST_REGULATOR_ERROR:      
-      if ( ( 0 == mbRegSet.Current ) )
+      if ( ( 0 == mbRegSet.Current || (gTechn.Process < P_CURR_MONITOR)) )
       {
         gManAvt = eManual;
         mbRegStatus.bit.bAutoManualM = 0;
-        RegOnOff( pReg1, _OFF);  RegOnOff( pReg2, _OFF );
-      }else 
+        RegOnOff( pReg1, _OFF);  
+        RegOnOff( pReg2, _OFF );
+        gState.st =  ST_SET_PHASE; break;
+      }else
+      if ((0 != mbRegSet.Current)) 
       {
         gManAvt = eAuto;
         mbRegStatus.bit.bAutoManualM = 1;  // set Auto mode
         RegOnOff( pReg1,_ON );
         RegOnOff( pReg2,_ON );
       }  
-      Regulator2ch( );      
+      if (gTechn.Process == P_CURR_MONITOR || gTechn.Process == P_STOP_PWM)  
+        Regulator2ch( );      
       gState.st = ST_INPUT;
-      break;      
+      if ( gTechn.Process  == P_FIRE_START || gTechn.Process==P_WAIT_CURR)
+      {
+        gState.st = ST_SET_PHASE; break;
+      }
+      else 
+        break;      
   
     case ST_SET_PHASE:
       cntPH++;
+      if (gTechn.Process == P_CURR_MONITOR)
+      {
+        gState.st = ST_REGULATOR; break;
+      }
       gState.st =  ST_INPUT;
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
         if ( 0 == isSlopeMode( SLOPE_START )) 
-        if ( 0 ==( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
+        //if (0==( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) 
+          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
         gState.bit.bSetPwm1 = 0;
+        if (90 == mbRegSet.Pwm)
+        {
+          SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm );
+        }
       }
       break;      
       

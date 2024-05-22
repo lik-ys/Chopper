@@ -447,7 +447,7 @@ void Regulator2ch( void )
   {
     if ( mbRegSet.Pwm )  {
       pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
-      pReg2->start_pwm = start_pwm1;
+      pReg2->start_pwm = pReg1->start_pwm;
     }
   }
   int32_t static tmpf1 = 0;

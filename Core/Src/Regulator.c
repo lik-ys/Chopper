@@ -436,8 +436,6 @@ void Regulator2ch( void )
   if ( gManAvt != eAuto) return;
   if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
- 
-  //if ( gTechn.Process !=  P_CURR_MONITOR ) return ; // TODO
   
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
@@ -518,60 +516,17 @@ void Regulator2ch( void )
     pwm2 =   TIM_PERIOD_B-MINUS_PWM;
   }else 
     pReg2->reg.bit.bSaturOut = 0;
-  
-  /*
-  if ( pwm1 > (TIM_PERIOD_B / 100 ) * pReg1->pwm_max ) 
-  {
-    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
-    {
-      pReg->reg.bit.bSaturOut  = 1; 
-      pReg1->reg.bit.bSaturOut = 1; 
-      pReg2->reg.bit.bSaturOut = 1;       
-    }    
-    pwm1 = pReg1->pwm_max *(TIM_PERIOD_B / 100 ); 
-  }
-  if ( pwm2 > (TIM_PERIOD_B / 100 )* pReg2->pwm_max) 
-  {
-    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
-    {
-      pReg->reg.bit.bSaturOut  = 1; 
-      pReg1->reg.bit.bSaturOut = 1; 
-      pReg2->reg.bit.bSaturOut = 1;       
-    }    
-      pwm2 = pReg2->pwm_max *(TIM_PERIOD_B / 100 );   
-  }  
-  if (pwm1 < (TIM_PERIOD_B / 100 )* pReg1->pwm_min ) 
-  {
-    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
-    {
-      pReg->reg.bit.bSaturOut  = 1; 
-      pReg1->reg.bit.bSaturOut = 1; 
-      pReg2->reg.bit.bSaturOut = 1;       
-    }    
-    pwm1 = pReg1->pwm_min *(TIM_PERIOD_B / 100 ); 
-  }
-  if (pwm2 < (TIM_PERIOD_B / 100 )* pReg2->pwm_min ) 
-  {
-    if ( pReg1->reg.bit.bEnDis || pReg2->reg.bit.bEnDis ) 
-    {
-      pReg->reg.bit.bSaturOut  = 1; 
-      pReg1->reg.bit.bSaturOut = 1; 
-      pReg2->reg.bit.bSaturOut = 1;       
-    }    
-    pwm2 = pReg2->pwm_min *(TIM_PERIOD_B / 100 );   
-  }
-//*/
-  //SetPhase( pwm1 );//
+
   SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
-  //SetPhase( //pwm2);
-  SetChPhase( pwm2, CURR_2 ); 
+
+  SetChPhase( pwm2, CURR_2 );
   pReg2->pwm = pwm2;
   
   HAL_GPIO_TogglePin( Test_Toggle2_GPIO_Port, Test_Toggle2_Pin );
   
   FixCommand( pReg1 );
-  FixCommand( pReg2 );      
+  FixCommand( pReg2 );
 } // Regulator2ch()
 
 /*
@@ -682,22 +637,14 @@ void  RegErrorProcess( void )
     if ( eAuto != gManAvt) SetMode( eAuto );    
   }else{}
   
-  if ( (1 == gState.bit.RegError) && (1== pReg->reg.bit.bEnDis) )  // Ошибка регуляторв - выключаем
-  {
-//    if (fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_ERROR ) ) >  REG_ERROR_TIME_OUT )
-//    {
-//      SaveSysTickCntEvent( EV_REGULATOR_OFF );
-//      SetPhase( pReg->pwm/2 );
-//      RegOnOff( _OFF );    
-//    }
-  }
   if ( pReg->reg.bit.bSetTimeOut ) // Повторное включение регулятора
   {
     if ( ProcessSysTickCntEvent(REG_OFF_TIME_OUT,  EV_REGULATOR_OFF, _OFF)) //(fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_OFF ) ) > REG_OFF_TIME_OUT )  
     {
       pReg->reg.bit.bSetTimeOut = 0;
       UpDateCom( mbRegSet.Current );
-      RegOnOff( pReg, _ON );
+      RegOnOff( pReg1, _ON );
+      RegOnOff( pReg2, _ON );
       gState.bit.RegBlock = 0;
     }
   }
@@ -708,15 +655,16 @@ void  RegErrorProcess( void )
   {
     if ( ProcessSysTickCntEvent( REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_1, _OFF) || ProcessSysTickCntEvent(REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_2, _OFF) )
     {
-      if (mbRegStatus.bit.bAutoManualM == 1)RegOnOff(pReg, _ON );
+      if ( mbRegStatus.bit.bAutoManualM == 1)
+      {
+        RegOnOff(pReg1, _ON ); RegOnOff(pReg2, _ON ); 
+      }
       gState.bit.bEv3Comp6 = 0;
       gState.bit.bEv1Comp2 = 0;
       gState.bit.RegBlock = 0;
-      ////SetPhase( pReg->pwm/2 );
-      if (0 == mbRegStatus.bit.bOnOffPwr) StartPWM();
+      if ( 0 == mbRegStatus.bit.bOnOffPwr ) StartPWM();
     }
-  } 
-  
+  }   
   if ( ProcessSysTickCntEvent( COM_EVENT_TIME_OUT,  EV_OVER_CURR_1, _OFF) || 
        ProcessSysTickCntEvent( COM_EVENT_TIME_OUT,  EV_OVER_CURR_2, _OFF) )
   {

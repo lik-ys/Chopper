@@ -290,8 +290,9 @@ void StateMashine( void )
       { 
         if ( gTechn.Process == P_CURR_MONITOR )
         {
-          if ( 0 == gState.bit.RegBlock ) 
-            gState.st =  ST_REGULATOR;  
+          if ( 0 == gState.bit.RegBlock ) gState.st =  ST_REGULATOR; 
+          pReg1->pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
+          pReg2->pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
         }else; 
         if ( gTechn.Process < P_CURR_MONITOR )  
           gState.st =  ST_SET_PHASE;
@@ -302,7 +303,6 @@ void StateMashine( void )
       {
         gManAvt = eManual;
         mbRegStatus.bit.bAutoManualM = 0;
-        //RegOnOff(pReg, _OFF );
         RegOnOff( pReg1, _OFF);  RegOnOff( pReg2, _OFF );
       }else 
       {
@@ -321,7 +321,7 @@ void StateMashine( void )
       if (0 == gState.bit.bEv3Comp6 && 0 == gState.bit.bEv1Comp2) 
       {
         if ( 0 == isSlopeMode( SLOPE_START )) 
-        if (0==( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
+        if ( 0 ==( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm ); 
         gState.bit.bSetPwm1 = 0;
       }
       break;      

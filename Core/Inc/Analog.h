@@ -35,8 +35,8 @@
 #define ADC_MAX         4095
 #define DAC_MAX         4095
 
-#define     SIZE_CUR_BUF    16
-#define ADC_BUF_LENGHT  16
+#define     SIZE_CUR_BUF    32
+#define ADC_BUF_LENGHT  64
 //#define DAC_BUFF_SIZE   66
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 // ф-я линии для перехода от бит АЦП-ЦАП к физическим числам

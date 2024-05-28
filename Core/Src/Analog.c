@@ -295,8 +295,9 @@ float Cur1Std = 0;
 float Cur2rms = 0;
 float Cur2Std = 0;
 
-static int add_ch1 = 0;
-static int add_ch2 = 0;
+static int add_ch1 = -15;
+static int add_ch2 = -15;
+#define N_FILTERS_ADC  (float)5.0
 /**
   * @brief   BUG: Измерение синхронно ШИМу. Без него измерение не стартует.
   * @param
@@ -354,21 +355,28 @@ void ADC_Process( void )
   
   if ( FIFO_FREE != Cur1_Fifo.state )
   {
-    AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, SIZE_CUR_BUF, SIZE_CUR_BUF / 4 ));        
+    static float scur1 = 0;
+    AvAdc.Current1 = (uint32_t)floor(AverageN_DeleteX_f((float32_t*)Cur1_Fifo.pBuf, SIZE_CUR_BUF, SIZE_CUR_BUF / 4 ));    
+    AvAdc.Current1 = (uint32_t) floor(((1/N_FILTERS_ADC)  * AvAdc.Current1 ) + ((N_FILTERS_ADC - 1) * (scur1 / N_FILTERS_ADC)));    
     arm_rms_f32( Cur1_Fifo.pBuf, SIZE_CUR_BUF, &Cur1rms );
     arm_std_f32( Cur1_Fifo.pBuf, SIZE_CUR_BUF, &Cur1Std );
     FlushFIFO( &Cur1_Fifo );
-    DBG_ITM_Event(ITM_CH1, AvAdc.Current1 ); // не смог запустить графики    
+    DBG_ITM_Event(ITM_CH1, AvAdc.Current1 ); // не смог запустить графики   
+    scur1 = AvAdc.Current1;
   }else{} 
   if ( FIFO_FREE != Cur2_Fifo.state )
   {
+    static float scur2 = 0;
     AvAdc.Current2 = (uint32_t)floor(AverageN_DeleteX_f( (float32_t*)Cur2_Fifo.pBuf, SIZE_CUR_BUF, SIZE_CUR_BUF / 4 ));
+    AvAdc.Current2 = (uint32_t) floor(((1/N_FILTERS_ADC)  * AvAdc.Current2 ) + ((N_FILTERS_ADC - 1) * (scur2 / N_FILTERS_ADC)));
+    scur2 = AvAdc.Current2;
     arm_rms_f32( Cur2_Fifo.pBuf, SIZE_CUR_BUF, &Cur2rms ); // Result = sqrt(((pSrc[0] * pSrc[0] + pSrc[1] * pSrc[1] + ... + pSrc[blockSize-1] * pSrc[blockSize-1]) / blockSize));
     arm_std_f32( Cur2_Fifo.pBuf, SIZE_CUR_BUF, &Cur2Std ); // Result = sqrt((sumOfSquares - sum2 / blockSize) / (blockSize - 1))      
     FlushFIFO( &Cur2_Fifo );
     DBG_ITM_Event(ITM_CH2, AvAdc.Current2 );
   }else{}   
   //*/
+
   SumAdc.Current1 = SumAdc.Current2 = SumAdc.Voltage =  0;
 } // ADC_Process()
 /**

@@ -116,8 +116,8 @@ void InitReg( void )
   pReg2->min_Err = MIN_REGULATOR_ERROR;
   pReg1->pwm = 0; 
   pReg2->pwm = 0;  
-  pReg1->start_pwm = 0;
-  pReg2->start_pwm = 0;
+  pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
+  pReg2->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
 //  
 //  if ( EE_LastAddr >  sizeof( CoefPID) )
 //  {
@@ -348,12 +348,20 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
 {  
   if ( NULL == pReg ) return;
   
-  preg->reg.bit.bEnDis = Enable;  
+  if ( preg->reg.bit.bEnDis == Enable ) 
+  {
+    return; 
+  }else 
+    preg->reg.bit.bEnDis = Enable;
+  
   gState.bit.RegBlock  = 0;
   if ( _OFF == Enable )
   {
     //InitReg();
-    preg->start_pwm = 0;
+
+    pReg1->Pos = 0;
+    pReg2->Pos = 0;
+    preg->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
     preg->pwm = 0;
     preg->reg.bit.bIdSaturation = 0;
     preg->reg.bit.bUpdateCom  = 0;
@@ -443,13 +451,13 @@ void Regulator2ch( void )
   if (0 == gState.bit.Regul) return;// устанавливаем при завершении измерений
   gState.bit.Regul = 0;
   
-  if (0 == pReg1->start_pwm)
-  {
-    if ( mbRegSet.Pwm )  {
-      pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
-      pReg2->start_pwm = pReg1->start_pwm;
-    }
-  }
+//  if (0 == pReg1->start_pwm)
+//  {
+//    if ( mbRegSet.Pwm )  {
+//      pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
+//      pReg2->start_pwm = pReg1->start_pwm;
+//    }
+//  }
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
   int32_t data1, data2;
@@ -457,8 +465,8 @@ void Regulator2ch( void )
   data1 = (int)floor( fVal[ eCurrent1 ]);
   data2 = (int)floor( fVal[ eCurrent2 ]);
   
-  data1 = (uint32_t) (((1/N_FILTERS_)  * data1 ) + ((N_FILTERS_ - 1) * (tmpf1 / N_FILTERS_)));
-  data2 = (uint32_t) (((1/N_FILTERS_)  * data2 ) + ((N_FILTERS_ - 1) * (tmpf2 / N_FILTERS_)));
+  data1 = (uint32_t) floor(((1/N_FILTERS_)  * data1 ) + ((N_FILTERS_ - 1) * (tmpf1 / N_FILTERS_)));
+  data2 = (uint32_t) floor(((1/N_FILTERS_)  * data2 ) + ((N_FILTERS_ - 1) * (tmpf2 / N_FILTERS_)));
   
   pReg1->Pos = data1;
   tmpf1  = data1;
@@ -471,16 +479,57 @@ void Regulator2ch( void )
   pReg2->Err = pReg2->Com - pReg2->Pos;
   if (0 != pReg2->Com) pReg2->relErr = (int)floor( 100.0 * ((float)pReg2->Err / (float)pReg2->Com ) );  
   
-  if ( ( 1 == IsRegStable( pReg1 ) )&& ( 1 == IsRegStable( pReg2 ) ))
+  int static pwm1=0, pwm2=0;
+  if ( 1 == IsRegStable( pReg1 ) )
   {
-    pReg2->Err = 0;
-    //SetChPhase( pReg1->pwm, CURR_1 ); 
-    //SetChPhase( pReg2->pwm, CURR_2 ); 
-    return;
+    pReg1->Err = pReg1->Err;
+  }else
+  {
+    float out1 = CalcPID( pReg1 );
+    pwm1 = (int)floor( out1 );
+    pwm1 += pReg1->start_pwm; 
+    if ( pwm1 < 0 ) {
+      pwm1 += pReg1->pwm;
+      if (pwm1 < 0) 
+      {
+        pwm1 = 0;
+        pReg1->reg.bit.bSaturOut = 1;
+      }
+    }else
+      pReg1->reg.bit.bSaturOut = 0;
+    if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
+    {
+      pReg1->reg.bit.bSaturOut = 1;
+      pwm1 =   TIM_PERIOD_B - MINUS_PWM;
+    }
+    else
+      pReg1->reg.bit.bSaturOut = 0;    
   }
-  
-  float out1 = CalcPID( pReg1 );
-  float out2 = CalcPID( pReg2 );
+  if ( 1 == IsRegStable( pReg2 ) )
+  {
+    pReg2->Err = pReg2->Err; 
+  }else
+  {
+    float out2 = CalcPID( pReg2 );
+    pwm2 = (int)floor( out2 );
+    pwm2 += pReg2->start_pwm;    
+    if ( pwm2 < 0 ){ 
+      pwm2 += pReg1->pwm;
+      if (pwm2 < 0)
+      {
+        pwm2 = 0;
+        pReg2->reg.bit.bSaturOut = 1;
+      }
+    }else
+      pReg2->reg.bit.bSaturOut = 1; 
+
+    if (pwm2 > TIM_PERIOD_B-MINUS_PWM)
+    {
+      pReg2->reg.bit.bSaturOut = 1;
+      pwm2 =   TIM_PERIOD_B-MINUS_PWM;
+    }else 
+      pReg2->reg.bit.bSaturOut = 0;    
+  }
   
   if ( 0 == mbRegStatus.bit.bAutoManualM )
   {
@@ -491,45 +540,6 @@ void Regulator2ch( void )
       SetMode(eAuto);      
   }else;
   
-  int pwm1 = (int)floor( out1 );
-  int pwm2 = (int)floor( out2 );
-  
-  pwm1 += pReg1->start_pwm;
-  pwm2 += pReg2->start_pwm;
-  
-  if ( pwm1 < 0 ) {
-    pwm1 += pReg1->pwm;
-    if (pwm1 < 0) 
-    {
-      pwm1 = 0;
-      pReg1->reg.bit.bSaturOut = 1;
-    }
-  }else
-    pReg1->reg.bit.bSaturOut = 0;
-  if ( pwm2 < 0 ){ 
-    pwm2 += pReg1->pwm;
-    if (pwm2 < 0)
-    {
-      pwm2 = 0;
-      pReg2->reg.bit.bSaturOut = 1;
-    }
-  }else
-    pReg2->reg.bit.bSaturOut = 1;
-  
-  if (pwm1 > TIM_PERIOD_B-MINUS_PWM) 
-  {
-    pReg1->reg.bit.bSaturOut = 1;
-    pwm1 =   TIM_PERIOD_B - MINUS_PWM;
-  }
-  else
-    pReg1->reg.bit.bSaturOut = 0;
-  if (pwm2 > TIM_PERIOD_B-MINUS_PWM)
-  {
-    pReg2->reg.bit.bSaturOut = 1;
-    pwm2 =   TIM_PERIOD_B-MINUS_PWM;
-  }else 
-    pReg2->reg.bit.bSaturOut = 0;
-
   SetChPhase( pwm1, CURR_1 ); 
   pReg1->pwm = pwm1;
 

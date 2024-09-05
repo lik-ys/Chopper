@@ -236,6 +236,7 @@ void StateMashine( void )
   switch( gState.st )    // 
   {
     case ST_IDLE:  
+      ReadAddres( );
       if ( MB_ENOERR != eMBInit( MB_RTU, gAddr, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
       {
         MB_DEBUG("Ошибка инициализации протокола МБ_");   // ошибка инициализации протокола МБ
@@ -243,7 +244,7 @@ void StateMashine( void )
       else {
         eMBEnable( );
       } 
-      InitReg( );  ReadAddres( ); InitPhase( );
+      InitReg( );   InitPhase( );
       ClrStRegComm( BIT_ST_UNIT_AUTO_MANUAL );
       gState.st = ST_INPUT;
       gState.bit.bIdle = 0;

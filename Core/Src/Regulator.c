@@ -79,24 +79,7 @@
 // Все экспортируемые фукнции.
 
 /**
-* @brief  
-* @param  
-* @retval 
-*/  
-bool ReadPIDCoef( void )
-{  
-//  if ( 1 == ee_read( EEA_PID_P,  sizeof(aPID), (uint8_t*)aPID) )
-//  {
-//    return 1;
-//  }
-//  else 
-//  {
-    return 0;
-//  }  
-} // ReadPIDCoef();
-
-/**
-* @brief  
+* @brief  инициализация параметров регулятора
 * @param  
 * @retval 
 */  
@@ -104,8 +87,8 @@ void InitReg( void )
 {
   pReg  = &PID; pReg1  = &PID1; pReg2  = &PID2;
   pReg->dState  = 0;  pReg->iState  = 0;  
-  pReg1->dState = 0;  pReg1->iState = 0;//PID1.iMax;    
-  pReg2->dState = 0;  pReg2->iState = 0;//PID2.iMax; // start from maximum pwm
+  pReg1->dState = 0;  pReg1->iState = 0;
+  pReg2->dState = 0;  pReg2->iState = 0;
   pReg1->fCom = 0.0;  pReg2->fCom = 0.0;
   
   pReg->reg.word = 0;  pReg1->reg.word = 0;  pReg2->reg.word = 0;
@@ -117,51 +100,25 @@ void InitReg( void )
   pReg1->pwm = 0; 
   pReg2->pwm = 0;  
   pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
-  pReg2->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
-//  
-//  if ( EE_LastAddr >  sizeof( CoefPID) )
-//  {
-//    gState.bit.bEepromRead = ee_read( EE_LastAddr  - sizeof(CoefPID), sizeof(CoefPID), (uint8_t*)&CoefPID );
-//    if ( false == gState.bit.bEepromRead )
-//    {
-//      //InitReg( ); // оставим по-умолчанию 
-//      
-//    }else;
-//  }else;  
-  
+  pReg2->start_pwm = (TIM_PERIOD_B / 100 ) * 90; 
 
   pReg->Com = 0;  
   
-  if ( 0 == ReadPIDCoef( ) ) // default coefficient
-  {
-    pReg1->pGain = PID_P / PID_KOEFF_P; // 0.4;
-    pReg1->iGain = PID_I / PID_KOEFF_I; // 0.001;
-    pReg1->dGain = PID_D / PID_KOEFF_D; // 0;
-  }
-  else
-  {
-    SetMBRg( REG_W_PID_P, (int)floor( pReg1->pGain * PID_KOEFF_P ));
-    SetMBRg( REG_W_PID_I, (int)floor( pReg1->iGain * PID_KOEFF_I ));
-    SetMBRg( REG_W_PID_D, (int)floor( pReg1->dGain * PID_KOEFF_D ));
-  }
+  pReg1->pGain = PID_P / PID_KOEFF_P; 
+  pReg1->iGain = PID_I / PID_KOEFF_I; 
+  pReg1->dGain = PID_D / PID_KOEFF_D; 
+
   pReg1->Com = 0;   
-  if ( 0 == ReadPIDCoef( ) ) // default coefficient
-  {
-    pReg2->pGain = PID_P / PID_KOEFF_P; // 0.4;
-    pReg2->iGain = PID_I / PID_KOEFF_I; // 0.001;
-    pReg2->dGain = PID_D / PID_KOEFF_D; // 0;
-  }
-  else
-  {
-    SetMBRg( REG_W_PID_P, (int)floor( pReg2->pGain * PID_KOEFF_P ));
-    SetMBRg( REG_W_PID_I, (int)floor( pReg2->iGain * PID_KOEFF_I ));
-    SetMBRg( REG_W_PID_D, (int)floor( pReg2->dGain * PID_KOEFF_D ));
-  }
+
+  pReg2->pGain = PID_P / PID_KOEFF_P; 
+  pReg2->iGain = PID_I / PID_KOEFF_I; 
+  pReg2->dGain = PID_D / PID_KOEFF_D; 
+
   pReg2->Com = 0;   
 }// InitReg( )
 
 /**
-* @brief  
+* @brief  Обновление уставки 
 * @param  
 * @retval 
 */
@@ -201,33 +158,13 @@ void UpDateCom( uint32_t com )
 }// UpDateCom()
 
 /**
-  * @brief  установка тока
+  * @brief  Установка угла открыти для двух ключей одновременно
   * @param  
-  * @retval 
-  */
-void SetCurr( float cur )  
-{
-  //pReg->Com = cur;//
-}// SetCurr()
-
-/**
-  * @brief сдвиг фазы 
-  * @param  phase from 0 to ADC_MAX
   * @retval	 
-BUG : Ошибка формирования ШИМ на 5 ячейки 
   */
-int gamma[ 30 ] = {0, 0};
 
 void  SetPhase( int32_t phase )
 {
-  ///if ( NULL == pReg ) return;
-  
-  static int si = 0;
-  if (gCntrl.bit.bOnOffPwr){
-  if (si < 30) gamma[si++] = phase;
-  else si = 0;
-  }
-  
   float   data;
   
   static  int16_t pre_data = 0; 
@@ -273,8 +210,8 @@ void  SetPhase( int32_t phase )
 } // SetPhase()
 
 /**
-  * @brief  
-  * @param  
+  * @brief  Управления угом открытия двух силовых ключей
+  * @param  phase - угол открытия в счетных значения таймера-счетчика, ch- номер ключа
   * @retval	  
   */
 void SetChPhase( int32_t phase, NumParams_t ch )
@@ -301,7 +238,6 @@ void SetChPhase( int32_t phase, NumParams_t ch )
   if ( phase > TIM_PERIOD_B)  {
     WR_DEBUG("error");
     phase = TIM_PERIOD_B - 100;
-    //p_reg->reg.bit.bSaturOut  = 1; 
   
   }else;
   
@@ -340,7 +276,7 @@ void SetChPhase( int32_t phase, NumParams_t ch )
 } // SetChPhase()
 
 /**
-  * @brief 
+  * @brief Включение,выключение регулятора по команде
   * @param  
   * @retval 
   */
@@ -357,8 +293,6 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
   gState.bit.RegBlock  = 0;
   if ( _OFF == Enable )
   {
-    //InitReg();
-
     pReg1->Pos = 0;
     pReg2->Pos = 0;
     preg->start_pwm = (TIM_PERIOD_B / 100 ) * 90;
@@ -372,92 +306,30 @@ void RegOnOff( SPid_t* preg, uint16_t Enable )
     preg->iState = 0;
     preg->preCom = 0;
     SaveSysTickCntEvent( EV_REGULATOR_OFF );
-    ///gCntrl.Cntrl =  CNTRL_STOP;
+
   }else
   {
-    ///gCntrl.bit.bOnOffPwr = CNTRL_START;  ???
-    SaveSysTickCntEvent( EV_REGULATOR_START ); 
-    //preg->iState = preg->iMax/100;
+    SaveSysTickCntEvent( EV_REGULATOR_START ); // фиксация времени старта регуливарония 
   }
 } // RegOnOff()
 
-/**
-  * @brief стабилизация
-  * @param  
-  * @retval 
-  */
-void Regulator( void )
-{  
-  if ( NULL == pReg ) return;
-  
-  if //( 0 == pReg->reg.bit.bEnDis ||
-      (0 == mbRegStatus.bit.bOnOffPwr ) return;
-  
-  int32_t static tmpf1 = 0;
-  int32_t data;
-  
-  data = pReg->Pos = (int)floor( fVal[ eCurrent2 ]);// + fVal[ eCurrent2 ] ); //AvAdc.Current1+ AvAdc.Current2;
-  
-  data = (uint32_t) (((1/N_FILTERS_)  * data ) + ((N_FILTERS_ - 1) * (tmpf1 / N_FILTERS_)));
-  
-  pReg->Pos = data;
-  tmpf1  = data;
-  
-  int Error = pReg->Com - pReg->Pos;  
-  pReg->Err = Error;
-  pReg->relErr = (int)floor( 100.0 * ((float)pReg->Err / (float)pReg->Com ) );
-  
-  if ( 1 == IsRegStable( pReg ) ) return;
-  
-  float out = CalcPID( pReg );
-  
-  if ( 0 == mbRegStatus.bit.bAutoManualM )
-  {
-    mbRegStatus.bit.bAutoManualM = 1;    
-  }
-  if ( 1 == ModeIs( eManual) )
-  {
-      SetMode(eAuto);      
-  }else;
-  
-  int pwm = (int)floor( out );
-  
-  SetPhase( pwm ); pReg->pwm = pwm;
-  
-  HAL_GPIO_TogglePin( Test_Toggle_GPIO_Port, Test_Toggle_Pin );
-  
-  DBG_ITM_Event( ITM_CH1, pReg->Pos );
-  DBG_ITM_Event( ITM_CH2, pReg->Com );
-  DBG_ITM_Event( ITM_CH3, pReg->preCom );
-  DBG_ITM_Event( ITM_CH4, Error );
-  
-  FixCommand( pReg );   
-} // Regulator()
-
 #define MINUS_PWM 500
 /**
-  * @brief стабилизация TODO влючить регулятор после выключения дежурной дуги и начинать с максимума ШИМ
+  * @brief Стабилизация двухконтурная. Вычисление углов открытия двух ключей.
   * @param  
-  * @retval  BUG при включении автокол режим
+  * @retval 
   */
 void Regulator2ch( void )
 {  
   if ( NULL == pReg ) return;
   
   if ( gManAvt != eAuto) return;
-  if ( //(0 == pReg1->reg.bit.bEnDis && 0 == pReg2->reg.bit.bEnDis) ||
+  if ( 
       (0 == mbRegStatus.bit.bOnOffPwr )) return;
   
   if (0 == gState.bit.Regul) return;// устанавливаем при завершении измерений
   gState.bit.Regul = 0;
-  
-//  if (0 == pReg1->start_pwm)
-//  {
-//    if ( mbRegSet.Pwm )  {
-//      pReg1->start_pwm = (TIM_PERIOD_B / 100 ) * mbRegSet.Pwm;
-//      pReg2->start_pwm = pReg1->start_pwm;
-//    }
-//  }
+ 
   int32_t static tmpf1 = 0;
   int32_t static tmpf2 = 0;
   int32_t data1, data2;
@@ -552,7 +424,7 @@ void Regulator2ch( void )
   FixCommand( pReg2 );
 } // Regulator2ch()
 
-/*
+/* Контроль насыщения регулятора
 *
 */
 void FixCommand( SPid_t* preg )
@@ -566,18 +438,12 @@ void FixCommand( SPid_t* preg )
     if ( preg->iState >= preg->iMax ) preg->iState -= 2;
     if ( preg->iState == preg->iMin ) preg->iState += 2;   
     
-    //SlopeStart( preg );
-    
     preg->preCom =  preg->Com;    
   }else{
     if ( 1 == gState.bit.bUpdateCom ) 
     {      
       gState.bit.bUpdateCom = 0;
       SaveSysTickCntEvent( EV_REGULATOR_START );
-      if ( SLOPE_THRESHOLD < abs( preg->Com - preg->preCom ) )
-      { 
-        //SlopeStart( preg );
-      }
     }
   }
   // Сброс бит, при смене знака ошибки
@@ -591,14 +457,14 @@ void FixCommand( SPid_t* preg )
   }else;    
 }// FixCommand()
 
-/*
-**
+/*  Проверка достижения уставки по параметрам ошибки и времени регулирования
+**  
 */
 bool IsRegStable( SPid_t* p_reg )
 {
   if ( NULL == p_reg ) return 0;
   
-  uint32_t static time_reg = 0;
+  uint32_t static time_reg = 0;  // время регулирования 
   if ( 1 == p_reg->reg.bit.bUpdateCom  ) time_reg = GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_START );
   
   if ( fabs( p_reg->Err ) <=  p_reg->min_Err )
@@ -623,7 +489,7 @@ bool IsRegStable( SPid_t* p_reg )
     
     uint16_t to_ms =  REG_ERROR_TIME_OUT;
     
-    if ( time_reg > to_ms )
+    if ( time_reg > to_ms )// проверка по времени регулирования 
     {
       time_reg = 0;
       p_reg->reg.bit.bSetTimeOut = 1;  
@@ -642,8 +508,8 @@ bool IsRegStable( SPid_t* p_reg )
 }// IsRegStable()
 
 /**
-  * @brief  
-  * @param  
+  * @brief  Обработка ошибок процесса регулирования и переключение режима работы силовой ячейки с автоматического на ручной
+  * @param  Автоматический режим (стабилизации по току) вклюячается при не нулевой уставе тока
   * @retval	  
   */
 void  RegErrorProcess( void )
@@ -662,7 +528,7 @@ void  RegErrorProcess( void )
   
   if ( pReg->reg.bit.bSetTimeOut ) // Повторное включение регулятора
   {
-    if ( ProcessSysTickCntEvent(REG_OFF_TIME_OUT,  EV_REGULATOR_OFF, _OFF)) //(fabs(  GetSysTicksValue( ) - GetEventTicks( EV_REGULATOR_OFF ) ) > REG_OFF_TIME_OUT )  
+    if ( ProcessSysTickCntEvent(REG_OFF_TIME_OUT,  EV_REGULATOR_OFF, _OFF))  
     {
       pReg->reg.bit.bSetTimeOut = 0;
       UpDateCom( mbRegSet.Current );
@@ -672,9 +538,7 @@ void  RegErrorProcess( void )
     }
   }
   
-  if (//(mbRegStatus.status.autoManual == 1)&&
-      ( gState.bit.bEv3Comp6 || gState.bit.bEv1Comp2 || mbRegStatus.bit.bOnOffPwr )
-        )
+  if (( gState.bit.bEv3Comp6 || gState.bit.bEv1Comp2 || mbRegStatus.bit.bOnOffPwr )  )
   {
     if ( ProcessSysTickCntEvent( REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_1, _OFF) || ProcessSysTickCntEvent(REG_ERROR_TIME_OUT,  EV_CURR_PROTECT_2, _OFF) )
     {

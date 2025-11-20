@@ -24,6 +24,9 @@
 
 ConfigReg_t CoefPID = {100,10,0};
 
+/**
+Вычисление составляющих ПИД- регулятора
+*/
 float CalcPID( SPid_t * pid )
 {
   float pTerm = 0,  dTerm = 0, iTerm = 0;
@@ -31,7 +34,6 @@ float CalcPID( SPid_t * pid )
   pTerm = (pid->pGain) * pid->Err;
 
   // Проверка на насыщение
-  //pid->reg.bit.bSaturation
   if ( ( 0 == pid->reg.bit.bSaturIntegral ) && ( 0 == pid->reg.bit.bSaturation ) && (0 == pid->reg.bit.bSaturOut) )
     pid->iState += pid->Err;
 
@@ -56,16 +58,7 @@ float CalcPID( SPid_t * pid )
   pid->dState = pid->Err;
 
   return  (pTerm + iTerm + dTerm ); 
-}
-
-float Calc_iState( SPid_t * pid, float out )
-{
-  float pTerm = pid->pGain * pid->Err;
-  float dTerm = (pid->dGain) * (pid->Pos - pid->dState);
-  float iState = out - pTerm - dTerm - pid->cProp;
-
-  return pid->iState = iState;
-}
+}// CalcPID()
 
 /** (END OF FILE  : PID.c)
 *******************************/

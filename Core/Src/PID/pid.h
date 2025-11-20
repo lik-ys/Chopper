@@ -60,6 +60,5 @@ extern    SPid_t*       pPID;
 extern    ConfigReg_t CoefPID;
 
 float CalcPID( SPid_t * pid );
-float Calc_iState( SPid_t * pid, float out );
 
 #endif

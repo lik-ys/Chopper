@@ -103,6 +103,25 @@ void  HRTIM1_Init()
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void VectorBase_Config(void)
+{
+  /* The constant array with vectors of the vector table is declared externally in the
+   * c-startup code.
+   */
+  extern const unsigned long __vector_table[];
+
+/*
+Спецификация ARM предлагает использовать инструкцию dmb  (Data  Memory  Barrier  –  «Барьер памяти данных») перед обновлением содержимого регистра  VTOR
+и  инструкцию  dsb  (Data  Synchronization  Barrier  –  «Барьерная  синхронизация  дан-ных») после обновления. Обратитесь к Примеру 6 в Главе 20  за  полным  примером.
+*/
+  __disable_interrupt();
+  /* Remap the vector table to where the vector table is located for this program. */
+  //__DMB;
+  SCB->VTOR = (unsigned long)&__vector_table[0];
+  //__DSB;
+  __enable_interrupt();
+} /*** end of VectorBase_Config ***/
+
 void Init_dac(void)
 {
   //HAL_NVIC_SystemReset();
@@ -134,6 +153,7 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
   __ITM_UNLOCK( ITM_UNLOCK); // 
+  VectorBase_Config();
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/

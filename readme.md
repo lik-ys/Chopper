@@ -59,7 +59,7 @@
 # 🧠 **Машина состояний**
 
 
-````markdown
+
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE
@@ -92,7 +92,6 @@ stateDiagram-v2
 
     CALC_SLOPE --> INPUT
 ```
-````
 
 ---
 

@@ -59,8 +59,8 @@ typedef int32_t   LONG;
 /* ----------------------- Cortex-3m platform specifics -----------------------*/
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 
-void  vMBSerialPortISR(void);   // тело ф-ии в mb_serial.c
-void  vMBTimerISR( void );      // тело ф-ии в mb_timer.c
+void  vMBSerialPortISR(void);   // С‚РµР»Рѕ С„-РёРё РІ mb_serial.c
+void  vMBTimerISR( void );      // С‚РµР»Рѕ С„-РёРё РІ mb_timer.c
 
 /* ----------------------- RS485 specifics ------------------------------------*/
 #ifdef  RTS_ENABLE

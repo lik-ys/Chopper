@@ -33,7 +33,7 @@ bool ee_init( void )
   }
   if ( EE_LastAddr == _EE_ADDR_INUSE + _EE_SIZE )
   {
-    // память заполнена - прочитать одну запись, стереть, и записать ее повторно
+    // РїР°РјСЏС‚СЊ Р·Р°РїРѕР»РЅРµРЅР° - РїСЂРѕС‡РёС‚Р°С‚СЊ РѕРґРЅСѓ Р·Р°РїРёСЃСЊ, СЃС‚РµСЂРµС‚СЊ, Рё Р·Р°РїРёСЃР°С‚СЊ РµРµ РїРѕРІС‚РѕСЂРЅРѕ
     return false;     
   }else;  
   return true;
@@ -151,7 +151,7 @@ bool ee_write(uint32_t startVirtualAddress, uint32_t len, uint8_t *data)
   EE_CurrentAddr = startVirtualAddress;
   if ( EE_CurrentAddr > _EE_ADDR_INUSE + _EE_SIZE )
   {
-    // Память переполнена
+    // РџР°РјСЏС‚СЊ РїРµСЂРµРїРѕР»РЅРµРЅР°
     return false;
   }
   return true;

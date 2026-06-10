@@ -28,7 +28,7 @@
  * File: $Id: mbfuncinput.c,v 1.10 2007/09/12 10:15:56 wolti Exp $
  */
 
-/*  Функции работы с данными "Входные регистры" - Доступ: Только чтение
+/*  Р¤СѓРЅРєС†РёРё СЂР°Р±РѕС‚С‹ СЃ РґР°РЅРЅС‹РјРё "Р’С…РѕРґРЅС‹Рµ СЂРµРіРёСЃС‚СЂС‹" - Р”РѕСЃС‚СѓРї: РўРѕР»СЊРєРѕ С‡С‚РµРЅРёРµ
  *
  *
  *
@@ -63,11 +63,11 @@ eMBException    prveMBError2Exception( eMBErrorCode eErrorCode );
 
 
 /*
-    Функция вызывается через массив структур xMBFunctionHandler[]
+    Р¤СѓРЅРєС†РёСЏ РІС‹Р·С‹РІР°РµС‚СЃСЏ С‡РµСЂРµР· РјР°СЃСЃРёРІ СЃС‚СЂСѓРєС‚СѓСЂ xMBFunctionHandler[]
     xFuncHandlers[i].pxHandler( ucMBFrame, &usLength );
 
-    pucFrame -  указатель на кадр с PDU
-    usLen    -  длина передавемых данных
+    pucFrame -  СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РєР°РґСЂ СЃ PDU
+    usLen    -  РґР»РёРЅР° РїРµСЂРµРґР°РІРµРјС‹С… РґР°РЅРЅС‹С…
 */
 
 eMBException
@@ -80,20 +80,20 @@ eMBFuncReadInputRegister( UCHAR * pucFrame, USHORT * usLen )
     eMBException    eStatus = MB_EX_NONE;
     eMBErrorCode    eRegStatus;
 
-    // Проверка длины Запроса == 5 байт
+    // РџСЂРѕРІРµСЂРєР° РґР»РёРЅС‹ Р—Р°РїСЂРѕСЃР° == 5 Р±Р°Р№С‚
     if( *usLen == ( MB_PDU_FUNC_READ_SIZE + MB_PDU_SIZE_MIN ) )
     {
-        // ПРочитать запрошенный адрес
+        // РџР РѕС‡РёС‚Р°С‚СЊ Р·Р°РїСЂРѕС€РµРЅРЅС‹Р№ Р°РґСЂРµСЃ
         usRegAddress = ( USHORT )( pucFrame[MB_PDU_FUNC_READ_ADDR_OFF] << 8 );
         usRegAddress |= ( USHORT )( pucFrame[MB_PDU_FUNC_READ_ADDR_OFF + 1] );
         usRegAddress++;
-        // Прочитать запрошенное количество дискретных Входов
+        // РџСЂРѕС‡РёС‚Р°С‚СЊ Р·Р°РїСЂРѕС€РµРЅРЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РґРёСЃРєСЂРµС‚РЅС‹С… Р’С…РѕРґРѕРІ
         usRegCount = ( USHORT )( pucFrame[MB_PDU_FUNC_READ_REGCNT_OFF] << 8 );
         usRegCount |= ( USHORT )( pucFrame[MB_PDU_FUNC_READ_REGCNT_OFF + 1] );
 
         /* Check if the number of registers to read is valid. If not
          * return Modbus illegal data value exception.
-         * Количество читаемых входов от 1 до 2000
+         * РљРѕР»РёС‡РµСЃС‚РІРѕ С‡РёС‚Р°РµРјС‹С… РІС…РѕРґРѕРІ РѕС‚ 1 РґРѕ 2000
          */
         if( ( usRegCount >= 1 )
             && ( usRegCount < MB_PDU_FUNC_READ_REGCNT_MAX ) )

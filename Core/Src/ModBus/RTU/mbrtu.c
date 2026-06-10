@@ -55,14 +55,14 @@
 /* ----------------------- Static variables ---------------------------------*/
 static __IO eMBSndState eSndState;
 static __IO eMBRcvState eRcvState;
-       __IO eMBRcvState gMBRcvState; // копия eRcvState
+       __IO eMBRcvState gMBRcvState; // РєРѕРїРёСЏ eRcvState
 
-__IO UCHAR  ucRTUBuf[ MB_SER_PDU_SIZE_MAX ]; // Буфер приема / передачи данных MB
+__IO UCHAR  ucRTUBuf[ MB_SER_PDU_SIZE_MAX ]; // Р‘СѓС„РµСЂ РїСЂРёРµРјР° / РїРµСЂРµРґР°С‡Рё РґР°РЅРЅС‹С… MB
 __IO UCHAR  RTU_Buf;
 
-static __IO UCHAR *pucSndBufferCur;          // Указатель на передаваемый байт в пакете
-static __IO USHORT usSndBufferCount;         // Длина передаваемого пакета
-static __IO USHORT usRcvBufferPos;           // Текущая позиция обрабатываемого байта
+static __IO UCHAR *pucSndBufferCur;          // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РїРµСЂРµРґР°РІР°РµРјС‹Р№ Р±Р°Р№С‚ РІ РїР°РєРµС‚Рµ
+static __IO USHORT usSndBufferCount;         // Р”Р»РёРЅР° РїРµСЂРµРґР°РІР°РµРјРѕРіРѕ РїР°РєРµС‚Р°
+static __IO USHORT usRcvBufferPos;           // РўРµРєСѓС‰Р°СЏ РїРѕР·РёС†РёСЏ РѕР±СЂР°Р±Р°С‚С‹РІР°РµРјРѕРіРѕ Р±Р°Р№С‚Р°
 
 static struct 
 {
@@ -75,9 +75,9 @@ static struct
   uint16_t init;
 } Cnt = {0,0,0,0,0,0,0};
 /*
-__IO UCHAR *pucSndBufferCur;          // Указатель на передаваемый байт в пакете
-__IO USHORT usSndBufferCount;         // Длина передаваемого пакета
-__IO USHORT usRcvBufferPos;           // Текущая позиция обрабатываемого байта
+__IO UCHAR *pucSndBufferCur;          // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РїРµСЂРµРґР°РІР°РµРјС‹Р№ Р±Р°Р№С‚ РІ РїР°РєРµС‚Рµ
+__IO USHORT usSndBufferCount;         // Р”Р»РёРЅР° РїРµСЂРµРґР°РІР°РµРјРѕРіРѕ РїР°РєРµС‚Р°
+__IO USHORT usRcvBufferPos;           // РўРµРєСѓС‰Р°СЏ РїРѕР·РёС†РёСЏ РѕР±СЂР°Р±Р°С‚С‹РІР°РµРјРѕРіРѕ Р±Р°Р№С‚Р°
 */
 /* ----------------------- Start implementation -----------------------------*/
 
@@ -126,8 +126,8 @@ eMBRTUStart( void )
      */
     eRcvState = STATE_RX_INIT;
 
-    usRcvBufferPos = 0;               // Инициализация буфера приема
-    eEventState = STATE_IDLE;         // Инициализация переменной контроля событий
+    usRcvBufferPos = 0;               // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ Р±СѓС„РµСЂР° РїСЂРёРµРјР°
+    eEventState = STATE_IDLE;         // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РїРµСЂРµРјРµРЅРЅРѕР№ РєРѕРЅС‚СЂРѕР»СЏ СЃРѕР±С‹С‚РёР№
 
     vMBPortSerialEnable( RX_ON, TX_OFF );
 
@@ -143,14 +143,14 @@ eMBRTUStop( void )
     EXIT_CRITICAL_SECTION(  );
 }//
 
-// принять данные
+// РїСЂРёРЅСЏС‚СЊ РґР°РЅРЅС‹Рµ
 eMBErrorCode
 eMBRTUReceive( UCHAR * pucRcvAddress, UCHAR ** pucFrame, USHORT * pusLength )
 {
     // BOOL            xFrameReceived = (BOOL)FALSE;  // ??
     eMBErrorCode    eStatus = MB_ENOERR;
 
-    ENTER_CRITICAL_SECTION(  ); // запрет прерываний
+    ENTER_CRITICAL_SECTION(  ); // Р·Р°РїСЂРµС‚ РїСЂРµСЂС‹РІР°РЅРёР№
     assert( usRcvBufferPos < MB_SER_PDU_SIZE_MAX );
 
     /* Length and CRC check */
@@ -174,7 +174,7 @@ eMBRTUReceive( UCHAR * pucRcvAddress, UCHAR ** pucFrame, USHORT * pusLength )
     else
     {
         eStatus = MB_EIO;
-        MB_DEBUG("Ошибка CRC !!_");
+        MB_DEBUG("РћС€РёР±РєР° CRC !!_");
     }
 
     usRcvBufferPos = 0;
@@ -183,7 +183,7 @@ eMBRTUReceive( UCHAR * pucRcvAddress, UCHAR ** pucFrame, USHORT * pusLength )
 } // eMBRTUReceive()
 
 
-// передать данные   peMBFrameSendCur
+// РїРµСЂРµРґР°С‚СЊ РґР°РЅРЅС‹Рµ   peMBFrameSendCur
 eMBErrorCode
 eMBRTUSend( UCHAR ucSlaveAddress, const UCHAR * pucFrame, USHORT usLength )
 {
@@ -222,12 +222,12 @@ eMBRTUSend( UCHAR ucSlaveAddress, const UCHAR * pucFrame, USHORT usLength )
     {
         eStatus = MB_EIO;
     }
-    EXIT_CRITICAL_SECTION(  ); // TODO запрещать только прерывание от UART
+    EXIT_CRITICAL_SECTION(  ); // TODO Р·Р°РїСЂРµС‰Р°С‚СЊ С‚РѕР»СЊРєРѕ РїСЂРµСЂС‹РІР°РЅРёРµ РѕС‚ UART
     return eStatus;
 } // eMBRTUSend()
 
 
-// функции вызываются по прерываниям UART // Вызывается по указателю pxMBFrameCBByteReceived
+// С„СѓРЅРєС†РёРё РІС‹Р·С‹РІР°СЋС‚СЃСЏ РїРѕ РїСЂРµСЂС‹РІР°РЅРёСЏРј UART // Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїРѕ СѓРєР°Р·Р°С‚РµР»СЋ pxMBFrameCBByteReceived
 BOOL
 xMBRTUReceiveFSM( void )
 {
@@ -320,7 +320,7 @@ void IncRcvBufPos( int32_t inc )
 }
 
 /* 
-** вызывается в прерывании по указателю pxMBFrameCBTransmitterEmpty()
+** РІС‹Р·С‹РІР°РµС‚СЃСЏ РІ РїСЂРµСЂС‹РІР°РЅРёРё РїРѕ СѓРєР°Р·Р°С‚РµР»СЋ pxMBFrameCBTransmitterEmpty()
 */
 BOOL
 xMBRTUTransmitFSM( void )
@@ -414,7 +414,7 @@ xMBRTUTimerT35Expired( void )     // pxMBPortCBTimerExpired
         
         xNeedPoll = xMBPortEventPost( EV_FRAME_RECEIVED );
                 
-        eEventState = STATE_RECEIVED;       // Событие - принят новый пакет
+        eEventState = STATE_RECEIVED;       // РЎРѕР±С‹С‚РёРµ - РїСЂРёРЅСЏС‚ РЅРѕРІС‹Р№ РїР°РєРµС‚
         break;                               
 
         /* An error occured while receiving the frame. */

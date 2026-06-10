@@ -10,7 +10,7 @@
 * Support mail      : yshar@ngs.ru
 *
 * Target MCU        : MCU: AT91SAM7x256 @ (Xtal = MHz | CPUclk = MHz)
-* Description       : ÏÈÄ - ðåãóëÿòîð
+* Description       : ÐŸÐ˜Ð” - Ñ€ÐµÐ³ÑƒÐ»ÑÑ‚Ð¾Ñ€
 *                   :
 
 * Hardware          : .sch .pcb
@@ -18,14 +18,14 @@
 ********************************************************************************/
 
 /*===============================[ IMPORT DECLARATIONS ]=======================*/
-// Âñå ñèñòåìíûå, áèáëèîòå÷íûå è çàãîëîâî÷íûå ôàéëû
+// Ð’ÑÐµ ÑÐ¸ÑÑ‚ÐµÐ¼Ð½Ñ‹Ðµ, Ð±Ð¸Ð±Ð»Ð¸Ð¾Ñ‚ÐµÑ‡Ð½Ñ‹Ðµ Ð¸ Ð·Ð°Ð³Ð¾Ð»Ð¾Ð²Ð¾Ñ‡Ð½Ñ‹Ðµ Ñ„Ð°Ð¹Ð»Ñ‹
 #include    "main.h"    //
 #include    "PID.h"
 
 ConfigReg_t CoefPID = {100,10,0};
 
 /**
-Âû÷èñëåíèå ñîñòàâëÿþùèõ ÏÈÄ- ðåãóëÿòîðà
+Ð’Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ðµ ÑÐ¾ÑÑ‚Ð°Ð²Ð»ÑÑŽÑ‰Ð¸Ñ… ÐŸÐ˜Ð”- Ñ€ÐµÐ³ÑƒÐ»ÑÑ‚Ð¾Ñ€Ð°
 */
 float CalcPID( SPid_t * pid )
 {
@@ -33,7 +33,7 @@ float CalcPID( SPid_t * pid )
 
   pTerm = (pid->pGain) * pid->Err;
 
-  // Ïðîâåðêà íà íàñûùåíèå
+  // ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ð° Ð½Ð°ÑÑ‹Ñ‰ÐµÐ½Ð¸Ðµ
   if ( ( 0 == pid->reg.bit.bSaturIntegral ) && ( 0 == pid->reg.bit.bSaturation ) && (0 == pid->reg.bit.bSaturOut) )
     pid->iState += pid->Err;
 

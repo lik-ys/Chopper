@@ -38,7 +38,7 @@ PR_BEGIN_EXTERN_C
 #define MB_ADDRESS_BROADCAST    ( 0 )   /*! Modbus broadcast address. */
 #define MB_ADDRESS_MIN          ( 1 )   /*! Smallest possible slave address. */
 #define MB_ADDRESS_MAX          ( 247 ) /*! Biggest possible slave address. */
-// Коды функций MB :
+// РљРѕРґС‹ С„СѓРЅРєС†РёР№ MB :
 #define MB_FUNC_NONE                          (  0 )
 #define MB_FUNC_READ_COILS                    (  1 )
 #define MB_FUNC_READ_DISCRETE_INPUTS          (  2 )
@@ -48,7 +48,7 @@ PR_BEGIN_EXTERN_C
 #define MB_FUNC_READ_INPUT_REGISTER           (  4 )
 #define MB_FUNC_WRITE_REGISTER                (  6 )
 #define MB_FUNC_WRITE_MULTIPLE_REGISTERS      ( 16 )
-                                                    /// TODO 20 - read file  -- 1 для передачи изображения
+                                                    /// TODO 20 - read file  -- 1 РґР»СЏ РїРµСЂРµРґР°С‡Рё РёР·РѕР±СЂР°Р¶РµРЅРёСЏ
                                                     /// TODO 21 - write file
                                                     /// TODO 22 - mask write register
 #define MB_FUNC_READWRITE_MULTIPLE_REGISTERS  ( 23 )
@@ -73,14 +73,14 @@ typedef enum
     MB_EX_MEMORY_PARITY_ERROR   = 0x08,
     MB_EX_GATEWAY_PATH_FAILED   = 0x0A,
     MB_EX_GATEWAY_TGT_FAILED    = 0x0B
-} eMBException; // исключительные ситуации протокла MB (стр. 48)
+} eMBException; // РёСЃРєР»СЋС‡РёС‚РµР»СЊРЅС‹Рµ СЃРёС‚СѓР°С†РёРё РїСЂРѕС‚РѕРєР»Р° MB (СЃС‚СЂ. 48)
 
 typedef eMBException( *pxMBFunctionHandler ) ( UCHAR * pucFrame, USHORT * pusLength );
 
 typedef struct
 {
-    UCHAR               ucFunctionCode; // номер функ-ции
-    pxMBFunctionHandler pxHandler;      // указатель на функцию
+    UCHAR               ucFunctionCode; // РЅРѕРјРµСЂ С„СѓРЅРє-С†РёРё
+    pxMBFunctionHandler pxHandler;      // СѓРєР°Р·Р°С‚РµР»СЊ РЅР° С„СѓРЅРєС†РёСЋ
 } xMBFunctionHandler;
 
 #ifdef __cplusplus

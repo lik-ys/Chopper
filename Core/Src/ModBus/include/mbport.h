@@ -59,7 +59,7 @@ typedef enum
     MB_PAR_EVEN                 /*!< Even parity. */
 } eMBParity;
 
-// Ïåðåìåííûå äëÿ vMBPortSerialEnable()
+// ÐŸÐµÑ€ÐµÐ¼ÐµÐ½Ð½Ñ‹Ðµ Ð´Ð»Ñ vMBPortSerialEnable()
 typedef   enum { RX_ON = 0, RX_OFF = !RX_ON } Rx_on_off_t;
 typedef   enum { TX_ON = 0, TX_OFF = !TX_ON } Tx_on_off_t;
 
@@ -82,8 +82,8 @@ void            xMBPortSerialClose( void );
 //void            vMBPortSerialEnable( BOOL xRxEnable, BOOL xTxEnable );
 void            vMBPortSerialEnable( Rx_on_off_t, Tx_on_off_t); 
 
-// TODO óáðàòü âíóòðü
-void            vMBPortSerialInt( Rx_on_off_t, Tx_on_off_t);     // äîáàâèë ôóí-èþ
+// TODO ÑƒÐ±Ñ€Ð°Ñ‚ÑŒ Ð²Ð½ÑƒÑ‚Ñ€ÑŒ
+void            vMBPortSerialInt( Rx_on_off_t, Tx_on_off_t);     // Ð´Ð¾Ð±Ð°Ð²Ð¸Ð» Ñ„ÑƒÐ½-Ð¸ÑŽ
 
 ///INLINE
 BOOL     xMBPortSerialGetByte( uint8_t * pucByte );

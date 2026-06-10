@@ -43,7 +43,7 @@ PR_BEGIN_EXTERN_C
 #define MB_SER_PDU_SIZE_CRC     2       /*!< Size of CRC field in PDU. */
 #define MB_SER_PDU_ADDR_OFF     0       /*!< Offset of slave address in Ser-PDU. */
 #define MB_SER_PDU_PDU_OFF      1       /*!< Offset of Modbus-PDU in Ser-PDU. */
-#define MB_SER_PDU_FUNC_OFF     1   // Ïîëå ôóíêöèè
+#define MB_SER_PDU_FUNC_OFF     1   // ÐŸÐ¾Ð»Ðµ Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¸
 
 
 /* ----------------------- Type definitions ---------------------------------*/
@@ -62,7 +62,7 @@ typedef enum
 } eMBSndState;
 
 
-USHORT GetBufPos();   // ïåðåäàòü òåêóùóþ ïîçèöèþ â áóôåðå ïðèåìà
+USHORT GetBufPos();   // Ð¿ÐµÑ€ÐµÐ´Ð°Ñ‚ÑŒ Ñ‚ÐµÐºÑƒÑ‰ÑƒÑŽ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ Ð² Ð±ÑƒÑ„ÐµÑ€Ðµ Ð¿Ñ€Ð¸ÐµÐ¼Ð°
 
 eMBErrorCode    eMBRTUInit( UCHAR slaveAddress, UCHAR ucPort, ULONG ulBaudRate,
                              eMBParity eParity );
@@ -80,9 +80,9 @@ extern volatile eMBRcvState gMBRcvState;
 extern volatile UCHAR  ucRTUBuf[ MB_SER_PDU_SIZE_MAX ];
 extern volatile UCHAR  RTU_Buf;
 
-extern volatile UCHAR *pucSndBufferCur;          // Óêàçàòåëü íà ïåðåäàâàåìûé áàéò â ïàêåòå
-extern volatile USHORT usSndBufferCount;         // Äëèíà ïåðåäàâàåìîãî ïàêåòà
-//extern volatile USHORT usRcvBufferPos;           // Òåêóùàÿ ïîçèöèÿ îáðàáàòûâàåìîãî áàéòà
+extern volatile UCHAR *pucSndBufferCur;          // Ð£ÐºÐ°Ð·Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ð° Ð¿ÐµÑ€ÐµÐ´Ð°Ð²Ð°ÐµÐ¼Ñ‹Ð¹ Ð±Ð°Ð¹Ñ‚ Ð² Ð¿Ð°ÐºÐµÑ‚Ðµ
+extern volatile USHORT usSndBufferCount;         // Ð”Ð»Ð¸Ð½Ð° Ð¿ÐµÑ€ÐµÐ´Ð°Ð²Ð°ÐµÐ¼Ð¾Ð³Ð¾ Ð¿Ð°ÐºÐµÑ‚Ð°
+//extern volatile USHORT usRcvBufferPos;           // Ð¢ÐµÐºÑƒÑ‰Ð°Ñ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ Ð¾Ð±Ñ€Ð°Ð±Ð°Ñ‚Ñ‹Ð²Ð°ÐµÐ¼Ð¾Ð³Ð¾ Ð±Ð°Ð¹Ñ‚Ð°
 
 extern void IncRcvBufPos( int32_t );
 

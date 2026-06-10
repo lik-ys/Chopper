@@ -77,8 +77,8 @@ PR_BEGIN_EXTERN_C
 typedef struct
 {
   uint32_t        SumDeltaTimeFrame; // 
-  uint16_t        FreqFrame;    // частота кадров
-  uint32_t        CntFrame;     // число кадров
+  uint16_t        FreqFrame;    // С‡Р°СЃС‚РѕС‚Р° РєР°РґСЂРѕРІ
+  uint32_t        CntFrame;     // С‡РёСЃР»Рѕ РєР°РґСЂРѕРІ
   uint32_t        SumCntFrame;
   
 } sMbStatistics_t; 
@@ -361,7 +361,7 @@ eMBErrorCode    eMBRegInputCB( UCHAR * pucRegBuffer, USHORT usAddress,
  *   - eMBErrorCode::MB_EIO If an unrecoverable error occurred. In this case
  *       a <b>SLAVE DEVICE FAILURE</b> exception is sent as a response.
  *    
- *    Обработчик записи / чтения информации регистров обмена
+ *    РћР±СЂР°Р±РѕС‚С‡РёРє Р·Р°РїРёСЃРё / С‡С‚РµРЅРёСЏ РёРЅС„РѕСЂРјР°С†РёРё СЂРµРіРёСЃС‚СЂРѕРІ РѕР±РјРµРЅР°
  */
 eMBErrorCode    eMBRegHoldingCB( UCHAR * pucRegBuffer, USHORT usAddress,
                                  USHORT usNRegs, eMBRegisterMode eMode );

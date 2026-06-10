@@ -20,7 +20,7 @@
 #ifndef ____MB_REG_COMM_H__ 
 #define ____MB_REG_COMM_H__
 /*===============================[ SPECIAL ]===================================*/ 
-                       // Блок операторов условной компиляции 
+                       // Р‘Р»РѕРє РѕРїРµСЂР°С‚РѕСЂРѕРІ СѓСЃР»РѕРІРЅРѕР№ РєРѕРјРїРёР»СЏС†РёРё 
 /*===============================[ IMPORT DECLARATIONS ]=======================*/
 /* ----------------------------- [ System includes   ]-------------------------*/
 //#include   <> // MCS
@@ -32,15 +32,15 @@
 #include    "CommonType.h"
 #include    "modbus.h"
 /*===============================[ PUBLIC CONSTANTS ]=======================*/ 
-// Все частные #defines и constants должны быть объявлены в данном разделе. 
+// Р’СЃРµ С‡Р°СЃС‚РЅС‹Рµ #defines Рё constants РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ РѕР±СЉСЏРІР»РµРЅС‹ РІ РґР°РЅРЅРѕРј СЂР°Р·РґРµР»Рµ. 
 /*===============================[ TYPE DEFINITIONS ]==========================*/ 
 
 typedef enum _MB_REG
 {
-  REG_R_CURR_1          = 0,   // Токи двух каналов
-  REG_R_CURR_2          ,      // Уставка тока  REG_W_SET_OUT_CURRENT должна быть равна сумме токов в двух каналах
+  REG_R_CURR_1          = 0,   // РўРѕРєРё РґРІСѓС… РєР°РЅР°Р»РѕРІ
+  REG_R_CURR_2          ,      // РЈСЃС‚Р°РІРєР° С‚РѕРєР°  REG_W_SET_OUT_CURRENT РґРѕР»Р¶РЅР° Р±С‹С‚СЊ СЂР°РІРЅР° СЃСѓРјРјРµ С‚РѕРєРѕРІ РІ РґРІСѓС… РєР°РЅР°Р»Р°С…
   REG_R_IN_VOLT         ,
-  REG_R_STATE_UNIT      = 3,   // == REG_W_CONTROL (Вкл/Выкл, обрыв фаз, перегрев, тип управления, пепрегрузка по току, защита драйвера)
+  REG_R_STATE_UNIT      = 3,   // == REG_W_CONTROL (Р’РєР»/Р’С‹РєР», РѕР±СЂС‹РІ С„Р°Р·, РїРµСЂРµРіСЂРµРІ, С‚РёРї СѓРїСЂР°РІР»РµРЅРёСЏ, РїРµРїСЂРµРіСЂСѓР·РєР° РїРѕ С‚РѕРєСѓ, Р·Р°С‰РёС‚Р° РґСЂР°Р№РІРµСЂР°)
   REG_R_STATE_PROCESS   = 4,   // 
   
   REG_R_PWM               ,
@@ -52,10 +52,10 @@ typedef enum _MB_REG
   REG_W_PID_D           = 42,
   
   REG_W_SET_OUT_PWM     = 48,  // 0-100%
-  REG_W_SET_OUT_CURRENT = 49,  // 0..300 А 
+  REG_W_SET_OUT_CURRENT = 49,  // 0..300 Рђ 
   REG_W_CONTROL         = 50,  // == REG_R_STATE_UNIT
-  REG_W_CNTRL_PROCESS   = 51,  // соотвествует REG_R_STATE_PROCESS
-  REG_W_CURRENT0        = 80,  // Таблица ID 80..92 Значение тока (12 значений) 
+  REG_W_CNTRL_PROCESS   = 51,  // СЃРѕРѕС‚РІРµСЃС‚РІСѓРµС‚ REG_R_STATE_PROCESS
+  REG_W_CURRENT0        = 80,  // РўР°Р±Р»РёС†Р° ID 80..92 Р—РЅР°С‡РµРЅРёРµ С‚РѕРєР° (12 Р·РЅР°С‡РµРЅРёР№) 
   REG_W_CURRENT1          ,    // 
   REG_W_CURRENT2          ,
   REG_W_CURRENT3          ,
@@ -67,7 +67,7 @@ typedef enum _MB_REG
   REG_W_CURRENT9          ,
   REG_W_CURRENT10         ,
   REG_W_CURRENT12         ,  
-  REG_W_TIME0            = 93, // Таблица 93..104 Значение времени (12 значений)
+  REG_W_TIME0            = 93, // РўР°Р±Р»РёС†Р° 93..104 Р—РЅР°С‡РµРЅРёРµ РІСЂРµРјРµРЅРё (12 Р·РЅР°С‡РµРЅРёР№)
   REG_W_TIME1             , 
   REG_W_TIME2             ,
   REG_W_TIME3             ,
@@ -80,7 +80,7 @@ typedef enum _MB_REG
   REG_W_TIME10            ,
   REG_W_TIME12            ,//104  
 
-  REG_W_FIRST_DAC         ,//105 точки начала и конца пилы ЦАП
+  REG_W_FIRST_DAC         ,//105 С‚РѕС‡РєРё РЅР°С‡Р°Р»Р° Рё РєРѕРЅС†Р° РїРёР»С‹ Р¦РђРџ
   REG_W_LAST_DAC          ,//106
 
   REG_W_TIME_CUR_SLOPE_R   ,// Rise: 200...2000 ms
@@ -89,7 +89,7 @@ typedef enum _MB_REG
   REG_LAST = REG_W_LAST_DAC + 40         //
 } eMBReg_t;// _MB_REG
 
-#define REG_HOLDING_NREGS   REG_LAST          // Число регистров МБ
+#define REG_HOLDING_NREGS   REG_LAST          // Р§РёСЃР»Рѕ СЂРµРіРёСЃС‚СЂРѕРІ РњР‘
 #define REG_INPUT_NREGS     1
 #define REG_COILS_SIZE      8
 
@@ -184,8 +184,8 @@ typedef struct STATE_UNIT
 */
 typedef enum __INTERNAL_ST
 {  
-  BIT_ST_COM_CUR1           ,   // 6: статус комаратора 1   OverCur1
-  BIT_ST_COM_CUR2           ,   // 7: статус комаратора 2   OverCur2
+  BIT_ST_COM_CUR1           ,   // 6: СЃС‚Р°С‚СѓСЃ РєРѕРјР°СЂР°С‚РѕСЂР° 1   OverCur1
+  BIT_ST_COM_CUR2           ,   // 7: СЃС‚Р°С‚СѓСЃ РєРѕРјР°СЂР°С‚РѕСЂР° 2   OverCur2
   BIT_ST_DRV1_FAULT         ,   // 8: driver protection status 1
   BIT_ST_DRV2_FAULT         ,   // 9: driver protection status 2
   BIT_ST_EV2_               ,   // 10:
@@ -218,7 +218,7 @@ typedef union
 */
 typedef enum 
 {  
-  BIT_ST_UNIT_ON_OFF        ,   // 0: 1- ON генерация ШИМ
+  BIT_ST_UNIT_ON_OFF        ,   // 0: 1- ON РіРµРЅРµСЂР°С†РёСЏ РЁРРњ
   BIT_PILOT_ARC            ,   // 1
   BIT_FIRE_START            ,   // 2
   BIT_ST_UNIT_AUTO_MANUAL   ,   // 3: 1 - auto  0- manual
@@ -237,17 +237,17 @@ typedef union
 {  
   uint16_t reg;
   struct {
-    uint16_t bOnOffPwr      : 1;    // 0 - вкл-выкл источника
-    uint16_t bPilotArc      : 1;    // 1 - вкл-выкл дежурной дуги     
-    uint16_t bFireStart     : 1;    // 2 - вкл-выкл поджига
-    uint16_t bAutoManualM   : 1;    // 3 - 1 - автомат 0 - ручной TODO
-    uint16_t bOverHeat_t    : 1;    // 4 – перегрев
-    uint16_t bFaseFail_t    : 1;    // 5 – обрыв фазы
-    uint16_t bChillerFail_t : 1;    // 6 – ошибка чиллера           
+    uint16_t bOnOffPwr      : 1;    // 0 - РІРєР»-РІС‹РєР» РёСЃС‚РѕС‡РЅРёРєР°
+    uint16_t bPilotArc      : 1;    // 1 - РІРєР»-РІС‹РєР» РґРµР¶СѓСЂРЅРѕР№ РґСѓРіРё     
+    uint16_t bFireStart     : 1;    // 2 - РІРєР»-РІС‹РєР» РїРѕРґР¶РёРіР°
+    uint16_t bAutoManualM   : 1;    // 3 - 1 - Р°РІС‚РѕРјР°С‚ 0 - СЂСѓС‡РЅРѕР№ TODO
+    uint16_t bOverHeat_t    : 1;    // 4 вЂ“ РїРµСЂРµРіСЂРµРІ
+    uint16_t bFaseFail_t    : 1;    // 5 вЂ“ РѕР±СЂС‹РІ С„Р°Р·С‹
+    uint16_t bChillerFail_t : 1;    // 6 вЂ“ РѕС€РёР±РєР° С‡РёР»Р»РµСЂР°           
     uint16_t bStartCNC      : 1;    // 7 - 1 - Start, 0 - Stop CNC
    
-    uint16_t bChopperStart  : 1;    // 8 - синхронное выключение ячеек от команды  bit0 в  REG_W_CNTRL_START  
-    uint16_t bFireIn        : 1;    // 9 - todo внешний поджиг     
+    uint16_t bChopperStart  : 1;    // 8 - СЃРёРЅС…СЂРѕРЅРЅРѕРµ РІС‹РєР»СЋС‡РµРЅРёРµ СЏС‡РµРµРє РѕС‚ РєРѕРјР°РЅРґС‹  bit0 РІ  REG_W_CNTRL_START  
+    uint16_t bFireIn        : 1;    // 9 - todo РІРЅРµС€РЅРёР№ РїРѕРґР¶РёРі     
     uint16_t bReserv10      : 1;
     uint16_t bReserv11      : 1;
     uint16_t bReserv12      : 1;
@@ -268,11 +268,11 @@ typedef enum
 } sMBcntrl_t;
 
 /*
-* REG_R_STATE_PROCESS - тоже что и в МБ
+* REG_R_STATE_PROCESS - С‚РѕР¶Рµ С‡С‚Рѕ Рё РІ РњР‘
 */
 typedef enum PROCESS_STATE_BITS
 {  
-  // P_TEST_SHORT_CURR , // Проверка короткого замыкания 
+  // P_TEST_SHORT_CURR , // РџСЂРѕРІРµСЂРєР° РєРѕСЂРѕС‚РєРѕРіРѕ Р·Р°РјС‹РєР°РЅРёСЏ 
   P_PILOT_ARC_START , // 0
   P_PILOT_ARC       , // 1
   P_TIME_OUT_0      , // 2
@@ -282,7 +282,7 @@ typedef enum PROCESS_STATE_BITS
   P_WAIT_CURR       , // 6
   P_TIME_OUT_1      , // 7   
   P_CMD_REPEAT      , // 8
-  P_CURR_MONITOR    , // 9 - процесс реза, мониторим ток, через 1сек выключаем дежурку, если обрыв тока - выключаем ШИМ
+  P_CURR_MONITOR    , // 9 - РїСЂРѕС†РµСЃСЃ СЂРµР·Р°, РјРѕРЅРёС‚РѕСЂРёРј С‚РѕРє, С‡РµСЂРµР· 1СЃРµРє РІС‹РєР»СЋС‡Р°РµРј РґРµР¶СѓСЂРєСѓ, РµСЃР»Рё РѕР±СЂС‹РІ С‚РѕРєР° - РІС‹РєР»СЋС‡Р°РµРј РЁРРњ
   P_STOP_PWM        , // 10
   P_END               // 11
 } sMBprocess_t;
@@ -295,7 +295,7 @@ typedef struct _CNTRL_
 }Cntrl_t;
 
 /*
-* Уставки
+* РЈСЃС‚Р°РІРєРё
 */
 typedef struct _PWM_SET
 {
@@ -311,7 +311,7 @@ typedef struct _PWM_SET
 /*===============================[ EXTERN VAR ]================================*/ 
 extern    const uint16_t         usRegHoldingStart;
 extern    __IO uint16_t          usRegHoldingBuf[ REG_HOLDING_NREGS ];
-// TODO пока работаем только с регистрами
+// TODO РїРѕРєР° СЂР°Р±РѕС‚Р°РµРј С‚РѕР»СЊРєРѕ СЃ СЂРµРіРёСЃС‚СЂР°РјРё
 extern    const uint16_t         usRegInputStart;
 extern    uint16_t               usRegInputBuf[ REG_INPUT_NREGS ];
 extern    uint8_t                ucRegCoilsBuf[ REG_COILS_SIZE / 8 ];
@@ -324,7 +324,7 @@ extern    RegCmd_t            mbRegSet;
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
 
-//inline                 // Inline функции (методы класса)
+//inline                 // Inline С„СѓРЅРєС†РёРё (РјРµС‚РѕРґС‹ РєР»Р°СЃСЃР°)
                        
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 
@@ -340,7 +340,7 @@ void     ClrStRegComm( eRgStatus_t bit );
 uint16_t TstStRegComm( eRgStatus_t bit );
 
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
-                         // Окончание однократно включаемого h-файла
+                         // РћРєРѕРЅС‡Р°РЅРёРµ РѕРґРЅРѕРєСЂР°С‚РЅРѕ РІРєР»СЋС‡Р°РµРјРѕРіРѕ h-С„Р°Р№Р»Р°
                        
 #endif
 /** (END OF FILE  : MB_RegComm.h) 

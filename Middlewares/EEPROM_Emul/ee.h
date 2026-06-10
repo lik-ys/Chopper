@@ -47,7 +47,7 @@ uint32_t  ee_maxVirtualAddress(void);
 
 #define     INIT_VIRT_ADDR_CFG   0x0      //
 
-// Адреса в памяти EEPROM
+// РђРґСЂРµСЃР° РІ РїР°РјСЏС‚Рё EEPROM
 typedef enum _EEPROM_ADDRESS
 {
   EEA_START = INIT_VIRT_ADDR_CFG ,

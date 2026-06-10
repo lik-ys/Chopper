@@ -155,7 +155,7 @@ eMBFuncWriteMultipleHoldingRegister( UCHAR * pucFrame, USHORT * usLen )
         {
             eStatus = MB_EX_ILLEGAL_DATA_VALUE;
         }
-        usRegAddress++; // для случая когда счет идет с нуля
+        usRegAddress++; // РґР»СЏ СЃР»СѓС‡Р°СЏ РєРѕРіРґР° СЃС‡РµС‚ РёРґРµС‚ СЃ РЅСѓР»СЏ
     }
     else
     {

@@ -20,7 +20,7 @@
 #ifndef __STATE_MASHINE_H__ 
 #define __STATE_MASHINE_H__ 
 /*===============================[ SPECIAL ]===================================*/ 
-                       // Блок операторов условной компиляции 
+                       // Р‘Р»РѕРє РѕРїРµСЂР°С‚РѕСЂРѕРІ СѓСЃР»РѕРІРЅРѕР№ РєРѕРјРїРёР»СЏС†РёРё 
 /*===============================[ IMPORT DECLARATIONS ]=======================*/
 /* ----------------------------- [ System includes   ]-------------------------*/
 #include "stm32f3xx_hal.h"
@@ -39,7 +39,7 @@
 #include   "MB_RegComm.h"
 
 /*===============================[ PUBLIC CONSTANTS ]=======================*/ 
-// Все частные #defines и constants должны быть объявлены в данном разделе. 
+// Р’СЃРµ С‡Р°СЃС‚РЅС‹Рµ #defines Рё constants РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ РѕР±СЉСЏРІР»РµРЅС‹ РІ РґР°РЅРЅРѕРј СЂР°Р·РґРµР»Рµ. 
 
 #define     SYS_TICK_DIV_10    10
 #define     SYS_TICK_DIV_100   100
@@ -102,14 +102,14 @@ typedef struct
   uint16_t bSysTic100        : 1;
   uint16_t bSysTic1000       : 1;
   
-  uint16_t bFlt2Drv1         : 1;  // Выход аварии драйвера 1 Flt2
-  uint16_t bFlt3Drv2         : 1;  // Выход аварии драйвера 2 Flt3
+  uint16_t bFlt2Drv1         : 1;  // Р’С‹С…РѕРґ Р°РІР°СЂРёРё РґСЂР°Р№РІРµСЂР° 1 Flt2
+  uint16_t bFlt3Drv2         : 1;  // Р’С‹С…РѕРґ Р°РІР°СЂРёРё РґСЂР°Р№РІРµСЂР° 2 Flt3
                              
   uint16_t bEv1Comp2         : 1;  // COMP2 (PA7 )  Curr1
   uint16_t bEv3Comp6         : 1;  // COMP6 (PB11)  Curr2
   uint16_t bHtimFlt3         : 1;
   uint16_t bHtimEv4          : 1;  
-  uint16_t bHtimEv7Thermo    : 1;  // Тепловая защита
+  uint16_t bHtimEv7Thermo    : 1;  // РўРµРїР»РѕРІР°СЏ Р·Р°С‰РёС‚Р°
                              
   uint16_t bCmdOnOffPWM      : 1;  // 
   uint16_t bUpdateCom        : 1;
@@ -122,7 +122,7 @@ typedef struct
   
   uint16_t bSetProcess       : 1;
   uint16_t bSetPwm1          : 1;
-  uint16_t bUpdateSet        : 1; // Изменение с ВУ уставки тока или ШИМ
+  uint16_t bUpdateSet        : 1; // РР·РјРµРЅРµРЅРёРµ СЃ Р’РЈ СѓСЃС‚Р°РІРєРё С‚РѕРєР° РёР»Рё РЁРРњ
  
   uint16_t bChangeAddr       : 1;
   
@@ -197,7 +197,7 @@ extern    Cntrl_t       gTechn;
 extern    uint32_t cntAdcDma;
 
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
-//inline                 // Inline функции (методы класса)
+//inline                 // Inline С„СѓРЅРєС†РёРё (РјРµС‚РѕРґС‹ РєР»Р°СЃСЃР°)
                        
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 void StateMashine( void );
@@ -218,7 +218,7 @@ void    getADC( void );
 uint8_t ModeIs( Mode_t);
 void    SetMode( Mode_t s);
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
-                         // Окончание однократно включаемого h-файла
+                         // РћРєРѕРЅС‡Р°РЅРёРµ РѕРґРЅРѕРєСЂР°С‚РЅРѕ РІРєР»СЋС‡Р°РµРјРѕРіРѕ h-С„Р°Р№Р»Р°
                        
 #endif
 /** (END OF FILE  : StateMashine.h) 

@@ -20,7 +20,7 @@
 #ifndef __ADDRESS_H__ 
 #define __ADDRESS_H__
 /*===============================[ SPECIAL ]===================================*/ 
-                       // Блок операторов условной компиляции 
+                       // Р‘Р»РѕРє РѕРїРµСЂР°С‚РѕСЂРѕРІ СѓСЃР»РѕРІРЅРѕР№ РєРѕРјРїРёР»СЏС†РёРё 
 /*===============================[ IMPORT DECLARATIONS ]=======================*/
 /* ----------------------------- [ System includes   ]-------------------------*/
 #include "stm32f3xx_hal.h"
@@ -33,12 +33,12 @@
 /* ------------------------------[ Application level ]-------------------------*/
 //#include   "" // 
 /*===============================[ PUBLIC CONSTANTS ]=======================*/ 
-// Все частные #defines и constants должны быть объявлены в данном разделе. 
+// Р’СЃРµ С‡Р°СЃС‚РЅС‹Рµ #defines Рё constants РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ РѕР±СЉСЏРІР»РµРЅС‹ РІ РґР°РЅРЅРѕРј СЂР°Р·РґРµР»Рµ. 
 
 #define  WR_PORT_BIT( PORT_BASE, BitNumber ) (*(__IO uint32_t *) (PERIPH_BB_BASE | ((PORT_BASE + 0x14 - PERIPH_BASE) << 5) | ((BitNumber) << 2))) // ODR
 #define  RD_PORT_BIT( PORT_BASE, BitNumber ) (*(__IO uint32_t *) (PERIPH_BB_BASE | ((PORT_BASE + 0x10 - PERIPH_BASE) << 5) | ((BitNumber) << 2))) // IDR
 
-#define  DBG_TOGGLE_1( )       WR_PORT_BIT( GPIOA_BASE, 9 ) ^= 1; // НЕ работают
+#define  DBG_TOGGLE_1( )       WR_PORT_BIT( GPIOA_BASE, 9 ) ^= 1; // РќР• СЂР°Р±РѕС‚Р°СЋС‚
 #define  DBG_TOGGLE_2( )       WR_PORT_BIT( GPIOA_BASE, 8 ) ^= 1;
 #define  DBG_TOGGLE_3( )       WR_PORT_BIT( GPIOC_BASE, 9 ) ^= 1;
 
@@ -47,14 +47,14 @@
 /*===============================[ EXTERN VAR ]================================*/ 
 extern    uint16_t gAddr;
 /*===============================[ PSEUDO/INLINE FUNCTIONS ]===================*/ 
-//inline                 // Inline функции (методы класса)
+//inline                 // Inline С„СѓРЅРєС†РёРё (РјРµС‚РѕРґС‹ РєР»Р°СЃСЃР°)
                        
 /*===============================[ EXPORTED FUNCTIONS ]========================*/ 
 
 uint8_t ReadAddres( void );
 
 /*===============================[ END REDEFINITION DEFENCE]===================*/ 
-                         // Окончание однократно включаемого h-файла
+                         // РћРєРѕРЅС‡Р°РЅРёРµ РѕРґРЅРѕРєСЂР°С‚РЅРѕ РІРєР»СЋС‡Р°РµРјРѕРіРѕ h-С„Р°Р№Р»Р°
                        
 #endif
 /** (END OF FILE  : addres.h) 

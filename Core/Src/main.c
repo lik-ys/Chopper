@@ -65,7 +65,7 @@ UART_HandleTypeDef huart3;
 
 /* USER CODE BEGIN PV */
 
-/* hdac1 - буферирован только 1 канал
+/* hdac1 - Р±СѓС„РµСЂРёСЂРѕРІР°РЅ С‚РѕР»СЊРєРѕ 1 РєР°РЅР°Р»
 */
 
 UART_HandleTypeDef * pMBuart   =  &huart3;
@@ -111,8 +111,8 @@ static void VectorBase_Config(void)
   extern const unsigned long __vector_table[];
 
 /*
-Спецификация ARM предлагает использовать инструкцию dmb  (Data  Memory  Barrier  –  «Барьер памяти данных») перед обновлением содержимого регистра  VTOR
-и  инструкцию  dsb  (Data  Synchronization  Barrier  –  «Барьерная  синхронизация  дан-ных») после обновления. Обратитесь к Примеру 6 в Главе 20  за  полным  примером.
+РЎРїРµС†РёС„РёРєР°С†РёСЏ ARM РїСЂРµРґР»Р°РіР°РµС‚ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РёРЅСЃС‚СЂСѓРєС†РёСЋ dmb  (Data  Memory  Barrier  вЂ“  В«Р‘Р°СЂСЊРµСЂ РїР°РјСЏС‚Рё РґР°РЅРЅС‹С…В») РїРµСЂРµРґ РѕР±РЅРѕРІР»РµРЅРёРµРј СЃРѕРґРµСЂР¶РёРјРѕРіРѕ СЂРµРіРёСЃС‚СЂР°  VTOR
+Рё  РёРЅСЃС‚СЂСѓРєС†РёСЋ  dsb  (Data  Synchronization  Barrier  вЂ“  В«Р‘Р°СЂСЊРµСЂРЅР°СЏ  СЃРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ  РґР°РЅ-РЅС‹С…В») РїРѕСЃР»Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ. РћР±СЂР°С‚РёС‚РµСЃСЊ Рє РџСЂРёРјРµСЂСѓ 6 РІ Р“Р»Р°РІРµ 20  Р·Р°  РїРѕР»РЅС‹Рј  РїСЂРёРјРµСЂРѕРј.
 */
   __disable_interrupt();
   /* Remap the vector table to where the vector table is located for this program. */
@@ -818,7 +818,7 @@ static void MX_USART3_UART_Init(void)
   /* USER CODE END USART3_Init 0 */
 
   /* USER CODE BEGIN USART3_Init 1 */
-  huart3.Init.WordLength = UART_WORDLENGTH_8B;  // для работы с бункером
+  huart3.Init.WordLength = UART_WORDLENGTH_8B;  // РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ Р±СѓРЅРєРµСЂРѕРј
   huart3.Init.StopBits = UART_STOPBITS_1;
   huart3.Init.Parity = UART_PARITY_NONE;
   /* USER CODE END USART3_Init 1 */
@@ -842,7 +842,7 @@ static void MX_USART3_UART_Init(void)
   }
   /* USER CODE BEGIN USART3_Init 2 */
 #if  (DIRECT_CONNECT == 0)  
-  huart3.Init.WordLength = UART_WORDLENGTH_9B;  // для работы с материнкой
+  huart3.Init.WordLength = UART_WORDLENGTH_9B;  // РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РјР°С‚РµСЂРёРЅРєРѕР№
   huart3.Init.StopBits = UART_STOPBITS_2;
   huart3.Init.Parity = UART_PARITY_EVEN;
 #endif  

@@ -10,7 +10,7 @@
 * Support mail      : yshar@iit.tusur.ru
 *
 * Target MCU        : STM32F103 @ 72 MHz
-* Description       : описание МБ-регистров контроллера
+* Description       : РѕРїРёСЃР°РЅРёРµ РњР‘-СЂРµРіРёСЃС‚СЂРѕРІ РєРѕРЅС‚СЂРѕР»Р»РµСЂР°
 *                   : 
 * Project Nmae      : HLinterface
 * Hardware          : 
@@ -48,11 +48,11 @@
 
 #define REG_HOLDING_START   0x0000      // 
 
-#define REG_INPUT_START     0xA500      // TODO начальный адрес регистра
-#define REG_INPUT_NREGS     1           // TODO количество регистров в контроллере
+#define REG_INPUT_START     0xA500      // TODO РЅР°С‡Р°Р»СЊРЅС‹Р№ Р°РґСЂРµСЃ СЂРµРіРёСЃС‚СЂР°
+#define REG_INPUT_NREGS     1           // TODO РєРѕР»РёС‡РµСЃС‚РІРѕ СЂРµРіРёСЃС‚СЂРѕРІ РІ РєРѕРЅС‚СЂРѕР»Р»РµСЂРµ
 
-#define REG_COILS_START     0xA600      // TODO начальный адрес булевых данных
-#define REG_COILS_SIZE      8           // TODO кол-во битов
+#define REG_COILS_START     0xA600      // TODO РЅР°С‡Р°Р»СЊРЅС‹Р№ Р°РґСЂРµСЃ Р±СѓР»РµРІС‹С… РґР°РЅРЅС‹С…
+#define REG_COILS_SIZE      8           // TODO РєРѕР»-РІРѕ Р±РёС‚РѕРІ
 
 #define MB_SLAVE_ADDR   0x0A
 #define MB_NUM_USART    3

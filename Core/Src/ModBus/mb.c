@@ -29,15 +29,15 @@
  */
 
     /*
-    В Модуле mb.c определен интерфейс для прикладной программы. В нем содержаться основные
-    функции и типы, необходимые для стека протоклов MB.
+    Р’ РњРѕРґСѓР»Рµ mb.c РѕРїСЂРµРґРµР»РµРЅ РёРЅС‚РµСЂС„РµР№СЃ РґР»СЏ РїСЂРёРєР»Р°РґРЅРѕР№ РїСЂРѕРіСЂР°РјРјС‹. Р’ РЅРµРј СЃРѕРґРµСЂР¶Р°С‚СЊСЃСЏ РѕСЃРЅРѕРІРЅС‹Рµ
+    С„СѓРЅРєС†РёРё Рё С‚РёРїС‹, РЅРµРѕР±С…РѕРґРёРјС‹Рµ РґР»СЏ СЃС‚РµРєР° РїСЂРѕС‚РѕРєР»РѕРІ MB.
 
-    Для начала прикладнпя программа (ПП) должна вызвать функцию eMBInit(). Если устройство готово
-    для ответов на запросы сети ПП должна вызввать eMBEnable() для активизации работы протокола.
+    Р”Р»СЏ РЅР°С‡Р°Р»Р° РїСЂРёРєР»Р°РґРЅРїСЏ РїСЂРѕРіСЂР°РјРјР° (РџРџ) РґРѕР»Р¶РЅР° РІС‹Р·РІР°С‚СЊ С„СѓРЅРєС†РёСЋ eMBInit(). Р•СЃР»Рё СѓСЃС‚СЂРѕР№СЃС‚РІРѕ РіРѕС‚РѕРІРѕ
+    РґР»СЏ РѕС‚РІРµС‚РѕРІ РЅР° Р·Р°РїСЂРѕСЃС‹ СЃРµС‚Рё РџРџ РґРѕР»Р¶РЅР° РІС‹Р·РІРІР°С‚СЊ eMBEnable() РґР»СЏ Р°РєС‚РёРІРёР·Р°С†РёРё СЂР°Р±РѕС‚С‹ РїСЂРѕС‚РѕРєРѕР»Р°.
 
-    В основном цикле периодически должна вызываться  функция eMBPoll(). Период ее вызова зависит
-    от настройки timeout в MB. Если используется RTOS, то должна создаваться задача и она должна
-    вызывать функцию eMBPoll().
+    Р’ РѕСЃРЅРѕРІРЅРѕРј С†РёРєР»Рµ РїРµСЂРёРѕРґРёС‡РµСЃРєРё РґРѕР»Р¶РЅР° РІС‹Р·С‹РІР°С‚СЊСЃСЏ  С„СѓРЅРєС†РёСЏ eMBPoll(). РџРµСЂРёРѕРґ РµРµ РІС‹Р·РѕРІР° Р·Р°РІРёСЃРёС‚
+    РѕС‚ РЅР°СЃС‚СЂРѕР№РєРё timeout РІ MB. Р•СЃР»Рё РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ RTOS, С‚Рѕ РґРѕР»Р¶РЅР° СЃРѕР·РґР°РІР°С‚СЊСЃСЏ Р·Р°РґР°С‡Р° Рё РѕРЅР° РґРѕР»Р¶РЅР°
+    РІС‹Р·С‹РІР°С‚СЊ С„СѓРЅРєС†РёСЋ eMBPoll().
 
 
 
@@ -87,8 +87,8 @@
 
 /* ----------------------- Static variables ---------------------------------*/
 
-static UCHAR    ucMBAddress;            // адрес устройства
-static eMBMode  eMBCurrentMode;         // Режим работы RTU, ASCII, TCP (см. mb.h)
+static UCHAR    ucMBAddress;            // Р°РґСЂРµСЃ СѓСЃС‚СЂРѕР№СЃС‚РІР°
+static eMBMode  eMBCurrentMode;         // Р РµР¶РёРј СЂР°Р±РѕС‚С‹ RTU, ASCII, TCP (СЃРј. mb.h)
 
 static eMBState_t   eMBState = STATE_NOT_INITIALIZED;
 sMbStatistics_t     sMbStat  = { 0, 0, 0, 0};
@@ -164,7 +164,7 @@ eMBInit( eMBMode eMode, UCHAR ucSlaveAddress, UCHAR ucPort, ULONG ulBaudRate, eM
     }
     else
     {
-        ucMBAddress = ucSlaveAddress;           // Назначение адреса устройству
+        ucMBAddress = ucSlaveAddress;           // РќР°Р·РЅР°С‡РµРЅРёРµ Р°РґСЂРµСЃР° СѓСЃС‚СЂРѕР№СЃС‚РІСѓ
 
         switch ( eMode )
         {
@@ -255,7 +255,7 @@ eMBRegisterCB( UCHAR ucFunctionCode, pxMBFunctionHandler pxHandler )
     int             i;
     eMBErrorCode    eStatus;
 
-    // в MB коды функций от 1 до 127
+    // РІ MB РєРѕРґС‹ С„СѓРЅРєС†РёР№ РѕС‚ 1 РґРѕ 127
     if( ( 0 < ucFunctionCode ) && ( ucFunctionCode <= 127 ) )
     {
         ENTER_CRITICAL_SECTION(  );
@@ -263,7 +263,7 @@ eMBRegisterCB( UCHAR ucFunctionCode, pxMBFunctionHandler pxHandler )
         {
             for( i = 0; i < MB_FUNC_HANDLERS_MAX; i++ )
             {
-                // если  пусто или тоже самое, записываем код функции MB
+                // РµСЃР»Рё  РїСѓСЃС‚Рѕ РёР»Рё С‚РѕР¶Рµ СЃР°РјРѕРµ, Р·Р°РїРёСЃС‹РІР°РµРј РєРѕРґ С„СѓРЅРєС†РёРё MB
                 if( ( xFuncHandlers[i].pxHandler == NULL ) ||
                     ( xFuncHandlers[i].pxHandler == pxHandler ) )
                 {
@@ -360,23 +360,23 @@ eMBDisable( void )
 eMBErrorCode
 eMBPoll( void )
 {
-    static UCHAR   *ucMBFrame;        // указатель на кадр PDU
-    // как он должен инициализироваться
+    static UCHAR   *ucMBFrame;        // СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РєР°РґСЂ PDU
+    // РєР°Рє РѕРЅ РґРѕР»Р¶РµРЅ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°С‚СЊСЃСЏ
 
-    static UCHAR    ucRcvAddress;     // полученный адрес
-    static UCHAR    ucFunctionCode;   // код функцмм MB
-    static USHORT   usLength;         // длина данных
-    static eMBException eException;   // исключительные ситуации протокола
+    static UCHAR    ucRcvAddress;     // РїРѕР»СѓС‡РµРЅРЅС‹Р№ Р°РґСЂРµСЃ
+    static UCHAR    ucFunctionCode;   // РєРѕРґ С„СѓРЅРєС†РјРј MB
+    static USHORT   usLength;         // РґР»РёРЅР° РґР°РЅРЅС‹С…
+    static eMBException eException;   // РёСЃРєР»СЋС‡РёС‚РµР»СЊРЅС‹Рµ СЃРёС‚СѓР°С†РёРё РїСЂРѕС‚РѕРєРѕР»Р°
 
-    // static uint32_t CntMBError = 0;        // счетчик ошибок МБ
+    // static uint32_t CntMBError = 0;        // СЃС‡РµС‚С‡РёРє РѕС€РёР±РѕРє РњР‘
 
     int             i;
-    eMBErrorCode    eStatus = MB_ENOERR;  // общий статус протокола
-    eMBEventType    eEvent;               // событие протокла (готов, кадр получен, ?функция выполнена?, кадр отправлен)
+    eMBErrorCode    eStatus = MB_ENOERR;  // РѕР±С‰РёР№ СЃС‚Р°С‚СѓСЃ РїСЂРѕС‚РѕРєРѕР»Р°
+    eMBEventType    eEvent;               // СЃРѕР±С‹С‚РёРµ РїСЂРѕС‚РѕРєР»Р° (РіРѕС‚РѕРІ, РєР°РґСЂ РїРѕР»СѓС‡РµРЅ, ?С„СѓРЅРєС†РёСЏ РІС‹РїРѕР»РЅРµРЅР°?, РєР°РґСЂ РѕС‚РїСЂР°РІР»РµРЅ)
 
     if (eMBCurrentMode != MB_RTU)
     {
-      // Ошибка инициализации МБ
+      // РћС€РёР±РєР° РёРЅРёС†РёР°Р»РёР·Р°С†РёРё РњР‘
     }
     /* Check if the protocol stack is ready. */
     switch( eMBState )    // 
@@ -388,7 +388,7 @@ eMBPoll( void )
 
         if ( MB_ENOERR != eMBInit( MB_RTU, gAddr, MB_NUM_USART, MB_BAUD_RATE, (eMBParity)MB_PAR_NONE ) )
         {
-          WR_DEBUG("Ошибка инициализации протокола МБ_");   // ошибка инициализации протокола МБ
+          WR_DEBUG("РћС€РёР±РєР° РёРЅРёС†РёР°Р»РёР·Р°С†РёРё РїСЂРѕС‚РѕРєРѕР»Р° РњР‘_");   // РѕС€РёР±РєР° РёРЅРёС†РёР°Р»РёР·Р°С†РёРё РїСЂРѕС‚РѕРєРѕР»Р° РњР‘
         }        
        
         break;
@@ -399,14 +399,14 @@ eMBPoll( void )
     /* Check if there is a event available. If not return control to caller.
      * Otherwise we will handle the event. */
     if( xMBPortEventGet( &eEvent ) == TRUE )
-    {  // произошло любое событие, получен, отправлен кадр или выполнена функция, обработаем его
+    {  // РїСЂРѕРёР·РѕС€Р»Рѕ Р»СЋР±РѕРµ СЃРѕР±С‹С‚РёРµ, РїРѕР»СѓС‡РµРЅ, РѕС‚РїСЂР°РІР»РµРЅ РєР°РґСЂ РёР»Рё РІС‹РїРѕР»РЅРµРЅР° С„СѓРЅРєС†РёСЏ, РѕР±СЂР°Р±РѕС‚Р°РµРј РµРіРѕ
         switch ( eEvent )
         {
-        case EV_READY: // лишний код, или TODO
+        case EV_READY: // Р»РёС€РЅРёР№ РєРѕРґ, РёР»Рё TODO
             break;
 
-        case EV_FRAME_RECEIVED: // кадр получен
-            //SaveSysTickCntEvent( EV_MB_FRAME_RECEIVED );// Вычисление времени ответа на запрос МБ. Засечь время
+        case EV_FRAME_RECEIVED: // РєР°РґСЂ РїРѕР»СѓС‡РµРЅ
+            //SaveSysTickCntEvent( EV_MB_FRAME_RECEIVED );// Р’С‹С‡РёСЃР»РµРЅРёРµ РІСЂРµРјРµРЅРё РѕС‚РІРµС‚Р° РЅР° Р·Р°РїСЂРѕСЃ РњР‘. Р—Р°СЃРµС‡СЊ РІСЂРµРјСЏ
             WR_DEBUG("usRcvBufferPos == %i", GetBufPos());
 
             eStatus = peMBFrameReceiveCur( &ucRcvAddress, &ucMBFrame, &usLength );
@@ -415,15 +415,15 @@ eMBPoll( void )
                 /* Check if the frame is for us. If not ignore the frame. */
                 if( ( ucRcvAddress == ucMBAddress ) || ( ucRcvAddress == MB_ADDRESS_BROADCAST ) )
                 {
-                    ( void )xMBPortEventPost( EV_EXECUTE ); // ?записать прошлое событие?
+                    ( void )xMBPortEventPost( EV_EXECUTE ); // ?Р·Р°РїРёСЃР°С‚СЊ РїСЂРѕС€Р»РѕРµ СЃРѕР±С‹С‚РёРµ?
                 } else{}// error++
             }else{}// error++
             break;
 
-        case EV_EXECUTE: // выполнение  функции
+        case EV_EXECUTE: // РІС‹РїРѕР»РЅРµРЅРёРµ  С„СѓРЅРєС†РёРё
             ucFunctionCode = ucMBFrame[MB_PDU_FUNC_OFF];
 
-            //HlSoftDetermination( ucFunctionCode );        // определить версию ПО по первой функции МБ
+            //HlSoftDetermination( ucFunctionCode );        // РѕРїСЂРµРґРµР»РёС‚СЊ РІРµСЂСЃРёСЋ РџРћ РїРѕ РїРµСЂРІРѕР№ С„СѓРЅРєС†РёРё РњР‘
 
             eException = MB_EX_ILLEGAL_FUNCTION;
             for( i = 0; i < MB_FUNC_HANDLERS_MAX; i++ )
@@ -441,7 +441,7 @@ eMBPoll( void )
             }
             /* If the request was not sent to the broadcast address we
              * return a reply. */
-            // На широковещательную посылку нет ответа
+            // РќР° С€РёСЂРѕРєРѕРІРµС‰Р°С‚РµР»СЊРЅСѓСЋ РїРѕСЃС‹Р»РєСѓ РЅРµС‚ РѕС‚РІРµС‚Р°
             if( ucRcvAddress != MB_ADDRESS_BROADCAST )
             {
                 if( eException != MB_EX_NONE )
@@ -457,8 +457,8 @@ eMBPoll( void )
             }
             break;
 
-        case EV_FRAME_SENT:   // кадр передан
-          SaveSysTickCntEvent( EV_MB_CONNECT ); // Вычисление времени ответа на запрос МБ. Засечь время - вычислить разницу.
+        case EV_FRAME_SENT:   // РєР°РґСЂ РїРµСЂРµРґР°РЅ
+          SaveSysTickCntEvent( EV_MB_CONNECT ); // Р’С‹С‡РёСЃР»РµРЅРёРµ РІСЂРµРјРµРЅРё РѕС‚РІРµС‚Р° РЅР° Р·Р°РїСЂРѕСЃ РњР‘. Р—Р°СЃРµС‡СЊ РІСЂРµРјСЏ - РІС‹С‡РёСЃР»РёС‚СЊ СЂР°Р·РЅРёС†Сѓ.
           //sMbStat.CntFrame ++;sMbStat.SumCntFrame ++;
           //sMbStat.SumDeltaTimeFrame += g_State.tick[ EV_MB_FRAME_SENT ] - g_State.tick[ EV_MB_FRAME_RECEIVED ];
             break;
@@ -466,7 +466,7 @@ eMBPoll( void )
 
         
     } // if( xMBPortEventGet( &eEvent ) == TRUE )
-    else  // Распознать зависание МБ - отсутствие связи МБ
+    else  // Р Р°СЃРїРѕР·РЅР°С‚СЊ Р·Р°РІРёСЃР°РЅРёРµ РњР‘ - РѕС‚СЃСѓС‚СЃС‚РІРёРµ СЃРІСЏР·Рё РњР‘
     { 
       MB_DEBUG("Error");
       usLength = 0;

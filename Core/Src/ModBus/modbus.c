@@ -28,7 +28,7 @@
 /* ----------------------- Static variables - ModBus Data -------------------*/
 
 /**
-  * @brief  апдейт регистров чтения
+  * @brief  Р°РїРґРµР№С‚ СЂРµРіРёСЃС‚СЂРѕРІ С‡С‚РµРЅРёСЏ
   * @param
   * @retval
   */
@@ -37,7 +37,7 @@ void UpDateReadRg( eMBReg_t numRg )
   switch( numRg )    // 
   {
     case REG_R_PWM           : 
-      // -- Записываем прочитанное из ячеек, далее сравниваем    
+      // -- Р—Р°РїРёСЃС‹РІР°РµРј РїСЂРѕС‡РёС‚Р°РЅРЅРѕРµ РёР· СЏС‡РµРµРє, РґР°Р»РµРµ СЃСЂР°РІРЅРёРІР°РµРј    
       SetMBRg( REG_R_PWM, GetMBRg(REG_W_SET_OUT_PWM) );
       break;
     case REG_R_FIRST_DAC           : 
@@ -83,11 +83,11 @@ void UpDateReadRg( eMBReg_t numRg )
   
 } // UpDateReadRg()
 
-/*--------------[ Обработка регистров записи и управления ]-------------------*/
+/*--------------[ РћР±СЂР°Р±РѕС‚РєР° СЂРµРіРёСЃС‚СЂРѕРІ Р·Р°РїРёСЃРё Рё СѓРїСЂР°РІР»РµРЅРёСЏ ]-------------------*/
 #define  SIZE_MBR_FIFO 128
 
 /**
-  * @brief  апдейт регистров записи
+  * @brief  Р°РїРґРµР№С‚ СЂРµРіРёСЃС‚СЂРѕРІ Р·Р°РїРёСЃРё
   * @param
   * @retval
   */
@@ -104,7 +104,7 @@ void UpDateWriteRg( eMBReg_t numRg )
         {
           Pwm.time = DEF_SLOPE_TIME;          
         }else;
-        Pwm.slope = 0 - mbRegSet.Pwm; // спад до нуля
+        Pwm.slope = 0 - mbRegSet.Pwm; // СЃРїР°Рґ РґРѕ РЅСѓР»СЏ
         if (0 != Pwm.slope ) 
           //SlopeStartPwm();
         ;else {  
@@ -118,7 +118,7 @@ void UpDateWriteRg( eMBReg_t numRg )
         if ( 0 == Pwm.time ) Pwm.time = DEF_SLOPE_TIME;
         //mbRegSet.Pwm = DEF_PWM_START;
         mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
-        if (0 == ( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // запускаем разворот ШИМа        
+        if (0 == ( pReg2->reg.bit.bEnDis | pReg1->reg.bit.bEnDis )) SetPhase( ( TIM_PERIOD_B/100 ) * mbRegSet.Pwm ); // Р·Р°РїСѓСЃРєР°РµРј СЂР°Р·РІРѕСЂРѕС‚ РЁРРњР°        
         StartPWM( );    
         ///SlopeStartPwm();     
       };      
@@ -147,7 +147,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       
     case REG_W_SET_OUT_PWM:
       if ( 1 == gCntrl.bit.bOnOffPwr ){
-        // фиксируем разницу
+        // С„РёРєСЃРёСЂСѓРµРј СЂР°Р·РЅРёС†Сѓ
         Pwm.oldSet  = mbRegSet.Pwm;
         mbRegSet.Pwm = GetMBRg( REG_W_SET_OUT_PWM );
         Pwm.slope = mbRegSet.Pwm - Pwm.oldSet;
@@ -168,7 +168,7 @@ void UpDateWriteRg( eMBReg_t numRg )
       break;    
 
     case REG_W_SET_OUT_CURRENT: 
-      mbRegSet.Current = (uint32_t)floor( ConvSetToCurrent((CURR_SET_COEFF/(float)NUMBERS_CELLS) * GetMBRg( REG_W_SET_OUT_CURRENT ) , CURR_1 )); // уставка тока 1/6 для одной ячейки от общего тока
+      mbRegSet.Current = (uint32_t)floor( ConvSetToCurrent((CURR_SET_COEFF/(float)NUMBERS_CELLS) * GetMBRg( REG_W_SET_OUT_CURRENT ) , CURR_1 )); // СѓСЃС‚Р°РІРєР° С‚РѕРєР° 1/6 РґР»СЏ РѕРґРЅРѕР№ СЏС‡РµР№РєРё РѕС‚ РѕР±С‰РµРіРѕ С‚РѕРєР°
       if (mbRegSet.Current)
       {
         UpDateCom( mbRegSet.Current ); 
@@ -217,12 +217,12 @@ void UpDateWriteRg( eMBReg_t numRg )
  
 } // UpDateWriteRg( void )
 
-// Индикация начала обработки входящего пакета
+// РРЅРґРёРєР°С†РёСЏ РЅР°С‡Р°Р»Р° РѕР±СЂР°Р±РѕС‚РєРё РІС…РѕРґСЏС‰РµРіРѕ РїР°РєРµС‚Р°
 void eMBStateRxStart(void)
 {
   //LED_ON();
 }
-// Индикация завершения обработки входящего пакета
+// РРЅРґРёРєР°С†РёСЏ Р·Р°РІРµСЂС€РµРЅРёСЏ РѕР±СЂР°Р±РѕС‚РєРё РІС…РѕРґСЏС‰РµРіРѕ РїР°РєРµС‚Р°
 void eMBStateTxFinish(void)
 {
   //LED_OFF();
@@ -261,7 +261,7 @@ eMBRegInputCB( UCHAR * pucRegBuffer, USHORT usAddress, USHORT usNRegs )
 eMBErrorCode
 eMBRegDiscreteCB( UCHAR * pucRegBuffer, USHORT usAddress, USHORT usNDiscrete )
 {
-  // TODO - пока не поддерживается
+  // TODO - РїРѕРєР° РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚СЃСЏ
     return MB_ENOREG;
 } // eMBRegDiscreteCB ()
 
@@ -314,22 +314,22 @@ eMBRegCoilsCB( UCHAR * pucRegBuffer, USHORT usAddress, USHORT usNCoils,
 } // eMBRegCoilsCB ()
 
 ///////////////////////////////////////////////////////////////////////////////
-// Callback функции библиотеки Modbus RTU
-// Обработчик записи / чтения информации регистров обмена
+// Callback С„СѓРЅРєС†РёРё Р±РёР±Р»РёРѕС‚РµРєРё Modbus RTU
+// РћР±СЂР°Р±РѕС‚С‡РёРє Р·Р°РїРёСЃРё / С‡С‚РµРЅРёСЏ РёРЅС„РѕСЂРјР°С†РёРё СЂРµРіРёСЃС‚СЂРѕРІ РѕР±РјРµРЅР°
 
 eMBErrorCode
 eMBRegHoldingCB( uint8_t * pucRegBuffer, uint16_t usAddress, uint16_t usNRegs, eMBRegisterMode eMode )
 {
   eMBErrorCode eStatus = MB_ENOERR;
   short iRegIndex;
-  // Проверка на попадание в диапазон регистров MB
+  // РџСЂРѕРІРµСЂРєР° РЅР° РїРѕРїР°РґР°РЅРёРµ РІ РґРёР°РїР°Р·РѕРЅ СЂРµРіРёСЃС‚СЂРѕРІ MB
   if( ( usAddress >= REG_HOLDING_START ) &&
     ( usAddress + usNRegs <= REG_HOLDING_START + REG_HOLDING_NREGS ) )
   {
     iRegIndex = ( short )( usAddress - usRegHoldingStart );
     switch ( eMode )
     {
-    case MB_REG_READ:                // Чтение Регистров
+    case MB_REG_READ:                // Р§С‚РµРЅРёРµ Р РµРіРёСЃС‚СЂРѕРІ
 
       while( usNRegs > 0 )
       {
@@ -342,7 +342,7 @@ eMBRegHoldingCB( uint8_t * pucRegBuffer, uint16_t usAddress, uint16_t usNRegs, e
       }
       break;
 
-    case MB_REG_WRITE:                // Запись Регистров
+    case MB_REG_WRITE:                // Р—Р°РїРёСЃСЊ Р РµРіРёСЃС‚СЂРѕРІ
       {
         uint16_t mbData;
         while( usNRegs > 0 )
@@ -353,18 +353,18 @@ eMBRegHoldingCB( uint8_t * pucRegBuffer, uint16_t usAddress, uint16_t usNRegs, e
           //mbData   = TestInputValue( (eMBReg_t)iRegIndex, mbData );
 
           usRegHoldingBuf[iRegIndex] = mbData;
-          UpDateWriteRg( (eMBReg_t)iRegIndex );   // передать новые данные если они не принадлежат данному МК
+          UpDateWriteRg( (eMBReg_t)iRegIndex );   // РїРµСЂРµРґР°С‚СЊ РЅРѕРІС‹Рµ РґР°РЅРЅС‹Рµ РµСЃР»Рё РѕРЅРё РЅРµ РїСЂРёРЅР°РґР»РµР¶Р°С‚ РґР°РЅРЅРѕРјСѓ РњРљ
 
           usNRegs--;
 
           // MB_DEBUG(" REG_W_REGULATOR_SET %i = %i \t", iRegIndex, usRegHoldingBuf[iRegIndex]);
 
           iRegIndex++;
-          // StData |= (1<<NEW_DATA);  // пришли новые данные
+          // StData |= (1<<NEW_DATA);  // РїСЂРёС€Р»Рё РЅРѕРІС‹Рµ РґР°РЅРЅС‹Рµ
         }// while()
 
       } // case MB_REG_WRITE
-    }// if в дипазоне
+    }// if РІ РґРёРїР°Р·РѕРЅРµ
   } else eStatus = MB_ENOREG;
   return eStatus;
 } // eMBRegHoldingCB()
